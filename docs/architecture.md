@@ -61,6 +61,9 @@ The scripts share a root directory convention. Avoid importing project files fro
 
 ## Distribution and boundaries
 
+- `python tools/build_plugin.py` builds the [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) package in `dist/design-engineering.zip`. The ZIP root contains `plugin.json` and one self-contained skill at `skills/design-engineering/`. The source checkout retains one canonical `SKILL.md`. No MCP server or hooks are needed.
+- The builder selects shared metadata from the Claude manifest and tracked resource paths from Git. It reads current working files, so build releases from a clean checkout. Add new resource patterns to `RESOURCES` when needed. The Codex ZIP wraps the same files in a local marketplace outside the plugin directory.
+- Managed plugin and wheel installs use the user cache for the SQLite index. `DE_CACHE_HOME` takes precedence. The consumer's working directory still determines project scope.
 - Claude Code reads `.claude-plugin/plugin.json` and the root skill.
 - Codex can use the full repository installed under `.agents/skills/design-engineering`.
 - `agents/openai.yaml` provides Codex-facing metadata; it does not contain a second instruction source.

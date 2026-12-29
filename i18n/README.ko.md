@@ -6,7 +6,7 @@
 
 **근거에서 시작해 의도 있는 디자인으로.**
 
-**Codex와 Claude Code**를 위한 연구 기반 디자인 엔지니어링 스킬.  
+**Codex, Claude Code, Agent Plugins 호환 클라이언트**에서 사용하는 연구 기반 디자인 엔지니어링 스킬입니다.
 관련 지식을 찾고, 실제 맥락에 맞게 설계하고, 결과를 검증합니다.
 
 <p>
@@ -129,7 +129,21 @@ de context --conflicts
 
 ## 시작하기
 
-`SKILL.md` 하나가 아니라 **저장소 전체**를 설치해야 합니다. Knowledge 자료와 검증 도구가 함께 필요하기 때문입니다.
+스킬이 중복으로 표시되지 않도록 클라이언트마다 설치 방법을 하나만 선택하세요. `SKILL.md`와 지식 자료, 검증 도구를 함께 설치해야 합니다.
+
+### Agent Plugins
+
+Git으로 복제한 저장소에서 Python 3.10 이상으로 `python tools/build_plugin.py`를 실행하세요. GitHub Actions의 `design-engineering-plugins` 아티팩트에서도 두 ZIP 파일을 받을 수 있습니다.
+
+* **표준 플러그인** — `dist/design-engineering.zip`을 별도 폴더에 풀고, 사용하는 클라이언트의 [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) 설치 절차에 따라 `plugin.json`이 있는 폴더를 지정하세요. 스킬과 오프라인 지식 자료, CLI는 `skills/design-engineering/`에 들어 있습니다.
+* **Codex CLI** — `dist/design-engineering-codex.zip`을 로컬 마켓플레이스로 사용할 폴더에 풀고 그 안에서 아래 명령을 실행하세요. 설치 후에도 이 폴더를 유지하세요.
+
+```bash
+codex plugin marketplace add .
+codex plugin add design-engineering@design-engineering-local
+```
+
+표준 플러그인의 설치 상태와 검색 기능은 `plugin.json`이 있는 폴더에서 `python skills/design-engineering/scripts/de.py check --smoke`로 확인할 수 있습니다.
 
 ### <img src="../assets/integrations/claude.svg" width="24" height="24" alt="" /> Claude Code
 
@@ -203,6 +217,7 @@ de context
 
 ```text
 SKILL.md                모든 에이전트가 공유하는 스킬 지침
+tools/build_plugin.py   표준 플러그인 및 Codex 마켓플레이스 빌드
 design_engineering/      통합 CLI 및 개인 Knowledge
 knowledge/               연구 카드, 출처, 주장, 관리 정보
 methods/                 실무 디자인 방법론

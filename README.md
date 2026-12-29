@@ -6,7 +6,7 @@
 
 **From evidence to intentional design.**
 
-A research-informed design engineering skill for **Codex and Claude Code**.  
+A research-informed design engineering skill for **Codex, Claude Code and Agent Plugins clients**.
 Find relevant knowledge, design for actual context, and validate the result.
 
 <p>
@@ -129,7 +129,21 @@ Visual critique examines hierarchy, typography, spacing, and interaction states.
 
 ## Getting started
 
-Install the **complete repository**, not just `SKILL.md`. The knowledge library and validation tools live alongside it.
+Choose one installation method per client to avoid duplicate skills. Keep the knowledge library and tools together with `SKILL.md`.
+
+### Agent Plugins
+
+From a Git checkout with Python 3.10 or newer, run `python tools/build_plugin.py`. The `design-engineering-plugins` artifact from GitHub Actions also contains both ZIPs.
+
+* **Portable plugin** — Extract `dist/design-engineering.zip` into its own directory. Load the directory containing `plugin.json` using your client's [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) installation flow. The skill, offline library and CLI live under `skills/design-engineering/`.
+* **Codex CLI** — Extract `dist/design-engineering-codex.zip` into a dedicated directory and keep it as your local marketplace. From that directory, run the commands below.
+
+```bash
+codex plugin marketplace add .
+codex plugin add design-engineering@design-engineering-local
+```
+
+To check the portable package, run `python skills/design-engineering/scripts/de.py check --smoke` from the directory containing `plugin.json`.
 
 ### <img src="assets/integrations/claude.svg" width="24" height="24" alt="" /> Claude Code
 
@@ -202,7 +216,8 @@ Personal guidance is stored locally and labeled separately from scientific evide
 <summary><strong>Repository map</strong></summary>
 
 ```text
-SKILL.md                Canonical instructions for both agents
+SKILL.md                Canonical instructions for all clients
+tools/build_plugin.py   Portable plugin and Codex marketplace builds
 design_engineering/      Unified CLI and locally scoped knowledge
 knowledge/               Cards, sources, claims, and governance
 methods/                 Practitioner methods

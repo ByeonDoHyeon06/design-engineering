@@ -9,7 +9,7 @@ Design for **meaning, clarity, and user tasks**, not a stock aesthetic. Preserve
 
 ## Skill root and resources
 
-This is the **only** canonical `SKILL.md` for Codex and Claude Code. Resolve resource paths relative to the directory containing this file, **not** the user's application directory or a platform-specific parent. Before claiming research retrieval, check `knowledge/catalog.json`, `knowledge/claims.json`, `knowledge/governance.json` and `scripts/knowledge_index.py`. If files are missing, report an incomplete installation; do not fabricate studies or substitute unrelated evidence.
+Codex, Claude Code and Agent Plugins share this canonical `SKILL.md`. Resolve resources relative to the directory containing this file. In a portable plugin, that directory is `skills/design-engineering/` under the plugin root. Use `python <SKILL_ROOT>/scripts/de.py` from the consumer project to run the bundled CLI. Before claiming research retrieval, check `knowledge/catalog.json`, `knowledge/claims.json`, `knowledge/governance.json` and `scripts/knowledge_index.py`. If files are missing, report an incomplete installation; do not fabricate studies or substitute unrelated evidence.
 
 ## Unified CLI and personal Knowledge
 
