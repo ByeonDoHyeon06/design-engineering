@@ -13,10 +13,11 @@ from query_understanding import ROOT, analyze, norm
 
 def _default_index():
     import os
-    import tempfile
     if os.environ.get("DE_CACHE_HOME"):
         return Path(os.environ["DE_CACHE_HOME"]).expanduser() / "knowledge.sqlite"
-    if ROOT.name == "_bundled":
+    # Wheels and managed Agent Plugins can be installed read-only.
+    plugin = ROOT.parent.name == "skills" and (ROOT.parent.parent / "plugin.json").is_file()
+    if ROOT.name == "_bundled" or plugin:
         if os.environ.get("XDG_CACHE_HOME"):
             base = Path(os.environ["XDG_CACHE_HOME"])
         elif os.name == "nt" and os.environ.get("LOCALAPPDATA"):
