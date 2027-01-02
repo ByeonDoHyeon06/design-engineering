@@ -53,6 +53,10 @@ def _search(args):
         top=args.top) if scopes and not args.verified_only else []
     result = {"query": args.query, "research": scientific, "personal_guidance": guidance,
               "notice": "Personal guidance is user supplied, not peer-reviewed evidence; research scores are relevance heuristics."}
+    interpretations = {hint["concept"]: hint for row in scientific
+                       for hint in row["why_matched"].get("interpretations", [])}
+    if interpretations:
+        result["interpretations"] = list(interpretations.values())
     if args.explain:
         from .knowledge_intelligence import explain
         result["coverage"] = explain(args.query,scientific,guidance)
@@ -62,6 +66,9 @@ def _search(args):
     if args.json:
         _print(result, True)
     else:
+        for hint in interpretations.values():
+            print("Possible interpretation / 설계 질문:", hint["clarify"])
+            print("Suggested search / 검색어 제안:", hint["suggested_query"])
         print("RESEARCH (core, source-scoped):")
         _format_research(scientific)
         if not scientific:
@@ -256,6 +263,10 @@ def _check(args):
 
 
 def _qa(args):
+    if args.mode == "motion":
+        from .motion import capture
+        _print(capture(args), args.json)
+        return 0
     if args.mode=="visual":
         if not args.out:
             raise personal.LocalKnowledgeError("Visual QA needs --out PATH.")
@@ -447,9 +458,13 @@ def parser():
     check.add_argument("--json",action="store_true")
     check.set_defaults(func=_check)
 
-    qa=sub.add_parser("qa",help="Run visual, task or static HTML checks.")
+    qa=sub.add_parser("qa",help="Run visual, motion, task or static HTML checks.")
     qa.add_argument("html")
-    qa.add_argument("--mode",choices=("visual","tasks","static"),default="visual")
+    qa.add_argument("--mode",choices=("visual","motion","tasks","static"),default="visual")
+    qa.add_argument("--target", help="Motion mode: CSS selector of the draggable element.")
+    qa.add_argument("--drag-x", type=int, default=64, help="Horizontal gesture in CSS pixels.")
+    qa.add_argument("--reenter-ms", type=int, default=180, help="Delay before grabbing again.")
+    qa.add_argument("--observe-ms", type=int, default=1200, help="Observation time after last release.")
     qa.add_argument("--tasks",help="Required for mode=tasks.")
     qa.add_argument("--out",help="Output directory.")
     qa.add_argument("--width",type=int,default=390)

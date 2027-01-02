@@ -13,7 +13,7 @@
 ## Claim protocol
 
 1. Start with an unresolved design question. Retrieve a relevant K-card (not all papers).
-2. Check `verified/claims.json`: direct source summary, study scope, `do_not_infer` limitations.
+2. Check `knowledge/claims.json`: direct source summary, study scope, `do_not_infer` limitations.
 3. Apply a practical design move as a **hypothesis**. Do not make a universal rule from one context.
 4. Validate with actual data, screens, tasks and users where feasible. Report exactly what was tested.
 5. Any new source needs DOI or institutional/publisher identity, actual review scope, exact provenance URL, and explicit claim scope before publication.
@@ -37,3 +37,14 @@ For `A2`, `V02` and `V03`, selected sections of publicly accessible author/insti
 - Verified publication metadata or abstract is **not** peer-review of an AI summary, full-text analysis, replication or evidence of a specific generated UI improvement.
 - Retrieval ranking is not an evidence-quality grade. Claim relevance and strength need separate critical review, including contradictory or unavailable studies.
 - The optional Gemini selector may rank local registered cards, but cannot change verification status or create an approved source.
+
+## Feedback and motion sources (2027-01-02)
+
+The project owner approved the nine selected excerpts and their interpretations. The offline ingestion check matched each excerpt to the fingerprinted document before curation. N42–N50 use the curated registry IDs. The SHA-256 values identify the particular reading copies at `verification_url`. Live pages can change. Source text and private review files stay outside the distribution.
+
+- **N42–N44** cover an Apple session and two Flutter methods. K19 and K20 describe implementation behavior. They carry no VC identifiers and stay outside verified-only results.
+- **N45 and N49** use `selected_primary_text` for the named sections of the primary article. VC19 covers tracking, and VC23 covers naming.
+- **N46–N48** use abstracts in university-hosted articles. VC20–VC22 cover picture judgments and student design ideation.
+- **N50** uses the ACL Anthology abstract. VC24 describes a dataset and its tasks. A dataset description cannot establish the accuracy of this skill.
+
+The scope of each claim ends at the named population, task or dataset. The design operations on K19–K24 still require review in the actual interface.

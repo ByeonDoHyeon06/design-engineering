@@ -1,0 +1,27 @@
+{
+  "description": "Use synthetic values on a test page. Adapt selectors and expected outcomes, including intentional resets. The return control is an in-page action.",
+  "scenarios": [{
+    "id": "resume-review",
+    "user_goal": "Read a related record while editing, then finish and save the original entry.",
+    "success_criterion": "The correct draft, choice, filter, invoking focus and visible row survive the detour. The intended entry saves.",
+    "steps": [
+      {"action":"fill","selector":"#filter","value":"pending"},
+      {"action":"click","selector":"#edit-42"},
+      {"action":"fill","selector":"#memo","value":"Verify item 42"},
+      {"action":"click","selector":"#needs-review"},
+      {"action":"click","selector":"#related"},
+      {"action":"assert_visible","selector":"#detail"},
+      {"action":"click","selector":"#back"},
+      {"action":"assert_focused","selector":"#related"},
+      {"action":"assert_in_viewport","selector":"#related"},
+      {"action":"assert_value","selector":"#memo","value":"Verify item 42"},
+      {"action":"assert_value","selector":"#filter","value":"pending"},
+      {"action":"assert_attribute","selector":"#needs-review","attribute":"aria-pressed","value":"true"},
+      {"action":"press","selector":"#memo","value":"End"},
+      {"action":"press","selector":"#memo","value":"."},
+      {"action":"assert_value","selector":"#memo","value":"Verify item 42."},
+      {"action":"click","selector":"#save"},
+      {"action":"assert_text","selector":"#saved-42","value":"Verify item 42."}
+    ]
+  }]
+}

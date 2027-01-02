@@ -15,7 +15,7 @@ RESOURCES = (
     "SKILL.md", "README.md", "CONTRIBUTING.md", "pyproject.toml", "setup.py",
     "MANIFEST.in", "config.example.json", "requirements-optional.txt",
     "design_engineering/*.py", "scripts/*.py", "knowledge/*.json", "knowledge/*.md",
-    "knowledge/cards/*.md", "methods/*.json", "templates/*.md", "templates/*.json",
+    "knowledge/cards/*.md", "methods/*.json", "templates/*.md", "templates/*.json", "templates/*.html",
     "benchmarks/*.json", "docs/*.md", "i18n/*.md", "assets/**/*.svg", "assets/*.webp",
     "assets/integrations/SOURCES.md",
 )

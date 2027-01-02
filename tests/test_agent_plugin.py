@@ -64,6 +64,8 @@ class AgentPluginTests(unittest.TestCase):
             )
             return json.loads(output)
 
+        for name in ("motion.example.html", "reference-brief.example.json", "return-state.example.json"):
+            self.assertTrue((skill / "templates" / name).is_file())
         check = run("check", "--smoke")
         self.assertTrue(check["ok"])
         self.assertEqual(Path(check["installation"]["root"]), skill.resolve())
@@ -72,3 +74,6 @@ class AgentPluginTests(unittest.TestCase):
         results = run("search", "한글 폰트 줄바꿈", "--scope", "core", "--actions")
         self.assertIn("K16", [item["id"] for item in results["research"]])
         self.assertTrue(results["practice_guidance"]["suggestions"])
+        motion = run("search", "스와이프의 저항감", "--scope", "core", "--actions")
+        self.assertEqual(motion["interpretations"][0]["concept"], "gesture_motion")
+        self.assertEqual(motion["practice_guidance"]["suggestions"][0]["id"], "AG09")

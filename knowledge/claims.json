@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "review_date": "2026-11-14",
-  "disclaimer": "All records checked against the source identification and publisher/institution abstract or official standard page. Full texts were not systematically reviewed. Findings are source-scoped; application guidance in cards is extrapolation unless explicitly noted.",
+  "disclaimer": "Review scope varies by record. See verification_basis and the source verification_scope. Application guidance in cards is extrapolation unless explicitly noted.",
   "claims": [
     {
       "id": "VC01",
@@ -167,6 +167,66 @@
       "source_scope": "Project and design process governance.",
       "do_not_infer": "Full normative requirements were not checked, so do not claim ISO certification/compliance.",
       "verification_basis": "official_scope_abstract"
+    },
+    {
+      "id": "VC19",
+      "source_id": "N45",
+      "evidence_type": "EMPIRICAL",
+      "source_supported_summary": "In the 24-participant chart study, staging reduced tracking error relative to direct animation for Zoom & Filter but increased it for Timestep Scatter Plot.",
+      "source_scope": "Experiment 1, 24 participants locating two marked objects after chart transitions on desktop displays. See §5.1.1 and Figure 6.",
+      "do_not_infer": "Tracking two marked chart elements in these transitions. This does not establish an ideal duration or a general benefit for logos, swipes or other tasks.",
+      "verification_basis": "selected_primary_text",
+      "reviewed_at": "2027-01-02"
+    },
+    {
+      "id": "VC20",
+      "source_id": "N46",
+      "evidence_type": "EMPIRICAL",
+      "source_supported_summary": "Familiar physical size affected preferred framed image size in paired picture judgments. The effect weakened under the detail control in experiment 3.",
+      "source_scope": "Paired judgments of images of real-world objects, experiments 1–3 of Linsen et al.",
+      "do_not_infer": "Real-world objects in images. This yields no prescribed screenshot width or universal hero proportion.",
+      "verification_basis": "publisher_or_institution_abstract",
+      "reviewed_at": "2027-01-02"
+    },
+    {
+      "id": "VC21",
+      "source_id": "N47",
+      "evidence_type": "EMPIRICAL",
+      "source_supported_summary": "Observers placed related objects closer together in experiment 1. The balance effect was weak in experiment 3 and experiment 5 found no evidence of a balance preference.",
+      "source_scope": "Horizontal placement and preference judgments for pictured objects, experiments 1, 3 and 5 of Leyssen et al.",
+      "do_not_infer": "Horizontal composition of pictures. No fixed spacing, gaze sequence or UI task performance follows from these preferences.",
+      "verification_basis": "publisher_or_institution_abstract",
+      "reviewed_at": "2027-01-02"
+    },
+    {
+      "id": "VC22",
+      "source_id": "N48",
+      "evidence_type": "EMPIRICAL",
+      "source_supported_summary": "Students repeated features from both supplied and self-generated first ideas. Both groups showed less fixation in the second ideation phase with design heuristics.",
+      "source_scope": "Student ideation with a supplied example or a self-generated first solution followed by a second phase using design heuristics.",
+      "do_not_infer": "Student design ideation. The phase comparison alone does not isolate the effect of heuristics or prove that two layouts are optimal.",
+      "verification_basis": "publisher_or_institution_abstract",
+      "reviewed_at": "2027-01-02"
+    },
+    {
+      "id": "VC23",
+      "source_id": "N49",
+      "evidence_type": "EMPIRICAL",
+      "source_supported_summary": "In each of five naming domains studied, the probability of two people preferring the same term was below 0.20.",
+      "source_scope": "Spontaneous term choices for targets in five application domains studied by Furnas et al.",
+      "do_not_infer": "Spontaneous term choice in the authors’ tasks. This figure cannot be transferred to Korean feedback, multiword queries or search accuracy.",
+      "verification_basis": "selected_primary_text",
+      "reviewed_at": "2027-01-02"
+    },
+    {
+      "id": "VC24",
+      "source_id": "N50",
+      "evidence_type": "DATASET",
+      "source_supported_summary": "The authors introduced CAmbigNQ with 5,653 ambiguous questions and separated ambiguity detection, clarification generation and answering after clarification.",
+      "source_scope": "CAmbigNQ and a three-task evaluation pipeline for open-domain question answering, as described in the ACL abstract.",
+      "do_not_infer": "Open-domain QA benchmark description. No evidence here of an improvement in Korean design retrieval or a requirement to ask every time.",
+      "verification_basis": "publisher_or_institution_abstract",
+      "reviewed_at": "2027-01-02"
     }
   ]
 }

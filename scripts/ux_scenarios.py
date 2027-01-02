@@ -8,7 +8,7 @@ observable assertion.
 import argparse,json,sys
 from pathlib import Path
 
-ACTIONS={'click','fill','press','assert_visible','assert_hidden','assert_text','assert_url_fragment',
+ACTIONS={'click','fill','press','assert_value','assert_visible','assert_hidden','assert_text','assert_url_fragment',
          'assert_focused','assert_no_overflow','assert_count','assert_attribute','assert_in_viewport','assert_not_obscured'}
 
 
@@ -62,6 +62,9 @@ def exercise(target,scenario_file,out,viewport=390):
                         if action=='click':page.locator(sel).click(timeout=2500)
                         elif action=='fill':page.locator(sel).fill(value,timeout=2500)
                         elif action=='press':page.locator(sel).press(value,timeout=2500)
+                        elif action=='assert_value':
+                            actual=page.locator(sel).input_value(timeout=2500)
+                            if actual!=value:raise AssertionError('control value changed')
                         elif action=='assert_visible':assert page.locator(sel).is_visible(),'not visible'
                         elif action=='assert_hidden':assert page.locator(sel).is_hidden(),'not hidden'
                         elif action=='assert_text':assert value in page.locator(sel).inner_text(timeout=2000),'text not found'

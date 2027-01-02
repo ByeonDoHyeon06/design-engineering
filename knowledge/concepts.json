@@ -659,6 +659,445 @@
         "K18",
         "K06"
       ]
+    },
+    {
+      "id": "return_state",
+      "cues": [
+        "검토",
+        "기록",
+        "목록",
+        "상세",
+        "화면",
+        "메모",
+        "초안",
+        "필터",
+        "스크롤",
+        "폼",
+        "편집",
+        "작성",
+        "draft",
+        "filter",
+        "list",
+        "form"
+      ],
+      "requires": [
+        [
+          "뒤로*",
+          "돌아오*",
+          "돌아왔*",
+          "돌아가*",
+          "갔다 오*",
+          "나갔다 오*",
+          "나갔다 왔*",
+          "갔다 왔*",
+          "다녀오*",
+          "복귀*",
+          "go back",
+          "back navigation",
+          "returning",
+          "돌아올*",
+          "돌아와*",
+          "다녀왔*",
+          "back button"
+        ],
+        [
+          "풀리*",
+          "풀려*",
+          "초기화*",
+          "리셋*",
+          "없어*",
+          "사라*",
+          "날아*",
+          "잃어*",
+          "다시 써*",
+          "유지*",
+          "보존*",
+          "복원*",
+          "복구*",
+          "reset",
+          "lost",
+          "loses",
+          "disappears",
+          "restore",
+          "preserve"
+        ]
+      ],
+      "expand": [
+        "filter",
+        "back navigation",
+        "input state",
+        "focus restoration"
+      ],
+      "cards": [
+        "P11",
+        "P13",
+        "D02"
+      ],
+      "interpretation": {
+        "suggested_query": "상세 화면에서 뒤로 가기 후 입력 중인 메모와 필터, 스크롤 위치, 초점 복원",
+        "clarify": "돌아온 뒤 사라지는 것은 쓰던 내용인가요, 선택한 조건이나 읽던 위치인가요?"
+      },
+      "interpretation_en": {
+        "suggested_query": "form input recovery after back navigation with filters and focus",
+        "clarify": "What changed on return: the draft, selection, scroll position or focus?"
+      }
+    },
+    {
+      "id": "gesture_motion",
+      "cues": [
+        "로고",
+        "버튼",
+        "아이콘",
+        "패널",
+        "캐러셀",
+        "스와이프*",
+        "드래그*",
+        "제스처*",
+        "애니메이션",
+        "모션",
+        "포인터",
+        "motion",
+        "pointer",
+        "swipe",
+        "drag",
+        "gesture",
+        "animation",
+        "스크롤*",
+        "scroll",
+        "overscroll"
+      ],
+      "requires": [
+        [
+          "무중력*",
+          "밀렸다가*",
+          "밀려났*",
+          "탄성*",
+          "관성*",
+          "감쇠*",
+          "저항*",
+          "고무줄*",
+          "튕기*",
+          "튕겨*",
+          "떠다*",
+          "둥둥*",
+          "제자리*",
+          "딱딱*",
+          "뻣뻣*",
+          "뚝 끊*",
+          "스프링*",
+          "spring",
+          "inertia",
+          "resistance",
+          "easing",
+          "overshoot",
+          "momentum",
+          "damping",
+          "움직임*",
+          "멈추*",
+          "감속*",
+          "가속*",
+          "튀어*",
+          "튕겼*",
+          "휙*",
+          "흔들*",
+          "부드럽게 돌아*",
+          "속도가 끊*",
+          "속도 연속*",
+          "velocity",
+          "마찰*",
+          "friction",
+          "rubber band"
+        ]
+      ],
+      "expand": [
+        "motion",
+        "interaction",
+        "pointer release",
+        "temporal behavior"
+      ],
+      "cards": [
+        "K19",
+        "P10",
+        "D06",
+        "K20"
+      ],
+      "interpretation": {
+        "suggested_query": "motion inertia spring return on pointer release",
+        "clarify": "누르는 동안의 저항, 손을 뗀 뒤의 이동, 복귀 중 다시 잡는 순간 중 어디가 어색한가요?"
+      },
+      "interpretation_en": {
+        "suggested_query": "motion inertia spring return on pointer release",
+        "clarify": "Does the problem occur during drag, after release or when grabbing again?"
+      }
+    },
+    {
+      "id": "reference_composition",
+      "cues": [
+        "레퍼런스*",
+        "참고 이미지*",
+        "참고 화면*",
+        "시안*",
+        "아트 디렉션*",
+        "reference",
+        "art direction"
+      ],
+      "requires": [
+        [
+          "구도*",
+          "배치*",
+          "여백*",
+          "크기*",
+          "비례*",
+          "비중*",
+          "무게*",
+          "시선*",
+          "위치*",
+          "가득*",
+          "크게*",
+          "채우*",
+          "채웠*",
+          "작게*",
+          "아래*",
+          "위쪽*",
+          "크롭*",
+          "composition",
+          "placement",
+          "framing",
+          "visual weight",
+          "negative space",
+          "scale",
+          "의도*",
+          "해석*",
+          "intent"
+        ]
+      ],
+      "expand": [
+        "composition",
+        "proportion",
+        "visual weight",
+        "spacing"
+      ],
+      "cards": [
+        "K22",
+        "P07",
+        "K23",
+        "P02",
+        "K08"
+      ],
+      "interpretation": {
+        "suggested_query": "구도와 여백, 주인공의 크기와 배치가 다른 시안 비교",
+        "clarify": "레퍼런스에서 유지할 것은 주인공의 크기, 섹션 경계와의 관계, 주변 여백 중 무엇인가요?"
+      },
+      "interpretation_en": {
+        "suggested_query": "composition spacing proportion and visual weight",
+        "clarify": "What should carry over from the reference: subject size, edge placement or negative space?"
+      }
+    },
+    {
+      "id": "spring_response",
+      "cues": [
+        "모션",
+        "애니메이션",
+        "제스처*",
+        "드래그*",
+        "스와이프*",
+        "로고",
+        "motion",
+        "gesture",
+        "animation",
+        "drag",
+        "swipe",
+        "swiftui",
+        "flutter",
+        "ui",
+        "interface",
+        "인터랙션*",
+        "transition",
+        "animated",
+        "spring",
+        "스프링*"
+      ],
+      "requires": [
+        [
+          "스프링*",
+          "감쇠*",
+          "무중력*",
+          "관성*",
+          "속도*",
+          "spring",
+          "inertia",
+          "damping",
+          "velocity",
+          "강성*",
+          "질량*",
+          "stiffness",
+          "retargeting",
+          "bounce",
+          "overshoot",
+          "settling",
+          "mass"
+        ]
+      ],
+      "expand": [
+        "release velocity",
+        "spring damping ratio"
+      ],
+      "cards": [
+        "K19"
+      ]
+    },
+    {
+      "id": "edge_resistance",
+      "cues": [
+        "스크롤*",
+        "제스처*",
+        "스와이프*",
+        "드래그*",
+        "캐러셀",
+        "패널",
+        "swipe",
+        "drag",
+        "scroll",
+        "overscroll"
+      ],
+      "requires": [
+        [
+          "경계*",
+          "고무줄*",
+          "저항*",
+          "마찰*",
+          "끝에서*",
+          "rubber band",
+          "friction",
+          "resistance",
+          "overscroll"
+        ]
+      ],
+      "expand": [
+        "swipe resistance",
+        "overscroll friction"
+      ],
+      "cards": [
+        "K20"
+      ]
+    },
+    {
+      "id": "transition_tracking",
+      "cues": [
+        "차트*",
+        "그래프*",
+        "산점도*",
+        "chart",
+        "scatter plot",
+        "scatterplot",
+        "bars"
+      ],
+      "requires": [
+        [
+          "전환*",
+          "움직*",
+          "추적*",
+          "애니메이션*",
+          "놓쳐*",
+          "놓치*",
+          "tracking",
+          "animation",
+          "transitions",
+          "transition",
+          "animated"
+        ]
+      ],
+      "expand": [
+        "chart transition",
+        "object tracking"
+      ],
+      "cards": [
+        "K21"
+      ]
+    },
+    {
+      "id": "reference_fixation",
+      "cues": [
+        "시안*",
+        "레퍼런스*",
+        "참고 이미지*",
+        "디자인*",
+        "sketch",
+        "reference",
+        "design"
+      ],
+      "requires": [
+        [
+          "고착*",
+          "답습*",
+          "똑같*",
+          "반복*",
+          "그대로*",
+          "베끼*",
+          "따라하*",
+          "fixation",
+          "copying",
+          "copied"
+        ]
+      ],
+      "expand": [
+        "design fixation",
+        "initial example"
+      ],
+      "cards": [
+        "K23",
+        "P03",
+        "K08"
+      ]
+    },
+    {
+      "id": "feedback_clarification",
+      "cues": [
+        "피드백*",
+        "검색어*",
+        "검색*",
+        "요청*",
+        "질의*",
+        "feedback",
+        "query",
+        "search",
+        "vocabulary",
+        "질문*",
+        "언어*",
+        "prompt"
+      ],
+      "requires": [
+        [
+          "모호*",
+          "애매*",
+          "감각적*",
+          "표현*",
+          "바꾸*",
+          "바꿔*",
+          "자연어*",
+          "확인 질문*",
+          "명확*",
+          "불일치*",
+          "ambiguous",
+          "clarification",
+          "mismatch",
+          "reformulation",
+          "ambiguity",
+          "vague"
+        ]
+      ],
+      "expand": [
+        "clarification question",
+        "vocabulary mismatch"
+      ],
+      "cards": [
+        "K24"
+      ]
     }
+  ],
+  "require_context_for": [
+    "spring",
+    "스프링",
+    "자연어"
   ]
 }

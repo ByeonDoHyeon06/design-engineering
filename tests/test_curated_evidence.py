@@ -7,8 +7,8 @@ class CuratedEvidenceTests(unittest.TestCase):
         p=subprocess.run([sys.executable,str(ROOT/'scripts/audit_evidence.py')],capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
         report=json.loads(p.stdout)
-        self.assertEqual(report['added_curated_cards'],15)
-        self.assertEqual(report['curated_claims'],18)
+        self.assertEqual(report['added_curated_cards'],19)
+        self.assertEqual(report['curated_claims'],24)
         self.assertGreater(report['legacy_sources_without_reverification'],0)
     def test_bilingual_retrieval(self):
         sys.path.insert(0,str(ROOT/'scripts'))
@@ -34,7 +34,7 @@ class CuratedEvidenceTests(unittest.TestCase):
         sources={x['id']:x for x in json.loads((ROOT/'knowledge/sources.json').read_text())['records']}
         for c in claims:
             self.assertTrue(sources[c['source_id']].get('reverified_at'))
-            self.assertIn(c['verification_basis'],['publisher_or_institution_abstract','official_standard_text','official_scope_abstract'])
+            self.assertIn(c['verification_basis'],['publisher_or_institution_abstract','official_standard_text','official_scope_abstract','selected_primary_text'])
     def test_no_external_pdfs_or_references(self):
         self.assertFalse(list(ROOT.rglob('*.pdf')))
         self.assertFalse((ROOT/'inspiration').exists())

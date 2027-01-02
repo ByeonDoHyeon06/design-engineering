@@ -83,6 +83,24 @@ class DesignExecutionTests(unittest.TestCase):
         self.assertFalse(result["ready"])
         self.assertTrue(any("rights" in w or "source" in w for w in result["warnings"]))
 
+    def test_same_reference_requires_two_spatial_readings(self):
+        self.brief["reference"] = {"source": "local sketch", "subject_id": "services"}
+        plan = self._ready_plan()
+        self.assertFalse(design_plan.inspect(plan)["ready"])
+        plan["reference_reading"].update(observed="Subject touches the lower edge",
+                                         intent_hypothesis="Make the preview the focal point",
+                                         preserve="Keep the same screen and label")
+        for direction in plan["directions"]:
+            direction["framing"].update(subject_scale="half width", placement="bottom edge",
+                                         negative_space="open on left", visual_weight="dominant",
+                                         mobile_crop="keep the primary action visible")
+        self.assertFalse(design_plan.inspect(plan)["ready"])
+        plan["directions"][1]["framing"]["placement"] = "centered inset"
+        self.assertTrue(design_plan.inspect(plan, require_ready=True)["ok"])
+        self.brief["reference"]["subject_id"] = "missing"
+        with self.assertRaises(design_plan.DesignPlanError):
+            design_plan.scaffold(self.brief)
+
     def test_duplicate_directions_and_missing_blocks_are_not_ready(self):
         plan=self._ready_plan()
         plan["directions"][1]=dict(plan["directions"][0])

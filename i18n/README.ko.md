@@ -157,6 +157,7 @@ de review --list
 | 하고 싶은 일 | 가이드 |
 | --- | --- |
 | 실제 문구로 화면 설계하기 | [조판과 글쓰기](../docs/typography-writing.md) · [설계와 구현](../docs/design-execution.md) |
+| 피드백 해석하기 | [작업 복귀, 제스처, 구도 비교](../docs/feedback.md#한국어-예시) · [직접 움직여 보는 HTML 예제](../templates/motion.example.html) |
 | 수정 결과 검증하기 | [화면 검토](../docs/visual-critique.md) · [사용 과제](../docs/ux-validation.md) · [블라인드 비교](../docs/design-evaluation.md) |
 | 제안의 근거 확인하기 | [출처와 적용 범위](../docs/provenance-and-actions.md) · [근거 검증 기준](../knowledge/VERIFICATION-POLICY.md) |
 | 자료 관리하기 | [CLI와 개인 설정](../docs/personal-knowledge.md) · [연구 자료 관리](../docs/knowledge-management.md) |

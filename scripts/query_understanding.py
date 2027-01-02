@@ -52,21 +52,52 @@ def _cue_matches(q, cue):
         return any(t==stem+ending for t in q.split() for ending in endings)
     return False
 
+def _feedback_cues(q, concept):
+    """Require a UI subject and every contextual cue group. '*' marks Korean stems."""
+    found = []
+    for group in [concept['cues'], *concept['requires']]:
+        hits = []
+        for cue in group:
+            if cue.endswith('*'):
+                stem = re.escape(norm(cue)).replace(r'\ ', r'\s*')
+                hit = re.search(r'(?<!\w)' + stem + '[가-힣]*', q)
+                if hit:
+                    hits.append(hit.group())
+            elif _cue_matches(q, cue):
+                hits.append(cue)
+        if not hits:
+            return []
+        found.extend(hits)
+    # A word shared by the subject and the qualifier cannot supply both.
+    return list(dict.fromkeys(found)) if len(set(found)) > 1 else []
+
+
 def analyze(question, concepts_path=CONCEPTS):
     data=json.loads(Path(concepts_path).read_text(encoding='utf-8'))
     q=norm(question)
     matches=[]
     for concept in data['concepts']:
-        cues=[norm(c) for c in concept['cues']]
-        found=[c for c in cues if _cue_matches(q,c)]
+        if 'requires' in concept:
+            found = _feedback_cues(q, concept)
+        else:
+            cues=[norm(c) for c in concept['cues']]
+            found=[c for c in cues if _cue_matches(q,c)]
         if found:
             matches.append({'id':concept['id'],'matched':found,'expand':concept['expand'],
                             'cards':concept['cards'],'strength':min(3,len(found)),
                             'has_domain_anchor':any(c not in CONTEXT_DEPENDENT_CUES for c in found)})
+            if 'requires' in concept:
+                matches[-1]['context_matched'] = True
+            if 'interpretation' in concept:
+                key = 'interpretation' if re.search('[가-힣]', q) else 'interpretation_en'
+                matches[-1]['interpretation'] = concept.get(key, concept['interpretation'])
     matches.sort(key=lambda x:(-x['strength'],x['id']))
     expanded=[]
     for concept in matches[:6]:
         for term in concept['expand']:
             if term not in expanded: expanded.append(term)
+    missing_context = not matches and any(_cue_matches(q, term)
+                                          for term in data.get('require_context_for', []))
     return {'original':question,'parts':parts(question),'concepts':matches,
+            'missing_context':missing_context,
             'expansions':expanded[:35], 'mode':'offline_rule_based_concept_expansion'}

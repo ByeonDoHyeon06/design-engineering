@@ -157,6 +157,7 @@ Review the draft first. If you approve it, replace `DRAFT_PATH` with the listed 
 | I want to… | Guides |
 | --- | --- |
 | Design with real copy | [Typography and writing](docs/typography-writing.md) · [Design planning](docs/design-execution.md) |
+| Interpret feedback | [State restoration, gesture motion and art direction](docs/feedback.md) · [Interactive example](templates/motion.example.html) |
 | Verify a change | [Visual review](docs/visual-critique.md) · [Task scenarios](docs/ux-validation.md) · [Blind comparisons](docs/design-evaluation.md) |
 | Trace a suggestion | [Sources and actions](docs/provenance-and-actions.md) · [Evidence policy](knowledge/VERIFICATION-POLICY.md) |
 | Manage knowledge | [CLI and preferences](docs/personal-knowledge.md) · [Research library](docs/knowledge-management.md) |

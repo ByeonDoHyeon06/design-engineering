@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "note": "Curated bilingual checks for feedback retrieval and abstention. No user performance claims.",
+  "cases": [
+    {"question": "로고를 드래그하다 손을 떼면 속도가 끊겨요", "relevant": ["K19"]},
+    {"question": "spring damping ratio and stiffness", "relevant": ["K19"]},
+    {"question": "스크롤 끝에서 고무줄처럼 저항이 느껴지게", "relevant": ["K20", "K19"]},
+    {"question": "overscroll friction at the edge of a scroll view", "relevant": ["K20"]},
+    {"question": "산점도 전환 중에 보던 점을 놓쳐요", "relevant": ["K21"]},
+    {"question": "object tracking during animated chart transitions", "relevant": ["K21"]},
+    {"question": "참고 이미지처럼 화면이 아래를 크게 채웠으면 해요", "relevant": ["K22", "P07"]},
+    {"question": "reference composition and negative space", "relevant": ["K22", "P07"]},
+    {"question": "첫 시안의 구도를 자꾸 반복해요", "relevant": ["K23", "K08"]},
+    {"question": "design fixation on the first sketch", "relevant": ["K23", "K08"]},
+    {"question": "모호한 피드백을 검색어로 바꿔 주세요", "relevant": ["K24"]},
+    {"question": "clarification question for ambiguous feedback", "relevant": ["K24"]},
+    {"question": "좀 더 부드럽게", "relevant": []},
+    {"question": "a car suspension spring", "relevant": []},
+    {"question": "자연어 처리", "relevant": []},
+    {"question": "무중력에서 유리컵을 밀었다가 놓기", "relevant": []}
+  ]
+}

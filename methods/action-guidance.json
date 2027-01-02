@@ -336,6 +336,95 @@
         "Run task-specific functional and keyboard tests separately."
       ],
       "guidance_kind": "practitioner_design_hypothesis"
+    },
+    {
+      "id": "AG08",
+      "name": "Resume work after a detour",
+      "requires_concept": "return_state",
+      "linked_card_ids": [
+        "P11",
+        "P13",
+        "D02"
+      ],
+      "problem": "A detour may reset an unfinished task.",
+      "when": "A reader leaves a list or editor and returns to the same item.",
+      "options": [
+        "Test list → edit → detour → return → save. Check the draft, selection, filter, scroll anchor and focus separately.",
+        "Compare an in-place inspection with a separate detail route that restores the originating control."
+      ],
+      "failure_modes": [
+        "Restoring by row number after sorting.",
+        "Leaking an unfinished draft into another item or account."
+      ],
+      "countercases": [
+        "A deliberate discard or permission change can invalidate an old draft. Verify the intended lifetime separately for reload."
+      ],
+      "checks": [
+        "Type a unique fragment, follow a detail link, return and continue typing. Save only the intended item.",
+        "Check the invoking control, selected values and scroll anchor. Repeat after a failed save and an account switch."
+      ],
+      "guidance_kind": "practitioner_design_hypothesis",
+      "option_ko": "목록 → 편집 → 다른 기록 → 복귀 → 저장 순서로 같은 항목의 초안, 선택값, 필터, 스크롤과 초점을 각각 확인하세요."
+    },
+    {
+      "id": "AG09",
+      "name": "Gesture resistance and interrupted return",
+      "requires_concept": "gesture_motion",
+      "linked_card_ids": [
+        "K19",
+        "P10",
+        "D06",
+        "K20"
+      ],
+      "problem": "A control snaps or jumps during release or re-entry.",
+      "when": "A direct gesture should communicate continuity or a boundary.",
+      "options": [
+        "Compare press, release, peak travel and a second grab on one timeline.",
+        "Compare a direct stop with a velocity-preserving release. At a bounded edge, reduce additional travel progressively."
+      ],
+      "failure_modes": [
+        "Restarting from the origin on a second press.",
+        "Inferring inertia from a stationary screenshot."
+      ],
+      "countercases": [
+        "Use immediate feedback for precise controls or reduced motion. Do not add a spring to every interaction."
+      ],
+      "checks": [
+        "Log pointer times and element position. Compare continued travel, peak displacement, re-entry jump and final offset.",
+        "Repeat with reduced motion and keyboard input. Verify the same action completes."
+      ],
+      "guidance_kind": "practitioner_design_hypothesis",
+      "option_ko": "누른 순간, 손을 뗀 직후, 가장 멀리 간 지점, 복귀 중 재입력을 같은 시간축에서 비교하세요."
+    },
+    {
+      "id": "AG10",
+      "name": "Compare spatial readings of a reference",
+      "requires_concept": "reference_composition",
+      "linked_card_ids": [
+        "K22",
+        "P07",
+        "K23",
+        "P02",
+        "K08"
+      ],
+      "problem": "A style change can hide a mismatch in placement.",
+      "when": "A supplied example constrains the relation between the subject and its surroundings.",
+      "options": [
+        "Use identical copy and subject matter in two compositions. Vary scale, placement and negative space.",
+        "Record visible edges and negative space separately from inferred intent. Change framing before replacing the subject."
+      ],
+      "failure_modes": [
+        "Changing colors or substituting a code sample when the request concerns the size of the actual screen."
+      ],
+      "countercases": [
+        "If the supplied example concerns tone only, confirm that its geometry is relevant before adopting it."
+      ],
+      "checks": [
+        "Compare both directions at the same viewport and crop. Record the first visible subject and what remains above the fold.",
+        "Check mobile cropping and primary action visibility. Document the selected direction and cost."
+      ],
+      "guidance_kind": "practitioner_design_hypothesis",
+      "option_ko": "같은 실제 화면과 문구로 주인공의 크기, 위치, 여백이 다른 두 구도를 나란히 비교하세요."
     }
   ]
 }
