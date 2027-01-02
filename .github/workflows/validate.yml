@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check tracked files for private source documents and review data
+        run: python scripts/check_publication.py
+
       - name: Check installed skill contents
         run: python scripts/validate_install.py --root . --smoke
 

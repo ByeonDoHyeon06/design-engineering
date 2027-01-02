@@ -30,3 +30,8 @@ test-results/
 *.egg-info/
 build/
 dist/
+
+# Source documents and private evidence reviews
+*.[pP][dD][fF]
+*.review.json
+papers/

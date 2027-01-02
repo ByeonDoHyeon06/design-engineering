@@ -52,8 +52,36 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(len(result),1)
         catalog=json.loads((self.base/'knowledge/catalog.json').read_text())
         self.assertIn(result[0]['id'],[r['id'] for r in catalog['records']])
-        self.assertTrue((self.base/result[0]['path']).is_file())
+        card=(self.base/result[0]['path']).read_text(encoding='utf8')
+        self.assertIn('Page 1',card)
+        self.assertIn(c['claim_text'],card)
+        self.assertIn('**Verified claim IDs:** none',card)
+        self.assertNotIn('Evidence excerpt',card)
+        public=card+json.dumps(catalog)+(self.base/'knowledge/sources.json').read_text()
+        self.assertNotIn('Users in the pilot study',public)
+        self.assertNotIn(str(self.sample),public)
+        self.assertEqual(json.loads(f.read_text())['candidates'][0]['evidence_quote'],c['evidence_quote'])
         with self.assertRaises(IngestError):commit(f,confirm=True,reviewer='human',root=self.base)
+    def test_copied_excerpt_in_public_prose_aborts_before_writes(self):
+        import shutil
+        f=prepare(self.sample,**self.kw)
+        data=json.loads(f.read_text())
+        c=data['candidates'][0]
+        quote='Users in the pilot study compared grouped items to ungrouped items.'
+        c.update(status='approved',evidence_quote=quote,claim_text='A comparison in a small pilot',
+                 limitations='Small sample',queries=['grouping'],problem_signals=['layout'],
+                 reasoning_moves=['Consider: '+quote.upper()])
+        f.write_text(json.dumps(data))
+        (self.base/'knowledge').mkdir()
+        for name in ['catalog.json','sources.json']:
+            shutil.copy(ROOT/'knowledge'/name,self.base/'knowledge'/name)
+        with self.assertRaisesRegex(IngestError,'Private excerpt'):
+            commit(f,confirm=True,reviewer='human',root=self.base)
+        self.assertFalse((self.base/'knowledge/cards').exists())
+        self.assertEqual(json.loads(f.read_text())['status'],'pending_review')
+        for name in ['catalog.json','sources.json']:
+            self.assertEqual((self.base/'knowledge'/name).read_bytes(),(ROOT/'knowledge'/name).read_bytes())
+
     def test_quote_flag_tampering_fails(self):
         f=prepare(self.sample,**self.kw)
         o=json.loads(f.read_text());c=o['candidates'][0]

@@ -163,6 +163,10 @@ de review --list
 | 자료 관리하기 | [CLI와 개인 설정](../docs/personal-knowledge.md) · [연구 자료 관리](../docs/knowledge-management.md) |
 | 개발에 참여하기 | [프로젝트 구조](../docs/architecture.md) · [기여 안내](../CONTRIBUTING.md) |
 
+## 라이선스
+
+코드와 실행 예제에는 [MIT](../LICENSES/MIT.txt), 직접 작성한 문서와 지식 카드, 설명용 도표에는 [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)을 적용합니다. 인용한 자료에는 각 원저작물의 이용 조건이 적용됩니다. [적용 범위](../LICENSE)와 [로고·아이콘 출처](../assets/integrations/SOURCES.md)를 확인하세요.
+
 <p align="center">
   <img src="../assets/design-engineering-mark.webp" width="46" height="46" alt="" /><br>
   <a href="#프로젝트-소개">프로젝트 소개로 돌아가기 ↑</a>

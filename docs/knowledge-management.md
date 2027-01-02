@@ -24,6 +24,12 @@ python scripts/knowledge_ingest.py prepare paper.md \
 
 Examine the review JSON inside `.local/ingestion/`: source identity, access rights, exact text excerpt, page/location, the supported claim, study scope, limitations and counterexamples. A matching quotation is necessary but not sufficient to approve a causal interpretation. Only a human-reviewed proposal may be committed with `approve --reviewer ... --confirm`. The ingester rejects an existing matching source fingerprint or normalized DOI/URL; do not circumvent this by inventing an ID.
 
+### Keep evidence excerpts local
+
+The review record in `.local/ingestion/` retains the exact quote and source path. Approval still checks the original file fingerprint and the quoted page. The public card contains the reviewed interpretation, attribution and page locator. The registry retains bibliographic data, the source fingerprint, reviewer label and rights note. Use a public reviewer label and keep personal details out of those fields.
+
+Write each public field in your own words. The importer rejects direct reuse of an excerpt as a prose field and catches longer excerpts embedded in prose. Manual comparison remains necessary for partial quotations, figures and close paraphrases. Neither review approval nor a public source URL grants permission to redistribute an original. See the [license scope](../LICENSE) and [publication checks](../CONTRIBUTING.md#licensing-and-publication-checks).
+
 ## 3. Keep verification separate from lifecycle
 
 - **Source status** says what was accessed and reverified. Abstracts, drafts, full text and interviews are not interchangeable.

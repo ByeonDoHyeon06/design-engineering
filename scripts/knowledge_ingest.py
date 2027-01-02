@@ -129,7 +129,7 @@ def prepare(filepath, *, title, authors, url='', rights='user-provided-unverifie
         'extraction':{'mode':mode,'chunks_processed':len(chunks),'all_pages_processed':len(chunks)==len(slices(pages,max_chunks=MAX_PAGES)),
                        'coverage_notice':'Excerpt/chunk extraction only. Unprocessed pages may contain contrary evidence.'},
         'candidates':proposals,
-        'review_instructions':'For each candidate verify claims and source context manually. Set status to approved, fill claim_text, limitations, queries and problem_signals. Then run approve --confirm. Approval is human responsibility.'}
+        'review_instructions':'Keep this record private. Write original summaries and check rights before publication. For each candidate verify claims and source context manually. Set status to approved, fill claim_text, limitations, queries and problem_signals. Then run approve --confirm. Approval is human responsibility.'}
     root.mkdir(parents=True,exist_ok=True)
     target=root/(digest[:16]+'.review.json')
     if target.exists():raise IngestError(f'Review file already exists; inspect before overwriting: {target}')
@@ -172,6 +172,10 @@ def commit(review_path, *, confirm=False, reviewer='', root=None):
     source_id='U'+sha[:12].upper()
     if any(s.get('id')==source_id or s.get('sha256')==sha for s in sources['records']):
         raise IngestError('Source already registered; duplicate ingestion prevented.')
+    # Check public prose against the private excerpts before writing any card.
+    # Short shared labels can occur naturally in an independent summary.
+    excerpts = {' '.join(c['evidence_quote'].split()).casefold() for c in doc['candidates']
+                if isinstance(c.get('evidence_quote'), str) and c['evidence_quote'].strip()}
     ids={x['id'] for x in catalog['records']}; added=[]; rendered=[]
     for num,c in enumerate(approved,1):
         if not c.get('quote_verified') or not c.get('evidence_quote') or not c.get('claim_text'):
@@ -182,6 +186,12 @@ def commit(review_path, *, confirm=False, reviewer='', root=None):
             raise IngestError(f"Candidate {c.get('id')} requires limitations, queries, signals.")
         if c.get('draft_origin') not in ('offline_excerpt_no_claim','gemini_unverified'):
             raise IngestError('Unknown candidate provenance.')
+        prose = [c['claim_text'], c['limitations'], *c['queries'], *c['problem_signals'],
+                 *c.get('reasoning_moves', [])]
+        for value in prose:
+            text = ' '.join(str(value).split()).casefold()
+            if text in excerpts or any(len(q) >= 24 and q in text for q in excerpts):
+                raise IngestError('Private excerpt found in public fields. Write an original summary.')
         uid=f'K{sha[:10].upper()}{num:02d}'
         if uid in ids:raise IngestError('Duplicate catalog id.')
         ids.add(uid)
@@ -189,23 +199,26 @@ def commit(review_path, *, confirm=False, reviewer='', root=None):
         path=f'knowledge/cards/{uid}.md'
         md=f'''# {uid} — {title}
 
-**Type:** {c.get('kind','RESEARCH')} — **Source ID:** {source_id}
+**Type:** {safe_md(c.get('kind','RESEARCH'))} — **Source ID:** {source_id}
+**Verification level:** Human review of a local excerpt and interpretation.
+**Verified claim IDs:** none (separate claim registration required)
 **Approval:** reviewed by {safe_md(reviewer)}; source claim remains context-dependent.
 **Access:** {safe_md(source.get('access_level',''))}; copyright/rights: {safe_md(source.get('rights',''))}.
 
-## Use when
+## When to retrieve
 {chr(10).join('- '+safe_md(x) for x in c['problem_signals'])}
 
 ## Source-grounded claim (reviewed interpretation)
 {safe_md(c['claim_text'])}
 
-## Evidence excerpt (page {int(c['evidence_page'])})
-> {safe_md(c['evidence_quote'])}
+## Provenance
+{safe_md(source['authors'])}. {safe_md(source['title'])}. Page {int(c['evidence_page'])} of the reviewed copy.
+See {source_id} in the source registry for the reference and document fingerprint.
 
 ## Transferable reasoning moves
 {chr(10).join('- '+safe_md(x) for x in c.get('reasoning_moves',[])) or '- Apply only if suited to the current task.'}
 
-## Limitations / opposing conditions
+## Countercases and limitations
 {safe_md(c['limitations'])}
 
 ## Verify the output
