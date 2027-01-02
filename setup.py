@@ -12,6 +12,10 @@ class BundleSkillResources(_build_py):
         repo = Path(__file__).resolve().parent
         dest = Path(self.build_lib) / "design_engineering" / "_bundled"
         dest.mkdir(parents=True, exist_ok=True)
+        # Incremental wheel builds otherwise retain renamed or retired artwork.
+        built_assets = dest / "assets"
+        if built_assets.is_dir():
+            shutil.rmtree(built_assets)
         # These directories are the canonical source; _bundled exists only in build output.
         for name in ("scripts", "knowledge", "methods", "templates",
                      "docs", "benchmarks", "assets", "i18n"):

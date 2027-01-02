@@ -33,6 +33,9 @@ class AgentPluginTests(unittest.TestCase):
             entries = plugin.namelist()
             self.assertEqual([p for p in entries if p.endswith("SKILL.md")], ["skills/design-engineering/SKILL.md"])
             self.assertEqual(plugin.read("skills/design-engineering/SKILL.md"), (ROOT / "SKILL.md").read_bytes())
+            for asset in (ROOT / "assets/readme").rglob("*.svg"):
+                entry = "skills/design-engineering/" + asset.relative_to(ROOT).as_posix()
+                self.assertEqual(plugin.read(entry), asset.read_bytes())
             self.assertTrue(all(p == "plugin.json" or p.startswith("skills/design-engineering/") for p in entries))
             for p in entries:
                 self.assertFalse(set(Path(p).parts) & {"..", ".cache", ".local", ".design-engineering",

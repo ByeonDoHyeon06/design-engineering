@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="assets/hero-system-mobile.svg" />
-    <img src="assets/hero-system.svg" width="100%" alt="Design Engineering" />
+    <source media="(max-width: 640px)" srcset="assets/readme/mobile/hero-system.svg" />
+    <img src="assets/readme/desktop/hero-system.svg" width="100%" alt="Design Engineering" />
   </picture>
 </h1>
 
@@ -90,8 +90,8 @@ For a managed installation, substitute `python /path/to/design-engineering/scrip
 Can the title break between the city and the event name? If it can, compare that break with a smaller single line. Check whether the date still stands out and the ticket link stays visible.
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/validation-study-mobile.svg" />
-  <img src="assets/validation-study.svg" width="100%" alt="Illustration of a clipped 서울 Design Week title and a two-line alternative with 서울 above Design Week." />
+  <source media="(max-width: 640px)" srcset="assets/readme/mobile/validation-study.svg" />
+  <img src="assets/readme/desktop/validation-study.svg" width="100%" alt="Illustration of a clipped 서울 Design Week title and a two-line alternative with 서울 above Design Week." />
 </picture>
 
 *Layout study for an example event. Test the changes on your own page.*
@@ -116,8 +116,8 @@ Open the screenshots at **320, 390 and 1440 px**. Read the full title, check the
 <summary><strong>How the agent compares design options</strong></summary>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/process-loop-mobile.svg" />
-  <img src="assets/process-loop.svg" width="100%" alt="Frame the task, research the question, compare options, build the interface, check it and revise." />
+  <source media="(max-width: 640px)" srcset="assets/readme/mobile/process-loop.svg" />
+  <img src="assets/readme/desktop/process-loop.svg" width="100%" alt="Frame the task, research the question, compare options, build the interface, check it and revise." />
 </picture>
 
 Give the agent real content and a task the reader should be able to finish. Ask it to explain which alternatives it considered, what each would cost, and what it observed after making the change. [Design execution guide →](docs/design-execution.md)
@@ -128,8 +128,8 @@ Give the agent real content and a task the reader should be able to finish. Ask 
 <summary><strong>How to save a project preference</strong></summary>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/knowledge-context-mobile.svg" />
-  <img src="assets/knowledge-context.svg" width="100%" alt="Research carries source limits. Reviewed preferences apply within a user, project or session scope." />
+  <source media="(max-width: 640px)" srcset="assets/readme/mobile/knowledge-context.svg" />
+  <img src="assets/readme/desktop/knowledge-context.svg" width="100%" alt="Research carries source limits. Reviewed preferences apply within a user, project or session scope." />
 </picture>
 
 Core research and personal guidance are listed separately. A project preference starts as a local draft.
