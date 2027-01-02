@@ -35,9 +35,13 @@ class CuratedEvidenceTests(unittest.TestCase):
         for c in claims:
             self.assertTrue(sources[c['source_id']].get('reverified_at'))
             self.assertIn(c['verification_basis'],['publisher_or_institution_abstract','official_standard_text','official_scope_abstract','selected_primary_text'])
-    def test_no_external_pdfs_or_references(self):
+    def test_references_contain_only_skill_guides(self):
         self.assertFalse(list(ROOT.rglob('*.pdf')))
         self.assertFalse((ROOT/'inspiration').exists())
-        self.assertFalse((ROOT/'references').exists())
+        # Only first-party guides linked directly from the skill belong here.
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for guide in (ROOT / "references").iterdir():
+            self.assertTrue(guide.is_file() and guide.suffix == ".md", guide)
+            self.assertIn(f"(references/{guide.name})", skill)
 
 if __name__=='__main__':unittest.main()

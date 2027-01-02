@@ -52,15 +52,17 @@ Claude Code 안에서 두 명령을 차례로 실행하세요.
 <details>
 <summary><strong>Agent Plugins</strong> · ZIP 설치</summary>
 
-[GitHub Actions](https://github.com/ByunDoHyun06/design-engineering/actions/workflows/validate.yml)에서 검증에 성공한 실행 기록을 열고 `design-engineering-plugins`를 내려받아 압축을 푸세요. 직접 빌드하려면 Git으로 복제한 저장소에서 `python tools/build_plugin.py`를 실행하세요. `dist/`에 ZIP 파일 두 개가 생깁니다.
+[GitHub Actions](https://github.com/ByunDoHyun06/design-engineering/actions/workflows/validate.yml)에서 검증에 성공한 실행 기록을 열고 `design-engineering-plugins`를 내려받아 압축을 푸세요. 직접 빌드하려면 Git으로 복제한 저장소에서 `python scripts/build_plugin.py`를 실행하세요. `dist/`에 ZIP 파일 두 개가 생깁니다.
 
-**표준 플러그인** · `design-engineering.zip`을 별도 폴더에 푸세요. [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md)을 지원하는 도구에서 `plugin.json`이 있는 폴더를 불러오세요. 같은 폴더에서 다음 명령으로 설치 상태를 확인할 수 있습니다.
+**표준 플러그인** · `design-engineering.zip`을 별도 폴더에 푸세요. [Agent Plugins 1.1.0](https://agent-plugins.org/specification)을 지원하는 도구에서 `plugin.json`이 있는 폴더를 불러오세요. 같은 폴더에서 다음 명령으로 설치 상태를 확인할 수 있습니다.
 
 ```bash
 python skills/design-engineering/scripts/de.py check --smoke
 ```
 
-**Codex CLI** · `design-engineering-codex.zip`을 로컬 마켓플레이스로 쓸 폴더에 풀고 그 안에서 아래 명령을 실행하세요. 설치한 뒤에도 이 폴더는 그대로 두세요.
+표준 훅을 지원하는 도구에서 훅을 켜고 `python3`를 사용할 수 있으면 HTML 수정 후 중복 ID와 연결 대상이 없는 페이지 내 링크를 검사합니다. 검사 결과는 문제 유형과 개수만 알려 줍니다. 브라우저를 실행하거나 페이지 내용을 외부로 보내지 않습니다.
+
+**Codex CLI** · Codex CLI 0.172.0과 호환되도록 1.0.0 규격으로 제공합니다. 스킬과 지식 데이터는 동일하며 자동 검사 훅은 제외했습니다. `design-engineering-codex.zip`을 로컬 마켓플레이스로 쓸 폴더에 풀고 그 안에서 아래 명령을 실행하세요. 설치한 뒤에도 이 폴더는 그대로 두세요.
 
 ```bash
 codex plugin marketplace add .
@@ -110,7 +112,7 @@ de search "한글과 영문이 섞인 제목은 어떻게 줄바꿈할까?" --ac
 de qa index.html --mode visual --out review-before
 ```
 
-**320px, 390px, 1440px** 캡처를 열어 제목과 날짜가 모두 보이는지 확인하세요. 브라우저에서 키보드로 예매 링크까지 이동해 보고, 남은 문제는 `critique.json`에 기록하세요. [화면 검토 가이드 →](../docs/visual-critique.md)
+**320px, 390px, 1440px** 캡처를 열어 제목과 날짜가 모두 보이는지 확인하세요. 브라우저에서 키보드로 예매 링크까지 이동해 보고, 남은 문제는 `critique.json`에 기록하세요. [화면 검토 가이드 →](../references/visual-critique.md)
 
 <details>
 <summary><strong>에이전트가 설계안을 비교하는 과정</strong></summary>
@@ -120,7 +122,7 @@ de qa index.html --mode visual --out review-before
   <img src="../assets/readme/desktop/process-loop.svg" width="100%" alt="사용자 목표 파악, 자료 조사, 대안 비교, 구현, 화면 검토와 수정으로 이어지는 과정" />
 </picture>
 
-실제 문구와 사용자가 화면에서 마쳐야 할 일을 알려 주세요. 어떤 대안을 검토했는지, 각 안의 장단점은 무엇인지, 수정 후 화면에서 무엇을 확인했는지 설명해 달라고 요청하세요. [설계와 구현 가이드 →](../docs/design-execution.md)
+실제 문구와 사용자가 화면에서 마쳐야 할 일을 알려 주세요. 어떤 대안을 검토했는지, 각 안의 장단점은 무엇인지, 수정 후 화면에서 무엇을 확인했는지 설명해 달라고 요청하세요. [설계와 구현 가이드 →](../references/design-execution.md)
 
 </details>
 
@@ -139,7 +141,7 @@ de add "제목에 들어가는 행사명은 원문 그대로 유지해 주세요
 de review --list
 ```
 
-초안을 검토한 뒤 승인하려면 `DRAFT_PATH`를 목록에 나온 경로로 바꿔 `de review DRAFT_PATH --approve --reviewer owner`를 실행하세요. `de context --conflicts`로 적용 중인 설정과 충돌 가능성을 확인할 수 있습니다. [개인 설정 가이드 →](../docs/personal-knowledge.md)
+초안을 검토한 뒤 승인하려면 `DRAFT_PATH`를 목록에 나온 경로로 바꿔 `de review DRAFT_PATH --approve --reviewer owner`를 실행하세요. `de context --conflicts`로 적용 중인 설정과 충돌 가능성을 확인할 수 있습니다. [개인 설정 가이드 →](../references/personal-knowledge.md)
 
 </details>
 
@@ -156,12 +158,12 @@ de review --list
 
 | 하고 싶은 일 | 가이드 |
 | --- | --- |
-| 실제 문구로 화면 설계하기 | [조판과 글쓰기](../docs/typography-writing.md) · [설계와 구현](../docs/design-execution.md) |
-| 피드백 해석하기 | [작업 복귀, 제스처, 구도 비교](../docs/feedback.md#한국어-예시) · [직접 움직여 보는 HTML 예제](../templates/motion.example.html) |
-| 수정 결과 검증하기 | [화면 검토](../docs/visual-critique.md) · [사용 과제](../docs/ux-validation.md) · [블라인드 비교](../docs/design-evaluation.md) |
-| 제안의 근거 확인하기 | [출처와 적용 범위](../docs/provenance-and-actions.md) · [근거 검증 기준](../knowledge/VERIFICATION-POLICY.md) |
-| 자료 관리하기 | [CLI와 개인 설정](../docs/personal-knowledge.md) · [연구 자료 관리](../docs/knowledge-management.md) |
-| 개발에 참여하기 | [프로젝트 구조](../docs/architecture.md) · [기여 안내](../CONTRIBUTING.md) |
+| 실제 문구로 화면 설계하기 | [조판과 글쓰기](../references/typography-writing.md) · [설계와 구현](../references/design-execution.md) |
+| 피드백 해석하기 | [작업 복귀, 제스처, 구도 비교](../references/feedback.md#한국어-예시) · [직접 움직여 보는 HTML 예제](../assets/templates/motion.example.html) |
+| 수정 결과 검증하기 | [화면 검토](../references/visual-critique.md) · [사용 과제](../references/ux-validation.md) · [블라인드 비교](../references/design-evaluation.md) |
+| 제안의 근거 확인하기 | [출처와 적용 범위](../references/provenance-and-actions.md) · [근거 검증 기준](../knowledge/VERIFICATION-POLICY.md) |
+| 자료 관리하기 | [CLI와 개인 설정](../references/personal-knowledge.md) · [연구 자료 관리](knowledge-management.md) |
+| 개발에 참여하기 | [프로젝트 구조](architecture.md) · [기여 안내](../CONTRIBUTING.md) |
 
 ## 라이선스
 

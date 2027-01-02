@@ -11,8 +11,8 @@ NOTICES = ("LICENSE", "LICENSES/MIT.txt", "LICENSES/CC-BY-4.0.txt",
 RESOURCE_GLOBS = (
     *NOTICES, "SKILL.md", "README.md", "CONTRIBUTING.md", "pyproject.toml",
     "scripts/*.py", "knowledge/*.json", "knowledge/*.md", "knowledge/cards/*.md",
-    "methods/*.json", "templates/*.md", "templates/*.json", "templates/*.html",
-    "benchmarks/*.json", "docs/*.md", "i18n/*.md", "assets/**/*.svg", "assets/*.webp",
+    "knowledge/methods/*.json", "assets/templates/*.md", "assets/templates/*.json", "assets/templates/*.html",
+    "references/*.md", "docs/*.md", "config.example.json", "requirements-optional.txt", "assets/**/*.svg", "assets/*.webp",
 )
 PRIVATE_FIELDS = {"evidence_quote", "evidence_excerpt", "quote_verified", "source_path",
                   "raw_text", "source_text", "full_text", "document_text"}
@@ -63,6 +63,23 @@ def resource_names(root, extra=()):
     if missing := required - names:
         raise ValueError(f"Missing public resources: {sorted(missing)}")
     return sorted(names)
+
+
+def runtime_names(root, extra=()):
+    """Keep the same usable skill in the wheel and both plugin archives."""
+    development = {
+        "knowledge/README.md",
+        "scripts/build_plugin.py", "scripts/check_publication.py",
+        "scripts/knowledge_scale_benchmark.py", "scripts/retrieval_evaluation.py",
+    }
+    for name in resource_names(root, extra):
+        if name in development:
+            continue
+        if (name in NOTICES or name in {"SKILL.md", "pyproject.toml", "config.example.json",
+                                        "requirements-optional.txt"}
+                or name.startswith(("scripts/", "knowledge/", "references/", "assets/templates/",
+                                    "design_engineering/"))):
+            yield name
 
 
 def main():

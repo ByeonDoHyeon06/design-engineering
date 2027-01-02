@@ -1,88 +1,36 @@
 ---
 name: design-engineering
-description: Research-informed design engineering for interfaces. Frame user goals, retrieve source-scoped evidence, explore meaningful alternatives, implement, inspect real rendered screens, verify task flows, and revise. Adapt to the brief; never enforce a fixed style or page template.
+description: Design, implement, critique or refine interfaces with real content and source-scoped evidence. Use for UX flows, visual hierarchy, Korean typography, art direction, gesture motion, accessibility and responsive screen reviews.
 ---
 
 # Design Engineering
 
-Design for **meaning, clarity, and user tasks**, not a stock aesthetic. Preserve the user's actual brand, content, accessibility needs, product facts, constraints and functional expectations. The skill is a reasoning workflow and local Knowledge library, **not** model fine-tuning or proof that a generated design will succeed.
+Start with the user's task, audience, actual copy and constraints. Preserve product facts, brand, accessibility and working behavior. No canonical aesthetic. No forced branch by page type. Scale the work to the change.
 
-## Skill root and resources
+## Work from the consumer project
 
-Codex, Claude Code and Agent Plugins share this canonical `SKILL.md`. Resolve resources relative to the directory containing this file. In a portable plugin, that directory is `skills/design-engineering/` under the plugin root. Use `python <SKILL_ROOT>/scripts/de.py` from the consumer project to run the bundled CLI. Before claiming research retrieval, check `knowledge/catalog.json`, `knowledge/claims.json`, `knowledge/governance.json` and `scripts/knowledge_index.py`. If files are missing, report an incomplete installation; do not fabricate studies or substitute unrelated evidence.
+Resolve resources beside this file. Run `python <SKILL_ROOT>/scripts/de.py` from the user's project for every `de` command below, or use the installed CLI. The working directory determines project scope. If resources are missing, run `de check --smoke` and report gaps before claiming retrieval.
 
-## Unified CLI and personal Knowledge
+1. Frame the action, its success condition and the most consequential uncertainty. Inspect the existing interface and any supplied references.
+2. When evidence helps, run `de search "specific question" --explain --actions --json`. Read the relevant cards, source scope, limitations and countercases. Keep research, standards, practitioner hypotheses and personal guidance distinct. Verified-only search requires registered claim links. An empty result describes this library alone.
+3. For substantial decisions, compare two genuinely different compositions or flows with the same content. Choose using the task and constraints. Check asset availability and usage rights. Implement a working artifact including realistic states. See [design execution](references/design-execution.md).
+4. Render at desktop and mobile sizes. Open the captures and inspect hierarchy, type, spacing, repetition, contrast, cropping and continuity. Exercise keyboard navigation, focus, errors and task completion. Revise observed failures, recapture and verify. Mark unrun checks as untested.
+5. Deliver the artifact with the decisions, sources actually used, checks performed and remaining risks. Automated checks alone cannot establish visual quality, accessibility compliance or user success.
 
-The user-facing command is `de`. The full package also supports `python -m design_engineering` from the skill repository and the portable launcher `python <SKILL_ROOT>/scripts/de.py` from any consumer project without installing the package. The **consumer project's working directory** determines project scope; never treat the installed skill root as the consumer project. Run `de --project /path/to/project ...` when needed.
+## Choose the relevant check
 
-- `de search "design question" --json` retrieves source-scoped core findings under `research` and separately labelled user/project/session guidance under `personal_guidance`. A preference is **not** research evidence.
-- `de context --json` returns active personal direction with session → project → user precedence. Interpret conflict in the context of the current user request and real product requirements.
-- `de add "I prefer ..." --scope project --type preference` creates a pending **local draft**, not active guidance. Other local types: principle, observation (requires context+outcome), reference (requires a local source file). `de review <draft> --approve --reviewer owner` activates a reviewed entry.
-- `de add --type evidence --scope core --file PAPER --title TITLE --authors AUTHORS` uses the existing source-aware, human-reviewed ingestion path. Never promote user opinions or fabricated source summaries into core research.
-- `de inspect source:N39`, `de check --smoke` and `de qa page.html --out /tmp/review` unify research/validation access. The underlying scripts remain available for advanced checks.
+- **Vague feedback** — Preserve the user's words in the search. Treat interpretations as hypotheses. Test them against the screen or gesture and clarify only consequential ambiguity. See [feedback and examples](references/feedback.md).
+- **Returning to work** — Edit, leave, return and save. Check draft, selection, filters, scroll anchor and focus independently. Adapt [the return scenario](assets/templates/return-state.example.json).
+- **Motion** — Compare drag resistance, release velocity, damping and re-grab continuity. Try slow and fast gestures, cancellation, keyboard and reduced motion. For trusted local HTML use `de qa page.html --mode motion --target '#handle' --out PATH`.
+- **Art direction** — Separate visible relationships from inferred intent. Compare subject scale, edges, empty space, visual weight and mobile crops side by side. Use [the reference brief](assets/templates/reference-brief.example.json).
+- **Korean and typography** — Check tone, protected terminology, mixed scripts, wrapping and truncation in the rendered UI. See [writing and layout](references/typography-writing.md).
+- **Screen review** — Use `de qa page.html --mode visual --out PATH` with Playwright and Chromium. Follow [visual critique](references/visual-critique.md) and [task validation](references/ux-validation.md).
 
-**Persistence consent matters:** Do not write user preferences merely because the user mentions a passing preference. Draft only when a user asks to record or apply ongoing knowledge; request/obtain their explicit approval before invoking the review/commit action. A reviewer label and CLI flag are not human identity authentication. User/project Knowledge stays local and is never automatically sent to the public GitHub catalog or external models. For full paths, scope boundaries and limitations consult `docs/personal-knowledge.md`.
+## Keep evidence and authority separate
 
-## Design loop
+Read only the guide needed for the task.
 
-1. **Frame:** Clarify user goal, audience, actual content, important actions, constraints, uncertainties and protected claims. Revisit the brief if observed failures contradict assumptions.
-2. **Retrieve selectively:** Search unresolved questions, not page genres. Run `python scripts/knowledge_index.py search 'specific design uncertainty' --top 5 --json`. Read only relevant card bodies and inspect source scope. `--verified-only` restricts to explicit registered claim links, **not** K-prefix cards. No results means no suitable registered evidence was found.
-3. **Interpret:** Distinguish findings, normative standards, practitioner reasoning and design hypotheses. Review population/method, accessible source portion, `do_not_infer`, version and context. An abstract or official draft is not independent verification of a UI outcome.
-4. **Explore meaning:** When alternatives matter, compare differing information relationships, user journeys and expressions, not only palettes. Avoid style imitation, gratuitous variation, a default hero or prescribed card grids. Use `templates/concept-exploration.example.json` only if useful.
-5. **Implement and trace:** Build an actual artifact with working states and authentic content. For consequential decisions record goal → source and limit → hypothesis → alternative → implementation → observed check via `scripts/decision_trace.py` or `templates/decision-note.md`. No excessive documents for minor edits.
-6. **Render, inspect and verify:** Use `python scripts/visual_critique.py start page.html --out /tmp/visual-review`. **Open the captured images**, inspect hierarchy, type, rhythm, color, contrast, crop, viewport continuity and meaning. Validate functional scenarios with `scripts/ux_scenarios.py`, including errors, keyboard focus, mobile navigation and task outcomes. Make a revision, capture again, and only mark `fixed` when evidence exists.
-7. **Report:** Deliver the usable artifact; state sources that actually informed decisions, alternatives/tradeoffs, tests actually run and unresolved risks. A browser assertion is not a user study; a screenshot is not a WCAG audit.
-
-## From feedback to an observable change
-
-For imprecise feedback, keep the original wording. Run `de search "…" --explain --actions --json`. Treat `interpretations` as possibilities. Check the proposed reading against the actual task, screen or gesture. If the distinction matters and remains unclear, ask one focused question. Search a narrower question separately if useful. Keep inferences out of source claims.
-
-- **Returning to work.** Follow one item through edit → detour → return → save. Check the draft, selection, filters, scroll anchor and focus independently. Adapt `templates/return-state.example.json`. Review visible repetition and distinguish missing values from explicit limits even when the script passes.
-- **Motion.** Translate feel into a specific phase. Compare resistance during drag, carry after release, damping on return and continuity on re-grab. Try slow and fast input, cancellation, keyboard and reduced motion. For trusted local HTML use `de qa page.html --mode motion --target '#handle' --out PATH` to inspect horizontal movement over time.
-- **Art direction.** Inspect the supplied reference. Separate visible relationships from your interpretation of intent. Preserve the actual subject and copy, then show two compositions side by side at equal size before polishing. Compare visual weight, edges, open space and mobile cropping. Use the optional `reference` in `templates/reference-brief.example.json` when relevant.
-
-Retrieve K19 for gesture velocity and spring damping, K20 for edge resistance and K21 for tracking marks during chart transitions. Use K22 for framing, K23 for fixation on a supplied or self-generated example and K24 for ambiguous wording. Keep the scope of each source visible. See [feedback examples and measurement limits](docs/feedback.md).
-
-## Typography, Korean and content
-
-For real text-layout problems, query K16 (Hangul typography and mixed-script layout), K17 (natural Korean UX copy) and K18 (content roles and layout), as applicable. Preserve legal/brand terminology, product facts and exact actions; review Korean honorific tone, translationese, line wrapping, truncation and cross-viewport typography **in the rendered UI**. W3C Hangul layout is a Group Note Draft, and English practitioner guidance does not experimentally validate Korean wording choices. Details: `docs/typography-writing.md`.
-
-## Content-first design execution and visual assets
-
-For nontrivial UI tasks, start from actual text, user goals and action states. `de design plan --brief BRIEF.json --out PLAN.json` scaffolds **two distinct layout/meaning directions** plus image provenance and responsive checks. Complete it by judgment, not by automatically inventing features or claims; `de design validate PLAN.json --require-ready` checks completeness, not visual quality. For rendered UI, use `de qa ... --mode visual`, view the actual pixels and record corrections; `de design review critique.json` requires different before/after screenshot content and an actual after-observation. See `docs/design-execution.md`. Research, creative hypotheses and personal preferences remain different kinds of inputs.
-
-## Knowledge retrieval confidence and user preference conflicts
-
-For searches needing transparent provenance, use `de search "question" --explain --json` and distinguish matched cards, reviewed claim links and the current library's gaps. The diagnostic is **not** a literature-wide search or a claim that no applicable research exists. `de context --conflicts --json` flags **possible lexical opposition** between saved preferences for review (do not auto-delete or auto-prioritize). For lifecycle work, `de check --review-due` reports only explicit review records, never invented expiry. See `docs/knowledge-management.md`.
-
-## Conditional Knowledge-to-Action
-
-When the user needs an actionable next step from retrieved Knowledge, run `de search "question" --actions --json`. Keep source-linked `research` separate from `practice_guidance` (conditional **design hypotheses**, not proven interface outcomes). Read the linked card and its limits before selecting a move; check each suggestion's applicability, countercases and real verification tasks. Never issue generic rules merely to fill output when retrieval has no suitable result. The original source/provenance and preference separation remains unchanged. See `docs/provenance-and-actions.md`.
-
-## Controlled design evaluation (optional)
-
-When asked to **measure whether this skill improves outputs**, do not manufacture outcomes or compare unrelated designs. Record the actual installation via `de provenance inspect` or `de provenance capture`, and privately associate manifests using `de eval provenance`. Log inspection is **operator-reported execution**, never independent proof of runtime invocation. Do not attribute results to this skill when another repo or documentation-only reading was used. Use `de eval tasks` and `de eval init` to prepare matched baseline-versus-skill trials, capture **actual desktop and mobile PNGs for both**, and share only `blind/` with independent reviewers. Only human-authored, evidence-linked reviews may enter `de eval report`; without them the status is `NO_OBSERVATIONS`. Preserve negative results and missing pairs. The CLI does **not** generate webpages, perform human studies or supply aesthetic scores. See `docs/design-evaluation.md`. This procedure is not required for ordinary interface design work.
-
-## Knowledge and governance
-
-The current library keeps **one source of truth** for each record type: `knowledge/sources.json`, `knowledge/claims.json`, `knowledge/concepts.json`, `knowledge/catalog.json` and the actual `knowledge/cards/`. `knowledge/governance.json` holds sparse lifecycle/review metadata; the typed graph is derived, not a duplicate store.
-
-- Search: `scripts/knowledge_index.py` — offline SQLite FTS5, bilingual concept hints and character similarity; optional local sentence embeddings are opt-in. Scores are **heuristics, not calibrated confidence**. Use `--relative-cutoff 0` when investigating missed matches; `--include-inactive` only for historic/audit searches.
-- Provenance: `python scripts/knowledge_graph.py validate` and `python scripts/knowledge_graph.py impact source:N39`. Check dependencies, not merely card counts.
-- Integrity: `python scripts/knowledge_health.py --json` flags duplicate/unreferenced sources for **human review**, never automatic merging. A lifecycle state of `active` is **not** evidence verification.
-- Changes: `scripts/knowledge_governance.py` uses proposal → explicit reviewer → `apply --confirm`; do not silently archive/rewrite sources. `scripts/knowledge_ingest.py` requires original source, quotation checks, limitations and approval.
-- Evaluate: `scripts/retrieval_evaluation.py` reports hit@k, precision and false positives on curated queries including no-answer cases; it is not a benchmark of general human performance.
-
-Read `docs/architecture.md`, `docs/knowledge-management.md` and `knowledge/VERIFICATION-POLICY.md` when working on the Knowledge system.
-
-## Tools and optional providers
-
-`scripts/static_page_audit.py` checks deterministic HTML structure issues; `scripts/visual_critique.py` captures screenshots and audit records; `scripts/ux_scenarios.py` validates observable tasks. Actual browser tests need Playwright/Chromium; otherwise mark `NOT TESTED`. Check images/fonts usage rights and real asset availability.
-
-Gemini is **off by default**. External metadata selection via `scripts/knowledge_research.py` needs a configured `config.json`, `GEMINI_API_KEY` and explicit outbound-consent flag. It cannot approve new evidence or invent verified source IDs. Never send client data or unpublished source material without authorization.
-
-## Boundaries
-
-- **No canonical aesthetic. No forced branch** by page type, no obligatory hero/cards/charts or style gallery; let goals and actual content determine the composition.
-- Don't turn narrow experimental findings, designer advice or standards into universal numerical CSS rules.
-- Do not increase card count or cited-paper count as a proxy for quality. Favor useful retrieval, accurate wording, actual visual polish, working interactions and verified revisions.
+- [Personal guidance](references/personal-knowledge.md) — Check `de context --conflicts --json`. Consider session, project and user scope in that order. Draft only on request. Obtain explicit approval before activating saved preferences. Keep personal data local.
+- [Evidence policy](knowledge/VERIFICATION-POLICY.md) — Keep source documents and review excerpts private. Require human review of evidence and interpretation before registration, and explicit confirmation for governance changes. Never invent citations or promote preferences into research. External providers are off by default. Require explicit consent before any transfer.
+- [Provenance and actions](references/provenance-and-actions.md) — Check applicability and verify the chosen action on the actual interface. Record the installation when attributing results. Operator reports alone cannot prove invocation.
+- [Controlled evaluation](references/design-evaluation.md) — Only when measuring impact, use matched trials, actual mobile and desktop captures and independent human reviews. Share only blind packets. Preserve missing pairs, negative outcomes and `NO_OBSERVATIONS` when unrated.

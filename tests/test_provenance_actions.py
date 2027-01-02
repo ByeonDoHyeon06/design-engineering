@@ -42,7 +42,7 @@ class ProvenanceTests(unittest.TestCase):
         self.agent_log.write_text("Operator observed actual skill invocation in this fixture.\n",
                                   encoding="utf-8")
         self.brief_path = self.base / "tasks.json"
-        catalog = json.loads((ROOT / "benchmarks" / "design-tasks.json").read_text(encoding="utf-8"))
+        catalog = json.loads((ROOT / "assets/templates" / "design-tasks.json").read_text(encoding="utf-8"))
         catalog["tasks"] = catalog["tasks"][:2]
         self.brief_path.write_text(json.dumps(catalog), encoding="utf-8")
         self.run = self.base / "pilot"

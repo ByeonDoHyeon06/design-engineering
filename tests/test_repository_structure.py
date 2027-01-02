@@ -1,4 +1,4 @@
-"""Repository hygiene checks for the canonical v4 layout."""
+"""Repository hygiene checks for the canonical skill layout."""
 import json
 import re
 import sys
@@ -21,10 +21,10 @@ class RepositoryStructureTests(unittest.TestCase):
             "README.md", "CONTRIBUTING.md", "pyproject.toml", "setup.py",
             "MANIFEST.in", "scripts/de.py",
             "design_engineering/cli.py", "design_engineering/local_knowledge.py",
-            "design_engineering/evaluation.py", "docs/design-evaluation.md",
+            "design_engineering/evaluation.py", "references/design-evaluation.md",
             "design_engineering/provenance.py", "design_engineering/action_guidance.py",
-            "methods/action-guidance.json", "docs/provenance-and-actions.md",
-            "benchmarks/design-tasks.json",
+            "knowledge/methods/action-guidance.json", "references/provenance-and-actions.md",
+            "assets/templates/design-tasks.json",
             "knowledge/catalog.json", "knowledge/concepts.json",
             "knowledge/sources.json", "knowledge/claims.json",
             "knowledge/governance.json", "scripts/knowledge_index.py",
@@ -69,7 +69,7 @@ class RepositoryStructureTests(unittest.TestCase):
             "benchmarks/" + "retrieval-v4.json",
         ]
         paths = [ROOT/"README.md",ROOT/"SKILL.md",ROOT/"CONTRIBUTING.md"]
-        for directory in ("scripts","docs","tests","knowledge/cards"):
+        for directory in ("scripts","docs","references","tests","knowledge/cards"):
             paths.extend(p for p in (ROOT/directory).rglob("*")
                          if p.is_file() and p.suffix in (".md",".py")
                          and p.name != "test_repository_structure.py")
@@ -79,8 +79,9 @@ class RepositoryStructureTests(unittest.TestCase):
                 self.assertNotIn(name,content,f"{path.relative_to(ROOT)} has stale reference {name}")
 
     def test_internal_document_links_resolve(self):
-        docs = [ROOT/"README.md",ROOT/"i18n/README.ko.md",ROOT/"knowledge/README.md",
-                ROOT/"docs/architecture.md",ROOT/"docs/knowledge-management.md"]
+        docs = [ROOT/"README.md",ROOT/"docs/README.ko.md",ROOT/"knowledge/README.md",
+                ROOT/"docs/architecture.md",ROOT/"docs/knowledge-management.md",
+                ROOT/"SKILL.md", *(ROOT/"references").glob("*.md"), *(ROOT/"knowledge/cards").glob("*.md")]
         for file in docs:
             text=file.read_text(encoding="utf-8")
             for path in re.findall(r"\]\(([^)]+)\)",text) + re.findall(r'<a\s+[^>]*href="([^"]+)"', text):
@@ -103,7 +104,7 @@ class RepositoryStructureTests(unittest.TestCase):
         svg_ns = "{http://www.w3.org/2000/svg}"
         for path,prefix in (
             (ROOT/"README.md","assets/"),
-            (ROOT/"i18n/README.ko.md","../assets/"),
+            (ROOT/"docs/README.ko.md","../assets/"),
         ):
             content = path.read_text(encoding="utf-8")
             images = re.findall(r'<img\s+[^>]*src="([^"]+)"[^>]*>',content)
@@ -156,8 +157,8 @@ class RepositoryStructureTests(unittest.TestCase):
 
     def test_default_readme_is_english_and_korean_translation_is_linked(self):
         english = (ROOT/"README.md").read_text(encoding="utf-8")
-        korean = (ROOT/"i18n/README.ko.md").read_text(encoding="utf-8")
-        self.assertIn('href="i18n/README.ko.md"', english)
+        korean = (ROOT/"docs/README.ko.md").read_text(encoding="utf-8")
+        self.assertIn('href="docs/README.ko.md"', english)
         self.assertIn('href="../README.md"', korean)
         self.assertIn("## Overview", english)
         self.assertIn("## Getting started", english)

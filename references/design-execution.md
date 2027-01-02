@@ -2,7 +2,7 @@
 
 Use this workflow to convert a real content brief into alternative design directions **before** producing UI. This is an execution contract and quality gate, not a prescriptive visual aesthetic or generator.
 
-For a quick check of early alternatives, run `python scripts/concept_exploration.py templates/concept-exploration.example.json` with your own copy of the [example](../templates/concept-exploration.example.json). Review any repeated relationships and missing trade-offs before making the plan.
+For a quick check of early alternatives, run `python scripts/concept_exploration.py assets/templates/concept-exploration.example.json` with your own copy of the [example](../assets/templates/concept-exploration.example.json). Review any repeated relationships and missing trade-offs before making the plan.
 
 ## Brief
 

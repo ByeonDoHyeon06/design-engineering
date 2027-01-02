@@ -26,9 +26,10 @@ python scripts/validate_install.py --root . --smoke
 python scripts/knowledge_graph.py validate
 python scripts/knowledge_health.py --json
 python -m unittest discover -s tests -v
-python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-core.json
-python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-typography.json --top 5
-python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-relevance.json
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-core.json
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-typography.json --top 5
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-relevance.json
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-feedback.json
 ```
 
 For changes to the search implementation also run `python scripts/knowledge_scale_benchmark.py --search-size 1000`. For visual or UX claims, include actual browser screenshots/scenario results. Record untested items as `NOT TESTED`, never as passed.
@@ -43,16 +44,18 @@ Describe **problem, changes, data provenance, tests, and limitations**. Keep unr
 - Personal records belong to OS user, project or explicit session scope, **never** directly to core `knowledge/` files.
 - An AI's text classification is a draft; approvals must be explicit. No automatic write from casual conversations or fabricated research claims.
 - Include duplicate rejection, cross-project isolation, stale draft handling and agent-neutral CLI smoke tests for additions.
-- Document scope, privacy and CLI examples in `docs/personal-knowledge.md`.
+- Document scope, privacy and CLI examples in `references/personal-knowledge.md`.
 
 ## Controlled design evaluation
 
-To demonstrate changes in design quality, use [Design evaluation](docs/design-evaluation.md) rather than only curated retrieval scores. Keep control/skill model and tools matched, collect actual two-viewport screenshots, avoid exposing condition labels to reviewers, and disclose **all missing, negative and tied outcomes**. Do not insert mock human ratings or fake benchmark improvements into the repository. The 12 sample tasks are a development pilot, not independent evidence of success.
+To demonstrate changes in design quality, use [Design evaluation](references/design-evaluation.md) rather than only curated retrieval scores. Keep control/skill model and tools matched, collect actual two-viewport screenshots, avoid exposing condition labels to reviewers, and disclose **all missing, negative and tied outcomes**. Do not insert mock human ratings or fake benchmark improvements into the repository. The 12 sample tasks are a development pilot, not independent evidence of success.
 
 
 ## Distribution and release verification
 
-The repository and the wheel must expose the **same canonical Knowledge and script resources**. Packaging is build-only through `setup.py`; do not maintain duplicated Knowledge copies in Git. CI must install the built wheel in a separate virtual environment and **run `de check --smoke` outside the source tree**, including Korean search, to catch missing resources and read-only cache errors. Do not claim a release is portable based solely on editable install tests.
+Keep one copy of the runtime scripts and Knowledge in Git. The wheel and both plugin archives select their shared files through `runtime_names` in `scripts/check_publication.py`. Keep first-party guides in `references/` and link each from `SKILL.md`. Keep development fixtures under `tests/benchmarks/`.
+
+Run `python scripts/build_plugin.py` to build both ZIPs. See [distribution and compatibility](docs/architecture.md#distribution-and-boundaries) for the two manifests. CI installs the wheel in a separate virtual environment and runs `de check --smoke` and a Korean search outside the source tree.
 
 ## Licensing and publication checks
 

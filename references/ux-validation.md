@@ -2,10 +2,10 @@
 
 A successful click is not the same as a user successfully understanding or
 completing a task. Identify audience, context, desired outcome, and likely
-mistakes, then author scripts in JSON (see `templates/ux-tasks.example.json`).
+mistakes, then author scripts in JSON (see `assets/templates/ux-tasks.example.json`).
 
 ```bash
-python scripts/ux_scenarios.py validate templates/ux-tasks.example.json
+python scripts/ux_scenarios.py validate assets/templates/ux-tasks.example.json
 python scripts/ux_scenarios.py run site.html my-tasks.json --out /tmp/task-qa --width 390
 ```
 

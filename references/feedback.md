@@ -7,7 +7,7 @@ Run the commands from the skill root. Replace `de` with `python scripts/de.py` i
 | 받은 피드백 | 확인할 질문 | 확인 방법 |
 | --- | --- | --- |
 | “다른 기록 보고 돌아오면 다 풀려요.” | 쓰던 메모, 선택한 조건, 읽던 위치 중 무엇이 달라졌나요? | 같은 항목으로 돌아와 이어 쓰고 저장합니다. 항목, 필터, 초점과 화면에 보이는 위치를 각각 확인합니다. |
-| “로고를 누르면 무중력처럼 살짝 떠 있다가 돌아오게 해 줘.” | 누를 때 밀리는 느낌인가요, 손을 뗀 뒤에도 조금 더 움직이는 느낌인가요? | [예제](../templates/motion.example.html)를 브라우저에서 열고 구를 누르거나 옆으로 끌어 보세요. Glide와 Damped를 바꿔 가며 돌아오는 도중 다시 잡아 보세요. |
+| “로고를 누르면 무중력처럼 살짝 떠 있다가 돌아오게 해 줘.” | 누를 때 밀리는 느낌인가요, 손을 뗀 뒤에도 조금 더 움직이는 느낌인가요? | [예제](../assets/templates/motion.example.html)를 브라우저에서 열고 구를 누르거나 옆으로 끌어 보세요. Glide와 Damped를 바꿔 가며 돌아오는 도중 다시 잡아 보세요. |
 | “레퍼런스처럼 화면이 아래쪽을 크게 채우면 좋겠어.” | 중요한 건 화면의 크기인가요, 아래 경계에 닿는 배치인가요? | 문구와 소재를 유지하고 같은 화면 폭에서 두 안을 비교합니다. 예제에서 Inset과 Full width를 전환하면 여백과 구의 크기가 함께 달라집니다. |
 
 ```bash
@@ -33,7 +33,7 @@ The local rules recognize a limited set of Korean and English expressions. Check
 
 ## Return to an unfinished task
 
-Adapt [the return scenario](../templates/return-state.example.json) to your page's selectors and state lifetime. It uses an in-page return control. Test browser history, reload and account boundaries separately when applicable.
+Adapt [the return scenario](../assets/templates/return-state.example.json) to your page's selectors and state lifetime. It uses an in-page return control. Test browser history, reload and account boundaries separately when applicable.
 
 ```bash
 de qa my-editor.html --mode tasks --tasks my-return-scenario.json --out review-return
@@ -43,11 +43,11 @@ de qa my-editor.html --mode tasks --tasks my-return-scenario.json --out review-r
 
 ## Measure one horizontal gesture
 
-Open [the study](../templates/motion.example.html) locally. Drag slowly and quickly, tap, grab again during return and try the arrow keys. Compare the two damping choices with the same framing. The plot shows the most recent two seconds of recorded movement. Its peak is distance from center.
+Open [the study](../assets/templates/motion.example.html) locally. Drag slowly and quickly, tap, grab again during return and try the arrow keys. Compare the two damping choices with the same framing. The plot shows the most recent two seconds of recorded movement. Its peak is distance from center.
 
 ```bash
-de qa templates/motion.example.html --mode motion --target '#orb' --out review-motion
-de qa templates/motion.example.html --mode motion --target '#orb' --width 1440 --drag-x -100 --reenter-ms 200 --observe-ms 1500 --out review-left
+de qa assets/templates/motion.example.html --mode motion --target '#orb' --out review-motion
+de qa assets/templates/motion.example.html --mode motion --target '#orb' --width 1440 --drag-x -100 --reenter-ms 200 --observe-ms 1500 --out review-left
 ```
 
 Use a unique selector for the moving element. Each run starts four fresh pages with the initial settings, combining normal and reduced motion with uninterrupted and interrupted releases. The runner drags a mouse in eight steps. It records the element's horizontal center, pointer position and event times in `motion.json`. Inspect individual samples as well as the summary.
@@ -62,7 +62,7 @@ These are browser observations in CSS pixels and milliseconds. A stationary targ
 ## Read a reference before choosing a composition
 
 ```bash
-de design plan --brief templates/reference-brief.example.json --out study-plan.json
+de design plan --brief assets/templates/reference-brief.example.json --out study-plan.json
 # Complete the draft before checking readiness.
 de design validate study-plan.json --require-ready
 ```

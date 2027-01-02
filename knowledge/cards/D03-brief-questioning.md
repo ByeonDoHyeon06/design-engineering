@@ -13,4 +13,4 @@ Ask what the stated brief might be missing and what matters to users or the orga
 ## Provenance boundary
 An interview documents a practitioner’s way of approaching some clients; not a rule to copy iconic Scher typography.
 
-Check `methods/designer-methods.json` and `knowledge/sources.json` for institutional/primary URLs and the actual access level. This is a perspective to question, **not** a persona to emulate or an aesthetic to reproduce.
+Check `knowledge/methods/designer-methods.json` and `knowledge/sources.json` for institutional/primary URLs and the actual access level. This is a perspective to question, **not** a persona to emulate or an aesthetic to reproduce.

@@ -30,7 +30,7 @@ class TypographyWritingTests(unittest.TestCase):
                     self.assertNotEqual(item['evidence_status'],'source_claims_checked')
 
     def test_curated_queries_retrieve_v39_topics(self):
-        data=json.loads((ROOT/'benchmarks/retrieval-typography.json').read_text(encoding='utf8'))
+        data=json.loads((ROOT/'tests/benchmarks/retrieval-typography.json').read_text(encoding='utf8'))
         result=evaluate(data,5)
         self.assertEqual(result['queries'],9)
         self.assertGreaterEqual(result['positive_hit_at_k'],0.8,result['results'])

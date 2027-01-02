@@ -9,7 +9,7 @@ from setuptools.command.egg_info import egg_info as _egg_info
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_publication import read_public, resource_names
+from check_publication import read_public, resource_names, runtime_names
 
 
 class BundleSkillResources(_build_py):
@@ -19,7 +19,7 @@ class BundleSkillResources(_build_py):
         # Retired files from an earlier build must never leak into a new wheel.
         if dest.is_dir():
             shutil.rmtree(dest)
-        for name in resource_names(ROOT):
+        for name in runtime_names(ROOT):
             data = read_public(ROOT, name)
             target = dest / name
             target.parent.mkdir(parents=True, exist_ok=True)

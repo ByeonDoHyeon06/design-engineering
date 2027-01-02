@@ -6,14 +6,13 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+SCHEMA = "https://agent-plugins.org/schemas/1.1.0"
 NAME = "design-engineering"
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_publication import read_public, resource_names
+from check_publication import read_public, runtime_names
 
-PLUGIN_FILES = ("setup.py", "MANIFEST.in", "config.example.json",
-                "requirements-optional.txt", "design_engineering/*.py")
+ICON = "assets/design-engineering-mark.webp"
 
 
 def json_bytes(data):
@@ -22,7 +21,7 @@ def json_bytes(data):
 
 def plugin_files(root):
     metadata = json.loads(read_public(root, ".claude-plugin/plugin.json"))
-    manifest = {"$schema": SCHEMA}
+    manifest = {"$schema": f"{SCHEMA}/plugin.schema.json", "displayName": "Design Engineering"}
     for key in ("name", "version", "description", "author", "repository"):
         manifest[key] = metadata[key]
     if manifest["name"] != NAME:
@@ -31,7 +30,16 @@ def plugin_files(root):
 
     if not (root / ".git").exists():
         raise ValueError("Build from the Design Engineering Git checkout")
-    for relative in resource_names(root, PLUGIN_FILES):
+    yield "assets/icon.webp", read_public(root, ICON)
+    yield "hooks.json", json_bytes({
+        "$schema": f"{SCHEMA}/hooks.schema.json",
+        "hooks": {"PostToolUse": [{
+            "command": "python3",
+            "args": ["-I", "-B", "-S", f"${{PLUGIN_ROOT}}/skills/{NAME}/scripts/static_page_audit.py",
+                     "--post-tool-use"],
+        }]},
+    })
+    for relative in runtime_names(root, ("design_engineering/*.py",)):
         yield f"skills/{NAME}/{relative}", read_public(root, relative)
 
 
@@ -53,7 +61,7 @@ def build(out):
     plugin = dict(plugin_files(ROOT))
     write_zip(out / f"{NAME}.zip", plugin)
 
-    # Marketplace discovery belongs outside the portable plugin.
+    # Codex CLI 0.172 rejects the 1.1 manifest. Keep the skill bytes identical.
     marketplace = {
         "name": f"{NAME}-local",
         "plugins": [{
@@ -63,7 +71,11 @@ def build(out):
             "category": "Design",
         }],
     }
-    files = {f"plugins/{NAME}/{path}": data for path, data in plugin.items()}
+    manifest = json.loads(plugin["plugin.json"])
+    manifest["$schema"] = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+    del manifest["displayName"]
+    files = {f"plugins/{NAME}/{path}": data for path, data in plugin.items() if path.startswith("skills/")}
+    files[f"plugins/{NAME}/plugin.json"] = json_bytes(manifest)
     files[".agents/plugins/marketplace.json"] = json_bytes(marketplace)
     write_zip(out / f"{NAME}-codex.zip", files)
 

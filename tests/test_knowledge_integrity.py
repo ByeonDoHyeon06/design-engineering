@@ -18,8 +18,7 @@ class KnowledgeIntegrityTests(unittest.TestCase):
             self.assertGreater(len(row['queries']),1)
         self.assertEqual(len(ids),len(set(ids)))
     def test_no_visual_reference_atlas_or_old_references(self):
-        for folder in ('inspiration','references'):
-            self.assertFalse((ROOT/folder).exists(), folder)
+        self.assertFalse((ROOT/'inspiration').exists())
         self.assertFalse((ROOT/'scripts/reference_selector.py').exists())
     def test_retrieval_korean_and_english(self):
         self.assertIn('P07',[r['id'] for r in mod.rank('화면의 비례와 리듬')[:8]])

@@ -44,7 +44,7 @@ class FeedbackTests(unittest.TestCase):
                 self.assertEqual(data["research"], search(question, "--scope", "core")["research"])
 
     def test_feedback_benchmark(self):
-        cases = json.loads((ROOT / "benchmarks/retrieval-feedback.json").read_text(encoding="utf-8"))
+        cases = json.loads((ROOT / "tests/benchmarks/retrieval-feedback.json").read_text(encoding="utf-8"))
         for case in cases["cases"]:
             with self.subTest(question=case["question"]):
                 hits = search(case["question"], "--scope", "core")["research"]
@@ -137,7 +137,7 @@ class MotionTests(unittest.TestCase):
 
     def test_return_template_has_explicit_value_and_focus_assertions(self):
         from ux_scenarios import validate
-        spec = json.loads((ROOT / "templates/return-state.example.json").read_text(encoding="utf-8"))
+        spec = json.loads((ROOT / "assets/templates/return-state.example.json").read_text(encoding="utf-8"))
         self.assertEqual(validate(spec), [])
         steps = spec["scenarios"][0]["steps"]
         self.assertTrue({"assert_value", "assert_focused", "assert_in_viewport"} <=

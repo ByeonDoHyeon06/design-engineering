@@ -49,7 +49,6 @@ class KnowledgeGraphTests(unittest.TestCase):
         root=Path(tmp.name)
         shutil.copytree(ROOT/"knowledge",root/"knowledge",
                         ignore=shutil.ignore_patterns(".cache"))
-        shutil.copytree(ROOT/"methods",root/"methods")
         return root
 
     def test_lifecycle_archive_is_explicit_and_searchable_for_audit(self):

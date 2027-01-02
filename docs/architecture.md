@@ -12,7 +12,7 @@ Design Engineering is an **offline-first skill package**, not a website generato
 | Bibliography and access review | `knowledge/sources.json` | Source identity and inspected scope |
 | Reviewed statements | `knowledge/claims.json` | Atomic verified-claim IDs, limitations and citation scope |
 | Governance | `knowledge/governance.json` | Lifecycle overrides, aliases, reviewed equivalences, relations |
-| Practitioner records | `methods/designer-methods.json` | Documented designer approaches (not style cloning) |
+| Practitioner records | `knowledge/methods/designer-methods.json` | Documented designer approaches (not style cloning) |
 
 Only the files above are editable source data. The typed graph is a **deterministic, read-only projection** over these records, materialized through `scripts/knowledge_graph.py`. Its exported JSON and the SQLite search index under `.cache/` are disposable outputs; neither should be manually maintained.
 
@@ -61,8 +61,13 @@ The scripts share a root directory convention. Avoid importing project files fro
 
 ## Distribution and boundaries
 
-- `python tools/build_plugin.py` builds the [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) package in `dist/design-engineering.zip`. The ZIP root contains `plugin.json` and one self-contained skill at `skills/design-engineering/`. The source checkout retains one canonical `SKILL.md`. No MCP server or hooks are needed.
-- The builder selects shared metadata from the Claude manifest and tracked resource paths from Git. It reads current working files, so build releases from a clean checkout. Add new resource patterns to `RESOURCES` when needed. The Codex ZIP wraps the same files in a local marketplace outside the plugin directory.
+The checkout keeps one `SKILL.md` for direct installation. Task guides in `references/` and examples in `assets/templates/` are loaded as needed. The CLI resolves cards and practitioner records under `knowledge/`. Retrieval fixtures live in `tests/benchmarks/`. The design evaluation task catalog ships with the templates because `de eval tasks` uses it.
+
+Run `python scripts/build_plugin.py` from a clean checkout. The builder reads tracked files from the working tree. The wheel and both ZIPs share the `runtime_names` selection in `scripts/check_publication.py`. README artwork, contributor documentation, packaging scripts and regression fixtures stay out of the runtime.
+
+- `dist/design-engineering.zip` targets [Agent Plugins 1.1.0](https://agent-plugins.org/specification). Its root contains `plugin.json`, `hooks.json`, `assets/icon.webp` and `skills/design-engineering/`. Clients may ignore WebP icons or disable hooks.
+- `dist/design-engineering-codex.zip` wraps the same skill in a local marketplace with a 1.0.0 manifest. Codex CLI 0.172.0 rejects the 1.1.0 manifest. The compatibility package omits the hook and portable icon.
+- The optional `PostToolUse` handler requires `python3` on PATH. It accepts successful `file.modify` operations only. It checks local UTF-8 HTML files written, edited or moved under the event's working directory. Shell commands and failed operations produce no findings. Input is limited to 1 MiB, the first 64 operations and eight files up to 256 KiB each. It reports only counts of duplicate IDs and unresolved fragments, which need confirmation on dynamic pages. Run `python scripts/static_page_audit.py page.html` for details.
 - Managed plugin and wheel installs use the user cache for the SQLite index. `DE_CACHE_HOME` takes precedence. The consumer's working directory still determines project scope.
 - Claude Code reads `.claude-plugin/plugin.json` and the root skill.
 - Codex can use the full repository installed under `.agents/skills/design-engineering`.
@@ -76,11 +81,11 @@ The project intentionally avoids mandatory network access, a hosted vector datab
 
 `design_engineering/cli.py` is the public entry point, exposed by `pyproject.toml` (`de`/`design-engineering`) and the portable launcher `scripts/de.py`. Existing scripts stay modular behind it. Read-only core evidence retrieval and local preferences are **never combined into one evidence confidence grade**.
 
-Personal data is held separately by `design_engineering/local_knowledge.py` at user, project or explicit session scope. Draft → reviewer approval → local JSON applies a scope-bound checksum guard, source-file fingerprint and exact-duplicate check. These are workflow safeguards, not authenticated multi-user database transactions. See [Personal Knowledge](personal-knowledge.md).
+Personal data is held separately by `design_engineering/local_knowledge.py` at user, project or explicit session scope. Draft → reviewer approval → local JSON applies a scope-bound checksum guard, source-file fingerprint and exact-duplicate check. These are workflow safeguards, not authenticated multi-user database transactions. See [Personal Knowledge](../references/personal-knowledge.md).
 
 ## Paired design evaluation
 
-`design_engineering/evaluation.py` supports balanced A/B assignment, private arm mapping, local blind packets, separate mobile/desktop PNG captures and human-authored reviews through the existing `de eval` CLI namespace. It does **not** execute agents or infer design scores. A report without actual judgments explicitly has no observations. The curated task briefs live at `benchmarks/design-tasks.json`; evaluation runs stay outside version control. See [Design evaluation](design-evaluation.md) for the protocol and confounders.
+`design_engineering/evaluation.py` supports balanced A/B assignment, private arm mapping, local blind packets, separate mobile/desktop PNG captures and human-authored reviews through the existing `de eval` CLI namespace. It does **not** execute agents or infer design scores. A report without actual judgments explicitly has no observations. The curated task briefs live at `assets/templates/design-tasks.json`; evaluation runs stay outside version control. See [Design evaluation](../references/design-evaluation.md) for the protocol and confounders.
 
 ## Read-only Knowledge intelligence
 
@@ -94,6 +99,6 @@ The bundler does not ship private `.local/` user data, source-control metadata o
 
 ## Skill provenance and research-to-action hypotheses
 
-`design_engineering/provenance.py` inspects the actual installed `SKILL.md`, Git remote/commit, tracked-tree cleanliness and installation integrity, while preserving the distinction between source verification and **operator-reported execution**. An optional manifest is kept under the A/B study's `private/` mapping only; anonymous reviewers do not receive it. The associated guide is [Source attribution & Knowledge-to-Action](provenance-and-actions.md).
+`design_engineering/provenance.py` inspects the actual installed `SKILL.md`, Git remote/commit, tracked-tree cleanliness and installation integrity, while preserving the distinction between source verification and **operator-reported execution**. An optional manifest is kept under the A/B study's `private/` mapping only; anonymous reviewers do not receive it. The associated guide is [Source attribution & Knowledge-to-Action](../references/provenance-and-actions.md).
 
-`design_engineering/action_guidance.py` maps already-retrieved Knowledge cards to conditional practitioner hypotheses in `methods/action-guidance.json`. No source claims are rewritten. Candidates require matching query cues **and** linked retrieved cards and are returned only by opt-in `de search --actions`. Implementation choices remain unvalidated until rendered and checked.
+`design_engineering/action_guidance.py` maps already-retrieved Knowledge cards to conditional practitioner hypotheses in `knowledge/methods/action-guidance.json`. No source claims are rewritten. Candidates require matching query cues **and** linked retrieved cards and are returned only by opt-in `de search --actions`. Implementation choices remain unvalidated until rendered and checked.

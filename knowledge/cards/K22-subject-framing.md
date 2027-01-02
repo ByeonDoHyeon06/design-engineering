@@ -24,4 +24,4 @@ Screenshots have no fixed real-world scale. Neither study determines a recommend
 Open equal-sized desktop and mobile captures. Record the visible subject, any obscured controls and one cost of the chosen composition. Confirm recognition with readers before claiming it improved.
 
 ## Provenance
-VC20 and VC21 concern picture judgments. UI framing operations are hypotheses. See the [reference brief](../../templates/reference-brief.example.json).
+VC20 and VC21 concern picture judgments. UI framing operations are hypotheses. See the [reference brief](../../assets/templates/reference-brief.example.json).

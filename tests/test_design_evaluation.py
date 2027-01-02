@@ -32,7 +32,7 @@ class DesignEvaluationTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.tmp = Path(temp.name)
-        catalog = ev.load_tasks(ROOT / "benchmarks/design-tasks.json")
+        catalog = ev.load_tasks(ROOT / "assets/templates/design-tasks.json")
         self.assertEqual(len(catalog["tasks"]), 12)
         catalog["tasks"] = catalog["tasks"][:2]
         self.catalog = self.tmp / "tasks.json"
@@ -53,9 +53,9 @@ class DesignEvaluationTests(unittest.TestCase):
                           output_tokens=50, cost_usd=0.003)
 
     def test_catalog_is_valid_and_balances_conditions(self):
-        all_tasks = ev.load_tasks(ROOT / "benchmarks/design-tasks.json")
+        all_tasks = ev.load_tasks(ROOT / "assets/templates/design-tasks.json")
         self.assertEqual(len(all_tasks["tasks"]), 12)
-        result = ev.init_run(tasks_file=ROOT / "benchmarks/design-tasks.json",
+        result = ev.init_run(tasks_file=ROOT / "assets/templates/design-tasks.json",
                              out=self.run, seed=42, agent="held-constant",
                              model="same-model", effort="same-budget")
         self.assertEqual(result["task_count"], 12)

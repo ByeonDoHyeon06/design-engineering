@@ -18,7 +18,7 @@ class RetrievalWorkflowTests(unittest.TestCase):
 
     def test_small_retrieval_regression_set(self):
         from retrieval_evaluation import evaluate
-        data=json.loads((ROOT/'benchmarks/retrieval-core.json').read_text(encoding='utf8'))
+        data=json.loads((ROOT/'tests/benchmarks/retrieval-core.json').read_text(encoding='utf8'))
         result=evaluate(data,3)
         self.assertEqual(result['queries'],20)
         self.assertGreaterEqual(result['positive_hit_at_k'],0.8)
