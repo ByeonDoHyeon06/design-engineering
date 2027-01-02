@@ -18,7 +18,7 @@ de provenance capture \
 de provenance verify .local/skill-execution.json --json
 ```
 
-The capture contains the **resolved absolute skill root**, `SKILL.md` SHA-256, installation completeness, Git origin and HEAD SHA (if available), tracked Git cleanliness, the expected repository, and SHA-256 hashes of any supplied execution/search/browser logs. The expected repository defaults to `ByeonDoHyeon06/design-engineering`. The tool **does not run an agent or verify its internal instruction loading**. Invocation is always **operator-reported**, even if a log was supplied.
+The capture contains the **resolved absolute skill root**, `SKILL.md` SHA-256, installation completeness, Git origin and HEAD SHA (if available), tracked Git cleanliness, the expected repository, and SHA-256 hashes of any supplied execution/search/browser logs. The expected repository defaults to `ByunDoHyun06/design-engineering`. The tool **does not run an agent or verify its internal instruction loading**. Invocation is always **operator-reported**, even if a log was supplied.
 
 | Recorded source or usage | Attribution |
 | --- | --- |
@@ -73,7 +73,7 @@ Topics include dense schedules, information density, mobile composition, Korean 
 
 A suggestion is eligible only when (1) a topic cue appears in the *user's actual query* and (2) at least one of its linked cards appears among the retrieved `research` rows. No retrieved research, no matching cue, or an unrelated result returns an empty suggestion list. Suggestions are capped and keep their explicit provenance. There is no default card grid, brand aesthetic, typography score or automatic UI code generation.
 
-This first version intentionally uses conservative lexical matching. It can miss paraphrased intent or overmatch broad terms. To improve it, add reviewed examples and test questions before introducing expensive semantic reranking or auto-created claims.
+The search uses conservative lexical matching. It can miss paraphrased intent or overmatch broad terms. To improve it, add reviewed examples and test questions before introducing expensive semantic reranking or auto-created claims.
 
 When implementing a suggested action, **inspect the full Knowledge card and its source limitations**, then use the actual project content and browser validation. A suggestion does not prove its proposed layout or a user's success.
 

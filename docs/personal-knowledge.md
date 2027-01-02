@@ -1,6 +1,6 @@
 # Personal Knowledge and the unified CLI
 
-Design Engineering 4.1 supports **local, reviewed user/project/session preferences, principles, observations and reference bookmarks**. A personal preference is never peer-reviewed evidence, and no private Knowledge is published to the repository automatically.
+Design Engineering supports **local, reviewed user/project/session preferences, principles, observations and reference bookmarks**. A personal preference is never peer-reviewed evidence, and no private Knowledge is published to the repository automatically.
 
 ## Install and use
 

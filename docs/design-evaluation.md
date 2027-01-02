@@ -4,6 +4,12 @@ Design Engineering's existing Knowledge retrieval benchmarks measure whether rel
 
 It is a research workflow, not a benchmark result. The repo ships **12 curated fictional briefs with no model outputs or scores**.
 
+## Before starting a study
+
+The project owner has deferred the blind study. Keep that hold in place until the owner authorizes a run. Installation and CI checks alone establish no user outcome.
+
+When a study is authorized, [record the exact installed commit and keep the run logs private](provenance-and-actions.md). Freeze the tasks, prompt, model, tools and budget in advance. Use separate clean contexts for the two conditions. For conclusions beyond the pilot, reserve independent tasks and account for incomplete attempts. Share only the blind review material with reviewers.
+
 ## Evaluation question
 
 > For comparable interface-design briefs, does access to the Design Engineering skill change the quality of the rendered interface, judged independently across multiple criteria, under otherwise matched conditions?
@@ -136,4 +142,4 @@ If no scorecards contain actual judgments, the report status is **`NO_OBSERVATIO
 - Publish results with **all tasks**, prompt versions, model/effort/tool settings, exclusions, budget/time differences, reviewer method, negative outcomes and missing results, not just successful examples.
 - Do not train or tune the skill only against the same curated 12-task set and then claim an independent benchmark. Hold out additional briefs and reviewers for later confirmation.
 - Keep task quality, blind subjective review, functional checks, accessibility checks, runtime costs and user studies **separate**. Avoid a single pseudo-scientific "design score".
-- For strong causal claims require independently replicated runs, prespecified analysis, adequate sample sizes and a measured user outcome; v4.2's tooling alone provides none of these.
+- For strong causal claims require independently replicated runs, prespecified analysis, adequate sample sizes and a measured user outcome.

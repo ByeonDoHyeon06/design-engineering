@@ -73,6 +73,7 @@ jobs:
           python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-core.json --top 3
           python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-typography.json --top 5
           python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-relevance.json --top 3
+          python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-feedback.json --top 3
 
       - name: Synthetic graph and SQLite scale checks
         run: python scripts/knowledge_scale_benchmark.py --size 1000 --size 10000 --search-size 1000

@@ -1451,6 +1451,5 @@
       ],
       "review": "Source-scoped claims only. Design operations require separate testing."
     }
-  ],
-  "version": "3.7-verified-depth"
+  ]
 }

@@ -393,6 +393,8 @@ def _provenance(args):
 
 
 def parser():
+    from .provenance import DEFAULT_REPOSITORY
+
     p=argparse.ArgumentParser(prog="de",
         description="Design Engineering — research, personal Knowledge, and real UI validation.")
     p.add_argument("--project",default=None,help="Consumer project root; defaults to current working directory.")
@@ -584,13 +586,13 @@ def parser():
     psub = provenance.add_subparsers(dest="provenance_action",required=True)
     pi = psub.add_parser("inspect", help="Inspect installed SKILL.md hash, Git origin, commit and completeness.")
     pi.add_argument("--skill-root",help="Actual installed skill directory.")
-    pi.add_argument("--expected-repo",default="ByeonDoHyeon06/design-engineering")
+    pi.add_argument("--expected-repo",default=DEFAULT_REPOSITORY)
     pi.add_argument("--json",action="store_true")
     pi.set_defaults(func=_provenance)
     pc = psub.add_parser("capture", help="Create immutable local provenance manifest and optional real logs.")
     pc.add_argument("--skill-root",help="Actual skill installation directory.")
     pc.add_argument("--out",required=True)
-    pc.add_argument("--expected-repo",default="ByeonDoHyeon06/design-engineering")
+    pc.add_argument("--expected-repo",default=DEFAULT_REPOSITORY)
     pc.add_argument("--usage",choices=("not_executed","documentation_only","skill_invoked"),
                     default="not_executed")
     pc.add_argument("--execution-log",help="Required for self-reported invocation.")
