@@ -90,17 +90,16 @@ class RepositoryStructureTests(unittest.TestCase):
                 self.assertTrue(target.is_file(),f"{file}: broken Markdown link: {path}")
 
     def test_bilingual_readmes_share_local_responsive_artwork(self):
-        # Full-width desktop art, portrait mobile variants, and recognizable agent marks.
-        primary = {
+        figures = ("hero-system.svg", "validation-study.svg", "process-loop.svg", "knowledge-context.svg")
+        desktop = {"readme/desktop/" + name for name in figures}
+        mobile = {"readme/mobile/" + name for name in figures}
+        primary = desktop | {
             "design-engineering-mark.webp",
-            "hero-system.svg", "process-loop.svg",
-            "knowledge-context.svg", "validation-study.svg",
             "integrations/claude.svg", "integrations/codex.svg",
         }
-        mobile = {
-            "hero-system-mobile.svg", "process-loop-mobile.svg",
-            "knowledge-context-mobile.svg", "validation-study-mobile.svg",
-        }
+        artwork = {p.relative_to(ROOT/"assets").as_posix()
+                   for p in (ROOT/"assets/readme").rglob("*.svg")}
+        self.assertEqual(artwork, desktop | mobile)
         svg_ns = "{http://www.w3.org/2000/svg}"
         for path,prefix in (
             (ROOT/"README.md","assets/"),
@@ -113,7 +112,12 @@ class RepositoryStructureTests(unittest.TestCase):
             self.assertEqual(set(sources), {prefix + n for n in mobile})
             self.assertEqual(len(images),len(primary))
             self.assertEqual(len(sources),len(mobile))
-            self.assertEqual(len(re.findall(r'<picture>',content)),4)
+            pictures = re.findall(r"<picture>.*?</picture>", content, re.DOTALL)
+            self.assertEqual(len(pictures), len(figures))
+            for picture, name in zip(pictures, figures):
+                sources_in_order = re.findall(r'(?:srcset|src)="([^"]+)"', picture)
+                self.assertEqual(sources_in_order, [prefix + "readme/mobile/" + name,
+                                                    prefix + "readme/desktop/" + name])
             # Empty alt is correct for decorative logos beside explicit agent names.
             self.assertEqual(len(re.findall(r'<img\s+[^>]*alt="[^"]*"',content)),
                              len(images))
@@ -140,9 +144,12 @@ class RepositoryStructureTests(unittest.TestCase):
                 self.assertIsNotNone(root.find(svg_ns+"title"))
                 if "integrations/" not in name:
                     self.assertIsNotNone(root.find(svg_ns+"desc"))
-                if name.endswith("-mobile.svg"):
+                if name.startswith("readme/"):
                     dims=[float(n) for n in root.attrib["viewBox"].split()]
-                    self.assertLess(dims[2],dims[3],name)
+                    if name in mobile:
+                        self.assertLess(dims[2],dims[3],name)
+                    else:
+                        self.assertGreater(dims[2],dims[3],name)
                 self.assertGreater(asset.stat().st_size,500,name)
         self.assertFalse((ROOT/"assets/design-engineering-mark.svg").exists(),
                          "Unused previous project mark must be removed.")
@@ -156,8 +163,6 @@ class RepositoryStructureTests(unittest.TestCase):
         self.assertIn("## Getting started", english)
         self.assertIn("## 프로젝트 소개", korean)
         self.assertIn("## 시작하기", korean)
-        self.assertEqual(english.count('assets/hero-system.svg'),
-                         korean.count('../assets/hero-system.svg'))
 
     def test_source_registry_has_no_orphans_or_duplicate_aliases(self):
         result=knowledge_health.inspect(ROOT)

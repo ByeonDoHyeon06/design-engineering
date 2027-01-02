@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="../assets/hero-system-mobile.svg" />
-    <img src="../assets/hero-system.svg" width="100%" alt="Design Engineering" />
+    <source media="(max-width: 640px)" srcset="../assets/readme/mobile/hero-system.svg" />
+    <img src="../assets/readme/desktop/hero-system.svg" width="100%" alt="Design Engineering" />
   </picture>
 </h1>
 
@@ -90,8 +90,8 @@ de check --smoke
 먼저 도시 이름과 행사명을 나눠 써도 되는지 확인하세요. 가능하다면 ‘서울’을 첫 줄에 놓는 안과 글자 크기를 줄여 한 줄에 넣는 안을 비교하세요. 두 경우 모두 날짜가 눈에 띄고 예매 링크가 보이는지 살펴보세요.
 
 <picture>
-  <source media="(max-width: 640px)" srcset="../assets/validation-study-mobile.svg" />
-  <img src="../assets/validation-study.svg" width="100%" alt="‘서울 Design Week’의 뒷부분이 잘린 화면과 ‘서울’을 첫 줄에 놓아 행사명 전체를 보여 주는 화면을 비교한 그림" />
+  <source media="(max-width: 640px)" srcset="../assets/readme/mobile/validation-study.svg" />
+  <img src="../assets/readme/desktop/validation-study.svg" width="100%" alt="‘서울 Design Week’의 뒷부분이 잘린 화면과 ‘서울’을 첫 줄에 놓아 행사명 전체를 보여 주는 화면을 비교한 그림" />
 </picture>
 
 *가상의 행사로 만든 예시입니다. 실제 페이지에서도 같은 내용을 확인하세요.*
@@ -116,8 +116,8 @@ de qa index.html --mode visual --out review-before
 <summary><strong>에이전트가 설계안을 비교하는 과정</strong></summary>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="../assets/process-loop-mobile.svg" />
-  <img src="../assets/process-loop.svg" width="100%" alt="사용자 목표 파악, 자료 조사, 대안 비교, 구현, 화면 검토와 수정으로 이어지는 과정" />
+  <source media="(max-width: 640px)" srcset="../assets/readme/mobile/process-loop.svg" />
+  <img src="../assets/readme/desktop/process-loop.svg" width="100%" alt="사용자 목표 파악, 자료 조사, 대안 비교, 구현, 화면 검토와 수정으로 이어지는 과정" />
 </picture>
 
 실제 문구와 사용자가 화면에서 마쳐야 할 일을 알려 주세요. 어떤 대안을 검토했는지, 각 안의 장단점은 무엇인지, 수정 후 화면에서 무엇을 확인했는지 설명해 달라고 요청하세요. [설계와 구현 가이드 →](../docs/design-execution.md)
@@ -128,8 +128,8 @@ de qa index.html --mode visual --out review-before
 <summary><strong>프로젝트에 디자인 선호를 저장하는 방법</strong></summary>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="../assets/knowledge-context-mobile.svg" />
-  <img src="../assets/knowledge-context.svg" width="100%" alt="연구 자료에는 출처와 한계가, 검토한 선호에는 사용자·프로젝트·세션별 적용 범위가 표시됩니다." />
+  <source media="(max-width: 640px)" srcset="../assets/readme/mobile/knowledge-context.svg" />
+  <img src="../assets/readme/desktop/knowledge-context.svg" width="100%" alt="연구 자료에는 출처와 한계가, 검토한 선호에는 사용자·프로젝트·세션별 적용 범위가 표시됩니다." />
 </picture>
 
 검색 결과에서는 연구 자료와 개인 설정을 구분해 보여 줍니다. 프로젝트에 추가한 선호는 로컬에 초안으로 저장됩니다.
