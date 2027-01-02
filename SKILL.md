@@ -33,6 +33,16 @@ The user-facing command is `de`. The full package also supports `python -m desig
 6. **Render, inspect and verify:** Use `python scripts/visual_critique.py start page.html --out /tmp/visual-review`. **Open the captured images**, inspect hierarchy, type, rhythm, color, contrast, crop, viewport continuity and meaning. Validate functional scenarios with `scripts/ux_scenarios.py`, including errors, keyboard focus, mobile navigation and task outcomes. Make a revision, capture again, and only mark `fixed` when evidence exists.
 7. **Report:** Deliver the usable artifact; state sources that actually informed decisions, alternatives/tradeoffs, tests actually run and unresolved risks. A browser assertion is not a user study; a screenshot is not a WCAG audit.
 
+## From feedback to an observable change
+
+For imprecise feedback, keep the original wording. Run `de search "…" --explain --actions --json`. Treat `interpretations` as possibilities. Check the proposed reading against the actual task, screen or gesture. If the distinction matters and remains unclear, ask one focused question. Search a narrower question separately if useful. Keep inferences out of source claims.
+
+- **Returning to work.** Follow one item through edit → detour → return → save. Check the draft, selection, filters, scroll anchor and focus independently. Adapt `templates/return-state.example.json`. Review visible repetition and distinguish missing values from explicit limits even when the script passes.
+- **Motion.** Translate feel into a specific phase. Compare resistance during drag, carry after release, damping on return and continuity on re-grab. Try slow and fast input, cancellation, keyboard and reduced motion. For trusted local HTML use `de qa page.html --mode motion --target '#handle' --out PATH` to inspect horizontal movement over time.
+- **Art direction.** Inspect the supplied reference. Separate visible relationships from your interpretation of intent. Preserve the actual subject and copy, then show two compositions side by side at equal size before polishing. Compare visual weight, edges, open space and mobile cropping. Use the optional `reference` in `templates/reference-brief.example.json` when relevant.
+
+See [feedback examples and measurement limits](docs/feedback.md).
+
 ## Typography, Korean and content
 
 For real text-layout problems, query K16 (Hangul typography and mixed-script layout), K17 (natural Korean UX copy) and K18 (content roles and layout), as applicable. Preserve legal/brand terminology, product facts and exact actions; review Korean honorific tone, translationese, line wrapping, truncation and cross-viewport typography **in the rendered UI**. W3C Hangul layout is a Group Note Draft, and English practitioner guidance does not experimentally validate Korean wording choices. Details: `docs/typography-writing.md`.

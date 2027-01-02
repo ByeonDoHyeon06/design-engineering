@@ -140,7 +140,7 @@ class ProvenanceTests(unittest.TestCase):
 class ActionGuidanceTests(unittest.TestCase):
     def test_all_practice_references_are_real_and_separate(self):
         catalog = action_guidance.load(ROOT)
-        self.assertEqual(len(catalog["practices"]),7)
+        self.assertEqual({p["id"] for p in catalog["practices"]}, {f"AG{i:02}" for i in range(1, 11)})
         for row in catalog["practices"]:
             self.assertTrue(row["countercases"])
             self.assertTrue(row["checks"])

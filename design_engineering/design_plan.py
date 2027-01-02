@@ -16,6 +16,7 @@ ROLES = ("hero", "explanation", "comparison", "proof", "task", "navigation", "fo
 ASSET_KINDS = ("none", "photo", "illustration", "diagram", "icon", "video", "other")
 ORIGINS = ("original", "user_supplied", "generated", "licensed", "undecided")
 VIEWPORTS = (320, 390, 1440)
+FRAMING = ("subject_scale", "placement", "negative_space", "visual_weight", "mobile_crop")
 
 
 class DesignPlanError(ValueError):
@@ -67,7 +68,7 @@ def scaffold(brief):
     constraints = brief.get("constraints", [])
     if not isinstance(constraints, list) or not all(_nonempty(s) for s in constraints):
         raise DesignPlanError("Constraints must be a list of nonempty strings.")
-    return {
+    plan = {
         "schema_version": 1, "status": "draft", "brief": brief,
         "principles": {
             "selected_user_goal": brief["goal"], "content_roles_reviewed": False,
@@ -95,6 +96,16 @@ def scaffold(brief):
             "The validator checks completeness and relationships, not perceived quality or actual accessibility."
         ]
     }
+    if "reference" in brief:
+        ref = brief["reference"]
+        if not isinstance(ref, dict) or not _nonempty(ref.get("source")) or not isinstance(
+                ref.get("subject_id"), str) or ref["subject_id"] not in seen:
+            raise DesignPlanError("Reference needs a source label and a content block subject_id.")
+        # The label is descriptive only. Never open a file or fetch a URL from a brief.
+        plan["reference_reading"] = {"observed": "", "intent_hypothesis": "", "preserve": ""}
+        for direction in plan["directions"]:
+            direction["framing"] = dict.fromkeys(FRAMING, "")
+    return plan
 
 
 def _save_new(out, data):
@@ -128,11 +139,24 @@ def inspect(plan, *, require_ready=False):
         errors.append("Provide between two and five distinct design directions.")
         dirs = []
     styles = set()
+    compositions = set()
+    if "reference_reading" in proposed:
+        reading = plan.get("reference_reading")
+        for field in proposed["reference_reading"]:
+            if not isinstance(reading, dict) or not _nonempty(reading.get(field), 5):
+                warnings.append(f"reference_reading.{field} needs a concrete note.")
     for i, d in enumerate(dirs):
         tag = f"directions[{i}]"
         if not isinstance(d, dict):
             errors.append(tag + " must be an object.")
             continue
+        if "reference_reading" in proposed:
+            framing = d.get("framing")
+            if not isinstance(framing, dict) or not all(_nonempty(framing.get(k), 3) for k in FRAMING):
+                warnings.append(tag + ": describe subject scale, placement, space, weight and mobile crop.")
+            else:
+                compositions.add(tuple(" ".join(framing[k].casefold().split()) for k in
+                                       ("subject_scale", "placement", "negative_space")))
         order = d.get("content_order")
         if (not isinstance(order, list) or set(order) != ids
             or len(order) != len(ids) or len(set(order)) != len(order)):
@@ -146,6 +170,8 @@ def inspect(plan, *, require_ready=False):
             if fingerprint in styles:
                 warnings.append("Two directions have identical relationships, layouts and order; explore distinct meanings.")
             styles.add(fingerprint)
+    if "reference_reading" in proposed and len(compositions) < 2:
+        warnings.append("Compare at least two different spatial treatments of the same subject.")
     chosen = plan.get("selected_direction")
     if not chosen or chosen not in [d.get("id") for d in dirs if isinstance(d, dict)]:
         warnings.append("No valid selected_direction.")

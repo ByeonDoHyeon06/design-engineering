@@ -52,17 +52,42 @@ def _cue_matches(q, cue):
         return any(t==stem+ending for t in q.split() for ending in endings)
     return False
 
+def _feedback_cues(q, concept):
+    """Require a UI subject and every contextual cue group. '*' marks Korean stems."""
+    found = []
+    for group in [concept['cues'], *concept['requires']]:
+        hits = []
+        for cue in group:
+            if cue.endswith('*'):
+                stem = re.escape(norm(cue)).replace(r'\ ', r'\s*')
+                hit = re.search(r'(?<!\w)' + stem + '[가-힣]*', q)
+                if hit:
+                    hits.append(hit.group())
+            elif _cue_matches(q, cue):
+                hits.append(cue)
+        if not hits:
+            return []
+        found.extend(hits)
+    return found
+
+
 def analyze(question, concepts_path=CONCEPTS):
     data=json.loads(Path(concepts_path).read_text(encoding='utf-8'))
     q=norm(question)
     matches=[]
     for concept in data['concepts']:
-        cues=[norm(c) for c in concept['cues']]
-        found=[c for c in cues if _cue_matches(q,c)]
+        if 'requires' in concept:
+            found = _feedback_cues(q, concept)
+        else:
+            cues=[norm(c) for c in concept['cues']]
+            found=[c for c in cues if _cue_matches(q,c)]
         if found:
             matches.append({'id':concept['id'],'matched':found,'expand':concept['expand'],
                             'cards':concept['cards'],'strength':min(3,len(found)),
                             'has_domain_anchor':any(c not in CONTEXT_DEPENDENT_CUES for c in found)})
+            if 'interpretation' in concept:
+                key = 'interpretation' if re.search('[가-힣]', q) else 'interpretation_en'
+                matches[-1]['interpretation'] = concept.get(key, concept['interpretation'])
     matches.sort(key=lambda x:(-x['strength'],x['id']))
     expanded=[]
     for concept in matches[:6]:

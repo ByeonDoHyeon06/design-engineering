@@ -17,7 +17,7 @@ class KnowledgeHealthTests(unittest.TestCase):
         result = knowledge_health.inspect(ROOT)
         self.assertEqual(result["errors"], [], result)
         self.assertGreater(result["counts"]["cards"], 30)
-        self.assertEqual(result["counts"]["concepts"], 22)
+        self.assertEqual(result["counts"]["concepts"], 25)
 
     def test_current_sources_have_no_orphans_or_duplicate_urls(self):
         report=knowledge_health.inspect(ROOT)

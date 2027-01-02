@@ -82,6 +82,9 @@ def explain(query, core_results, personal_results):
         state = "no_registered_card_match"
         action = ("No relevant card was found in this installed library under the current retrieval settings. "
                   "Reformulate the question, check inactive/filtered cards or propose a source for manual review.")
+        if re.search("[가-힣]", query):
+            action = ("현재 검색 조건에서 관련 지침을 찾지 못했어요. "
+                      "어떤 화면에서 무엇을 한 직후, 예상과 달리 무엇이 바뀌었나요?")
     elif not with_claims:
         state = "matched_cards_without_explicit_checked_claim"
         action = ("Read the matched cards and source limitations. They may inform a hypothesis, "

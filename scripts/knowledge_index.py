@@ -256,6 +256,11 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
                                        'raw_metadata_overlap':round(raw_overlap,3),
                                        'fts':id_ in fts,'character_similarity':round(char[i],3),
                                        'local_embeddings':embed is not None}})
+            interpretations = [
+                {'concept':c['id'], 'matched_cues':c['matched'], **c['interpretation']}
+                for c,_ in concept_matches if 'interpretation' in c]
+            if interpretations:
+                res[-1]['why_matched']['interpretations'] = interpretations
         res.sort(key=lambda r:(-r['score'],r['id']))
         # Query-relative noise suppression, NOT calibrated relevance or evidence quality.
         # Only apply if one result has a strong lexical/conceptual match.

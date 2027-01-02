@@ -659,6 +659,223 @@
         "K18",
         "K06"
       ]
+    },
+    {
+      "id": "return_state",
+      "cues": [
+        "검토",
+        "기록",
+        "목록",
+        "상세",
+        "화면",
+        "메모",
+        "초안",
+        "필터",
+        "스크롤",
+        "폼",
+        "편집",
+        "작성",
+        "draft",
+        "filter",
+        "list",
+        "form"
+      ],
+      "requires": [
+        [
+          "뒤로*",
+          "돌아오*",
+          "돌아왔*",
+          "돌아가*",
+          "갔다 오*",
+          "나갔다 오*",
+          "나갔다 왔*",
+          "갔다 왔*",
+          "다녀오*",
+          "복귀*",
+          "go back",
+          "back navigation",
+          "returning",
+          "돌아올*",
+          "돌아와*",
+          "다녀왔*",
+          "back button"
+        ],
+        [
+          "풀리*",
+          "풀려*",
+          "초기화*",
+          "리셋*",
+          "없어*",
+          "사라*",
+          "날아*",
+          "잃어*",
+          "다시 써*",
+          "유지*",
+          "보존*",
+          "복원*",
+          "복구*",
+          "reset",
+          "lost",
+          "loses",
+          "disappears",
+          "restore",
+          "preserve"
+        ]
+      ],
+      "expand": [
+        "filter",
+        "back navigation",
+        "input state",
+        "focus restoration"
+      ],
+      "cards": [
+        "P11",
+        "P13",
+        "D02"
+      ],
+      "interpretation": {
+        "suggested_query": "상세 화면에서 뒤로 가기 후 입력 중인 메모와 필터, 스크롤 위치, 초점 복원",
+        "clarify": "돌아온 뒤 사라지는 것은 쓰던 내용인가요, 선택한 조건이나 읽던 위치인가요?"
+      },
+      "interpretation_en": {
+        "suggested_query": "form input recovery after back navigation with filters and focus",
+        "clarify": "What changed on return: the draft, selection, scroll position or focus?"
+      }
+    },
+    {
+      "id": "gesture_motion",
+      "cues": [
+        "로고",
+        "버튼",
+        "아이콘",
+        "패널",
+        "캐러셀",
+        "스와이프*",
+        "드래그*",
+        "제스처*",
+        "애니메이션",
+        "모션",
+        "포인터",
+        "motion",
+        "pointer",
+        "swipe",
+        "drag",
+        "gesture",
+        "animation"
+      ],
+      "requires": [
+        [
+          "무중력*",
+          "밀렸다가*",
+          "밀려났*",
+          "탄성*",
+          "관성*",
+          "감쇠*",
+          "저항*",
+          "고무줄*",
+          "튕기*",
+          "튕겨*",
+          "떠다*",
+          "둥둥*",
+          "제자리*",
+          "딱딱*",
+          "뻣뻣*",
+          "뚝 끊*",
+          "스프링*",
+          "spring",
+          "inertia",
+          "resistance",
+          "easing",
+          "overshoot",
+          "momentum",
+          "damping",
+          "움직임*",
+          "멈추*",
+          "감속*",
+          "가속*",
+          "튀어*",
+          "튕겼*",
+          "휙*",
+          "흔들*",
+          "부드럽게 돌아*"
+        ]
+      ],
+      "expand": [
+        "motion",
+        "interaction",
+        "pointer release",
+        "temporal behavior"
+      ],
+      "cards": [
+        "P10",
+        "D06"
+      ],
+      "interpretation": {
+        "suggested_query": "motion inertia spring return on pointer release",
+        "clarify": "누르는 동안의 저항, 손을 뗀 뒤의 이동, 복귀 중 다시 잡는 순간 중 어디가 어색한가요?"
+      },
+      "interpretation_en": {
+        "suggested_query": "motion inertia spring return on pointer release",
+        "clarify": "Does the problem occur during drag, after release or when grabbing again?"
+      }
+    },
+    {
+      "id": "reference_composition",
+      "cues": [
+        "레퍼런스*",
+        "참고 이미지*",
+        "참고 화면*",
+        "시안*",
+        "아트 디렉션*",
+        "reference",
+        "art direction"
+      ],
+      "requires": [
+        [
+          "구도*",
+          "배치*",
+          "여백*",
+          "크기*",
+          "비례*",
+          "비중*",
+          "무게*",
+          "시선*",
+          "위치*",
+          "가득*",
+          "크게*",
+          "채우*",
+          "채웠*",
+          "작게*",
+          "아래*",
+          "위쪽*",
+          "크롭*",
+          "composition",
+          "placement",
+          "framing",
+          "visual weight",
+          "negative space",
+          "scale"
+        ]
+      ],
+      "expand": [
+        "composition",
+        "proportion",
+        "visual weight",
+        "spacing"
+      ],
+      "cards": [
+        "P07",
+        "P02",
+        "K08"
+      ],
+      "interpretation": {
+        "suggested_query": "구도와 여백, 주인공의 크기와 배치가 다른 시안 비교",
+        "clarify": "레퍼런스에서 유지할 것은 주인공의 크기, 섹션 경계와의 관계, 주변 여백 중 무엇인가요?"
+      },
+      "interpretation_en": {
+        "suggested_query": "composition spacing proportion and visual weight",
+        "clarify": "What should carry over from the reference: subject size, edge placement or negative space?"
+      }
     }
   ]
 }

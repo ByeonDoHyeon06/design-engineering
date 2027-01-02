@@ -67,7 +67,7 @@ de search "72개 세션이 있는 행사 프로그램에서 연사를 빠르게 
 - `practice_guidance`: **distinct practitioner design hypotheses**, filtered by the question *and* actually retrieved Knowledge card IDs. Each provides when-to-consider, alternatives, likely failure modes, **counterexamples**, screen-level verification tasks, and explicitly linked card references.
 - `coverage` when `--explain` is also used: what was found in **this installed library**, not an assertion about all academic research.
 
-Initial topics are dense schedules, information density, mobile composition, Korean UX typography, forms and states, exploration of meaningful alternatives, and screenshot critique. The canonical rules live in `methods/action-guidance.json`. They are conditional guidance, **not verified universal layout laws**, and are not copied from an external skill.
+Topics include dense schedules, information density, mobile composition, Korean UX typography, forms and states, exploration of alternatives, screenshot critique, [returning to work, gestures and reference composition](feedback.md). The canonical rules live in `methods/action-guidance.json`. For a rule with `requires_concept`, the matching concept in `knowledge/concepts.json` must have a subject cue and a match in **each** required group. A trailing `*` denotes a Korean word stem. The suggested search is never executed automatically.
 
 ### Selection and failure behavior
 

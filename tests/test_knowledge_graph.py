@@ -23,7 +23,7 @@ class KnowledgeGraphTests(unittest.TestCase):
         self.assertEqual(graph["counts"]["method"],41)
         self.assertEqual(graph["counts"]["source"],52)
         self.assertEqual(graph["counts"]["claim"],18)
-        self.assertEqual(graph["counts"]["concept"],22)
+        self.assertEqual(graph["counts"]["concept"],25)
         self.assertEqual(graph["counts"]["practice"],7)
         self.assertEqual(len({n["id"] for n in graph["nodes"]}),len(graph["nodes"]))
         self.assertGreater(len(graph["edges"]),100)
