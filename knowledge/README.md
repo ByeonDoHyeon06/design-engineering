@@ -18,4 +18,4 @@ For commands and review practices see [Knowledge management](../docs/knowledge-m
 
 The `.cache/` SQLite index can always be recreated. It is **not** a new source of truth. New sources should be connected to an existing card or claim when appropriate; do not add near-duplicate cards simply because more papers become available.
 
-Personal preferences and observations are **not stored in this repository's core knowledge catalog**. `de context` and `de search` use separate local records. See [Personal Knowledge](../docs/personal-knowledge.md).
+Personal preferences and observations are **not stored in this repository's core knowledge catalog**. `de context` and `de search` use separate local records. See [Personal Knowledge](../references/personal-knowledge.md).

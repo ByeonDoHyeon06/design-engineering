@@ -46,7 +46,7 @@ Create a new directory under your local **ignored** workspace:
 
 ```bash
 de eval init \
-  --tasks benchmarks/design-tasks.json \
+  --tasks assets/templates/design-tasks.json \
   --out .local/evaluation/pilot-01 \
   --seed 42 \
   --agent "Codex CLI / actual version" \
@@ -64,7 +64,7 @@ The A/B skill side is balanced across the twelve tasks (six on each side); the r
 
 ## 2. Generate both implementations independently
 
-For **each** task, start two separate fresh agent sessions. Submit the same task's `brief`, `audience`, `task_goals`, `required_states`, `review_checks` and the shared rules in `benchmarks/design-tasks.json`.
+For **each** task, start two separate fresh agent sessions. Submit the same task's `brief`, `audience`, `task_goals`, `required_states`, `review_checks` and the shared rules in `assets/templates/design-tasks.json`.
 
 The *only intended intervention* is whether the Design Engineering skill is available/invoked. Do not reveal either condition to the evaluator.
 

@@ -13,4 +13,4 @@ Treat a design process as flexible inquiry rather than a fixed sequence of works
 ## Provenance boundary
 IDEO describes collective practice, not a universal scientifically validated five-stage formula.
 
-Check `methods/designer-methods.json` and `knowledge/sources.json` for institutional/primary URLs and the actual access level. This is a perspective to question, **not** a persona to emulate or an aesthetic to reproduce.
+Check `knowledge/methods/designer-methods.json` and `knowledge/sources.json` for institutional/primary URLs and the actual access level. This is a perspective to question, **not** a persona to emulate or an aesthetic to reproduce.

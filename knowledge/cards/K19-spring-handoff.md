@@ -14,7 +14,7 @@ A swipe pauses before settling, a draggable logo snaps back, or an interrupted r
 
 ## Derived design advice
 1. At release, use the displayed position and signed velocity of the **subject**. If an edge resisted the drag, the finger may be moving faster than the subject. Compare a quick release with a pause before release.
-2. For a linear spring, acceleration is (k × (target − position) − c × velocity) / m. Hold m and k fixed while comparing damping. For example, the [study](../../templates/motion.example.html) uses m = 1 and k = 68. The critical coefficient is about 16.49. Glide (9) and Damped (18) fall on opposite sides. These are example values.
+2. For a linear spring, acceleration is (k × (target − position) − c × velocity) / m. Hold m and k fixed while comparing damping. For example, the [study](../../assets/templates/motion.example.html) uses m = 1 and k = 68. The critical coefficient is about 16.49. Glide (9) and Damped (18) fall on opposite sides. These are example values.
 3. To change the time scale separately, vary k at fixed m and recompute c for the same ζ. On re-grab, cancel the old motion and anchor the new drag to the displayed point. Avoid replaying stale velocity on the next release.
 
 ## Countercases

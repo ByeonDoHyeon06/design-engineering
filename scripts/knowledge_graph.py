@@ -44,7 +44,7 @@ def build(root=ROOT, governance=None):
     sources = read_json(root, "knowledge/sources.json")["records"]
     claims = read_json(root, "knowledge/claims.json")["claims"]
     concepts = read_json(root, "knowledge/concepts.json")["concepts"]
-    practices = read_json(root, "methods/designer-methods.json")["methods"]
+    practices = read_json(root, "knowledge/methods/designer-methods.json")["methods"]
     if governance is None:
         file = root / GOVERNANCE
         governance = read_json(root, GOVERNANCE) if file.exists() else empty_governance()

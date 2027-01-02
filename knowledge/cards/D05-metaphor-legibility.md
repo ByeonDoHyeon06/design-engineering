@@ -13,4 +13,4 @@ Different symbols may encode the same function with different recognition costs.
 ## Provenance boundary
 Do not prescribe pixel art or reuse recognizable historical iconography; source is an interview.
 
-Check `methods/designer-methods.json` and `knowledge/sources.json` for institutional/primary URLs and the actual access level. This is a perspective to question, **not** a persona to emulate or an aesthetic to reproduce.
+Check `knowledge/methods/designer-methods.json` and `knowledge/sources.json` for institutional/primary URLs and the actual access level. This is a perspective to question, **not** a persona to emulate or an aesthetic to reproduce.

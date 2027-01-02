@@ -53,7 +53,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Build Agent Plugins and Codex marketplace archives
-        run: python tools/build_plugin.py
+        run: python scripts/build_plugin.py
 
       - uses: actions/upload-artifact@v4
         with:
@@ -70,10 +70,10 @@ jobs:
           python -c 'import json,os; from pathlib import Path; r=json.loads((Path(os.environ["RUNNER_TEMP"])/"evaluation-empty.json").read_text()); assert r["status"]=="NO_OBSERVATIONS"; assert r["summary"]["rated_tasks"]==0'
       - name: Retrieval regressions
         run: |
-          python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-core.json --top 3
-          python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-typography.json --top 5
-          python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-relevance.json --top 3
-          python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-feedback.json --top 3
+          python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-core.json --top 3
+          python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-typography.json --top 5
+          python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-relevance.json --top 3
+          python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-feedback.json --top 3
 
       - name: Synthetic graph and SQLite scale checks
         run: python scripts/knowledge_scale_benchmark.py --size 1000 --size 10000 --search-size 1000

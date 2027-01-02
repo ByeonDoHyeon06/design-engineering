@@ -8,13 +8,13 @@ where present.
 
 Software — MIT (LICENSES/MIT.txt)
   Source code, tests, build and CI tooling, executable examples including
-  templates/motion.example.html, configuration, manifests and code snippets
+  assets/templates/motion.example.html, configuration, manifests and code snippets
   in project documents. Keep the copyright and permission notices.
 
 Original content — CC BY 4.0 (LICENSES/CC-BY-4.0.txt)
   Project-authored prose including SKILL.md, README files, CONTRIBUTING.md,
-  docs/ and i18n/, original cards and annotations in knowledge/ and methods/,
-  original text in benchmarks/ and templates/, and the original instructional
+  docs/ and references/, original cards and annotations in knowledge/,
+  original text in tests/benchmarks/ and assets/templates/, and instructional
   diagrams in assets/readme/. Attribute Design Engineering contributors,
   retain notices, link to the source and license, and indicate changes.
   https://creativecommons.org/licenses/by/4.0/

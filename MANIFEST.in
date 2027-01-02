@@ -1,13 +1,12 @@
 include LICENSE LICENSES/MIT.txt LICENSES/CC-BY-4.0.txt
+include config.example.json requirements-optional.txt
 include SKILL.md README.md CONTRIBUTING.md pyproject.toml
 recursive-include scripts *.py *.md
 recursive-include knowledge *.json *.md
 recursive-include docs *.md
-recursive-include methods *.json *.md
-recursive-include templates *.json *.md *.html
+recursive-include references *.md
+recursive-include assets/templates *.json *.html
 recursive-include assets *.svg *.webp *.md
-recursive-include benchmarks *.json
-recursive-include i18n *.md
 global-exclude __pycache__ *.py[cod] *.sqlite
 prune .cache
 prune .local

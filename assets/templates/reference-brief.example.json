@@ -3,7 +3,7 @@
   "goal": "Let a reader see how a change in framing affects a moving subject",
   "audience": "Designers comparing interpretations of the same reference",
   "primary_action": "Try dragging the sphere and compare the return",
-  "reference": {"source": "templates/motion.example.html · Full width", "subject_id": "stage"},
+  "reference": {"source": "assets/templates/motion.example.html · Full width", "subject_id": "stage"},
   "content_blocks": [
     {"id": "intro", "role": "explanation", "content": "After release"},
     {"id": "stage", "role": "task", "content": "Tap the sphere or drag it sideways. Try grabbing it again as it returns. Use the arrow keys to nudge it."},

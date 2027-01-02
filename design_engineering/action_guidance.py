@@ -38,7 +38,7 @@ def _cues(query, cues):
 
 def load(root):
     root = Path(root)
-    path = root / "methods" / "action-guidance.json"
+    path = root / "knowledge/methods" / "action-guidance.json"
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
         catalog = json.loads((root / "knowledge" / "catalog.json").read_text(encoding="utf-8"))

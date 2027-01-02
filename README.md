@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <a href="i18n/README.ko.md">한국어</a>
+  <a href="docs/README.ko.md">한국어</a>
   &nbsp; / &nbsp;
   <a href="#getting-started">Install</a> · <a href="#worked-example">Example</a> · <a href="#documentation">Docs</a>
 </p>
@@ -52,15 +52,17 @@ Run these commands inside Claude Code.
 <details>
 <summary><strong>Agent Plugins</strong> · ZIP packages</summary>
 
-Download the `design-engineering-plugins` artifact from a successful [GitHub Actions run](https://github.com/ByunDoHyun06/design-engineering/actions/workflows/validate.yml) and unpack it. To build both ZIPs yourself, run `python tools/build_plugin.py` from a Git checkout and look in `dist/`.
+Download the `design-engineering-plugins` artifact from a successful [GitHub Actions run](https://github.com/ByunDoHyun06/design-engineering/actions/workflows/validate.yml) and unpack it. To build both ZIPs yourself, run `python scripts/build_plugin.py` from a Git checkout and look in `dist/`.
 
-**Portable plugin** · Extract `design-engineering.zip` to a dedicated directory. Load the folder containing `plugin.json` in a client that supports [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md). Check the installation from that folder.
+**Portable plugin** · Extract `design-engineering.zip` to a dedicated directory. Load the folder containing `plugin.json` in a client that supports [Agent Plugins 1.1.0](https://agent-plugins.org/specification). Check the installation from that folder.
 
 ```bash
 python skills/design-engineering/scripts/de.py check --smoke
 ```
 
-**Codex CLI** · Extract `design-engineering-codex.zip` into a separate folder. Keep it as your local marketplace and run these commands inside it.
+On clients that enable portable hooks and have `python3` available, a successful HTML edit can trigger a local check for duplicate IDs and missing fragment targets. The hook returns counts only. It never launches a browser or sends page content over the network.
+
+**Codex CLI** · This archive uses the 1.0.0 manifest for compatibility with Codex CLI 0.172.0. It includes the same skill without the automatic hook. Extract `design-engineering-codex.zip` into a separate folder. Keep it as your local marketplace and run these commands inside it.
 
 ```bash
 codex plugin marketplace add .
@@ -110,7 +112,7 @@ This query returns [K16 · Hangul typography](knowledge/cards/K16-hangul-typogra
 de qa index.html --mode visual --out review-before
 ```
 
-Open the screenshots at **320, 390 and 1440 px**. Read the full title, check the date, and reach the ticket link with the keyboard in the browser. Record any remaining issues in `critique.json`. [Visual review guide →](docs/visual-critique.md)
+Open the screenshots at **320, 390 and 1440 px**. Read the full title, check the date, and reach the ticket link with the keyboard in the browser. Record any remaining issues in `critique.json`. [Visual review guide →](references/visual-critique.md)
 
 <details>
 <summary><strong>How the agent compares design options</strong></summary>
@@ -120,7 +122,7 @@ Open the screenshots at **320, 390 and 1440 px**. Read the full title, check the
   <img src="assets/readme/desktop/process-loop.svg" width="100%" alt="Frame the task, research the question, compare options, build the interface, check it and revise." />
 </picture>
 
-Give the agent real content and a task the reader should be able to finish. Ask it to explain which alternatives it considered, what each would cost, and what it observed after making the change. [Design execution guide →](docs/design-execution.md)
+Give the agent real content and a task the reader should be able to finish. Ask it to explain which alternatives it considered, what each would cost, and what it observed after making the change. [Design execution guide →](references/design-execution.md)
 
 </details>
 
@@ -139,7 +141,7 @@ de add "Keep event names intact in headings" --scope project
 de review --list
 ```
 
-Review the draft first. If you approve it, replace `DRAFT_PATH` with the listed path and run `de review DRAFT_PATH --approve --reviewer owner`. Inspect active guidance with `de context --conflicts`. [Personal knowledge guide →](docs/personal-knowledge.md)
+Review the draft first. If you approve it, replace `DRAFT_PATH` with the listed path and run `de review DRAFT_PATH --approve --reviewer owner`. Inspect active guidance with `de context --conflicts`. [Personal knowledge guide →](references/personal-knowledge.md)
 
 </details>
 
@@ -156,11 +158,11 @@ Review the draft first. If you approve it, replace `DRAFT_PATH` with the listed 
 
 | I want to… | Guides |
 | --- | --- |
-| Design with real copy | [Typography and writing](docs/typography-writing.md) · [Design planning](docs/design-execution.md) |
-| Interpret feedback | [State restoration, gesture motion and art direction](docs/feedback.md) · [Interactive example](templates/motion.example.html) |
-| Verify a change | [Visual review](docs/visual-critique.md) · [Task scenarios](docs/ux-validation.md) · [Blind comparisons](docs/design-evaluation.md) |
-| Trace a suggestion | [Sources and actions](docs/provenance-and-actions.md) · [Evidence policy](knowledge/VERIFICATION-POLICY.md) |
-| Manage knowledge | [CLI and preferences](docs/personal-knowledge.md) · [Research library](docs/knowledge-management.md) |
+| Design with real copy | [Typography and writing](references/typography-writing.md) · [Design planning](references/design-execution.md) |
+| Interpret feedback | [State restoration, gesture motion and art direction](references/feedback.md) · [Interactive example](assets/templates/motion.example.html) |
+| Verify a change | [Visual review](references/visual-critique.md) · [Task scenarios](references/ux-validation.md) · [Blind comparisons](references/design-evaluation.md) |
+| Trace a suggestion | [Sources and actions](references/provenance-and-actions.md) · [Evidence policy](knowledge/VERIFICATION-POLICY.md) |
+| Manage knowledge | [CLI and preferences](references/personal-knowledge.md) · [Research library](docs/knowledge-management.md) |
 | Contribute | [Architecture](docs/architecture.md) · [Contribution guide](CONTRIBUTING.md) |
 
 ## Licensing

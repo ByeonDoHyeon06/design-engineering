@@ -24,7 +24,7 @@ python scripts/knowledge_ingest.py prepare paper.md \
 
 Examine the review JSON inside `.local/ingestion/`: source identity, access rights, exact text excerpt, page/location, the supported claim, study scope, limitations and counterexamples. A matching quotation is necessary but not sufficient to approve a causal interpretation. Only a human-reviewed proposal may be committed with `approve --reviewer ... --confirm`. The ingester rejects an existing matching source fingerprint or normalized DOI/URL; do not circumvent this by inventing an ID.
 
-For several sources, copy the [batch manifest](../templates/ingestion-manifest.example.json) to a private folder and fill in its records. Run `python scripts/knowledge_ingest.py prepare-batch /path/to/manifest.json`. Relative file paths resolve from the manifest directory. Each candidate still needs individual review.
+For several sources, copy the [batch manifest](../assets/templates/ingestion-manifest.example.json) to a private folder and fill in its records. Run `python scripts/knowledge_ingest.py prepare-batch /path/to/manifest.json`. Relative file paths resolve from the manifest directory. Each candidate still needs individual review.
 
 ### Keep evidence excerpts local
 
@@ -69,9 +69,9 @@ python scripts/knowledge_graph.py validate
 python scripts/knowledge_health.py --json
 python scripts/audit_evidence.py
 python -m unittest discover -s tests -v
-python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-core.json --top 3
-python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-typography.json --top 5
-python scripts/retrieval_evaluation.py --dataset benchmarks/retrieval-relevance.json --top 3
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-core.json --top 3
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-typography.json --top 5
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-relevance.json --top 3
 ```
 
 Include negative/no-answer queries when changing search heuristics, and explain any intentional score tradeoffs. Current benchmark cases are a small, hand-written regression set, not a blinded study. Synthetic 1,000/10,000-record load tests measure local implementation costs, not the accuracy of thousands of genuine research papers.
@@ -84,7 +84,7 @@ Record public-safe metadata only. Keep project-specific UX observations, origina
 
 ## Personal knowledge (non-academic)
 
-Use `de add` to propose user/project/session preferences, principles, observations or reference bookmarks, then `de review --approve --reviewer ...` after explicit authorization. Personal entries never enter `knowledge/catalog.json` or `knowledge/claims.json` and do not acquire verified-claim IDs. To add source-backed research to the common repository, use `de add --type evidence --scope core --file ...` and the existing reviewed ingester. See [Personal Knowledge](personal-knowledge.md).
+Use `de add` to propose user/project/session preferences, principles, observations or reference bookmarks, then `de review --approve --reviewer ...` after explicit authorization. Personal entries never enter `knowledge/catalog.json` or `knowledge/claims.json` and do not acquire verified-claim IDs. To add source-backed research to the common repository, use `de add --type evidence --scope core --file ...` and the existing reviewed ingester. See [Personal Knowledge](../references/personal-knowledge.md).
 
 ## Retrieval coverage, explicit review due dates and gap handling
 
@@ -94,4 +94,4 @@ Use `de search "question" --explain --json` to inspect `why_matched` concept/FTS
 
 ## Contextual practice suggestions are not verified claims
 
-`de search "specific task question" --actions --json` adds a separate `practice_guidance` response. Its options, countercases and suggested tests originate from `methods/action-guidance.json` and are **practitioner hypotheses**, selected only when the query and retrieved card IDs both match. They do not modify ranked `research` results, alter `claims.json`, make an unsupported research claim or automatically choose a UI. See [Source attribution & action guidance](provenance-and-actions.md).
+`de search "specific task question" --actions --json` adds a separate `practice_guidance` response. Its options, countercases and suggested tests originate from `knowledge/methods/action-guidance.json` and are **practitioner hypotheses**, selected only when the query and retrieved card IDs both match. They do not modify ranked `research` results, alter `claims.json`, make an unsupported research claim or automatically choose a UI. See [Source attribution & action guidance](../references/provenance-and-actions.md).
