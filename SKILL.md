@@ -41,7 +41,7 @@ For imprecise feedback, keep the original wording. Run `de search "…" --explai
 - **Motion.** Translate feel into a specific phase. Compare resistance during drag, carry after release, damping on return and continuity on re-grab. Try slow and fast input, cancellation, keyboard and reduced motion. For trusted local HTML use `de qa page.html --mode motion --target '#handle' --out PATH` to inspect horizontal movement over time.
 - **Art direction.** Inspect the supplied reference. Separate visible relationships from your interpretation of intent. Preserve the actual subject and copy, then show two compositions side by side at equal size before polishing. Compare visual weight, edges, open space and mobile cropping. Use the optional `reference` in `templates/reference-brief.example.json` when relevant.
 
-See [feedback examples and measurement limits](docs/feedback.md).
+Retrieve K19 for gesture velocity and spring damping, K20 for edge resistance and K21 for tracking marks during chart transitions. Use K22 for framing, K23 for fixation on a supplied or self-generated example and K24 for ambiguous wording. Keep the scope of each source visible. See [feedback examples and measurement limits](docs/feedback.md).
 
 ## Typography, Korean and content
 

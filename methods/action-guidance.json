@@ -371,8 +371,10 @@
       "name": "Gesture resistance and interrupted return",
       "requires_concept": "gesture_motion",
       "linked_card_ids": [
+        "K19",
         "P10",
-        "D06"
+        "D06",
+        "K20"
       ],
       "problem": "A control snaps or jumps during release or re-entry.",
       "when": "A direct gesture should communicate continuity or a boundary.",
@@ -399,7 +401,9 @@
       "name": "Compare spatial readings of a reference",
       "requires_concept": "reference_composition",
       "linked_card_ids": [
+        "K22",
         "P07",
+        "K23",
         "P02",
         "K08"
       ],

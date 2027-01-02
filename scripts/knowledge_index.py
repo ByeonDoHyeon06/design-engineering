@@ -179,6 +179,9 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
         entries=db.execute('SELECT id,title,path,kind,source_ids,claim_ids,body,hints,verification_issues FROM cards').fetchall()
         if not entries:return []
         analysis=analyze(q,root/'knowledge/concepts.json')
+        if analysis['missing_context']:
+            return []
+        focused = any(c.get('context_matched') for c in analysis['concepts'])
         expansions=analysis['expansions']
         fts=_fts(db,[q]+expansions[:14])
         docs=[f'{row[1]} {row[1]} {row[7]} {row[6][:2200]}' for row in entries]
@@ -202,6 +205,10 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
             if not include_inactive and lifecycle_status in ('superseded','archived'):continue
             if verified_only and not claim_ids:continue
             concept_matches=[(c,pos) for c in analysis['concepts'] for pos,card_id in enumerate(c['cards']) if card_id==id_]
+            # When only implementation guidance matches a specific feedback
+            # concept, verified-only must not backfill incidental body matches.
+            if verified_only and focused and not concept_matches:
+                continue
             conceptual=sum((2.2*c['strength'])/(2+pos) for c,pos in concept_matches)
             fts_score=1.3/(2+fts[id_]) if id_ in fts else 0
             char_score=char[i]*1.6
@@ -230,6 +237,7 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
                 cl=claims.get(cid)
                 if cl:
                     details.append({'id':cid,'source_id':cl['source_id'], 'evidence_type':cl.get('evidence_type'),
+                                    'source_supported_summary':cl.get('source_supported_summary'),
                                     'verification_basis':cl.get('verification_basis'),
                                     'source_scope':cl.get('source_scope'),
                                     'do_not_infer':cl.get('do_not_infer')})

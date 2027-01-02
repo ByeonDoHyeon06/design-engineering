@@ -26,9 +26,9 @@ class FeedbackTests(unittest.TestCase):
             ("목록을 나갔다 오면 쓰던 메모가 날아가요", "P11", "AG08"),
             ("다른 기록 보고 돌아오면 다 풀려요", "P11", "AG08"),
             ("상세 화면에서 뒤로 가기 시 필터와 스크롤 위치, 입력 중인 메모 보존", "P11", "AG08"),
-            ("유리 로고를 누르면 무중력에서 밀렸다가 돌아오듯 부드럽게", "P10", "AG09"),
-            ("motion easing inertia spring return on pointer release", "D06", "AG09"),
-            ("스와이프 끝에 고무줄처럼 저항감이 있었으면", "D06", "AG09"),
+            ("유리 로고를 누르면 무중력에서 밀렸다가 돌아오듯 부드럽게", "K19", "AG09"),
+            ("motion easing inertia spring return on pointer release", "K19", "AG09"),
+            ("스와이프 끝에 고무줄처럼 저항감이 있었으면", "K20", "AG09"),
             ("레퍼런스처럼 실제 화면이 섹션 아래를 크게 채웠으면 해", "P07", "AG10"),
             ("참고 이미지의 여백과 시각적 무게를 어떻게 해석할까", "P07", "AG10"),
         ]:
@@ -42,6 +42,40 @@ class FeedbackTests(unittest.TestCase):
                 self.assertTrue(hint["clarify"])
                 self.assertTrue(hint["suggested_query"])
                 self.assertEqual(data["research"], search(question, "--scope", "core")["research"])
+
+    def test_feedback_benchmark(self):
+        cases = json.loads((ROOT / "benchmarks/retrieval-feedback.json").read_text(encoding="utf-8"))
+        for case in cases["cases"]:
+            with self.subTest(question=case["question"]):
+                hits = search(case["question"], "--scope", "core")["research"]
+                if case["relevant"]:
+                    self.assertTrue(set(case["relevant"]) & {row["id"] for row in hits})
+                else:
+                    self.assertFalse(hits)
+
+    def test_claim_scopes_and_implementation_boundaries(self):
+        for query, expected in [
+            ("산점도 애니메이션 추적", {"VC19": "N45"}),
+            ("레퍼런스 여백과 비례", {"VC20": "N46", "VC21": "N47"}),
+            ("design fixation on the first sketch", {"VC22": "N48"}),
+            ("모호한 피드백 해석", {"VC23": "N49", "VC24": "N50"}),
+        ]:
+            with self.subTest(query=query):
+                hits = search(query, "--scope", "core", "--verified-only")["research"]
+                claims = [claim for hit in hits for claim in hit["verified_claims"]]
+                for cid, source in expected.items():
+                    claim = next(item for item in claims if item["id"] == cid)
+                    self.assertEqual(claim["source_id"], source)
+                    for field in ("source_supported_summary", "source_scope", "do_not_infer"):
+                        self.assertTrue(claim[field])
+        for query, card in [("spring animation damping ratio", "K19"),
+                            ("스와이프 끝에서 고무줄처럼 저항감", "K20")]:
+            with self.subTest(query=query):
+                first = search(query, "--scope", "core")["research"][0]
+                self.assertEqual(first["id"], card)
+                self.assertFalse(first["verified_claim_ids"])
+                self.assertEqual(first["kind"], "PRACTITIONER")
+                self.assertFalse(search(query, "--scope", "core", "--verified-only")["research"])
 
     def test_abstain_or_respect_scope(self):
         for q in ("무중력에서 유리컵을 밀었다가 놓기", "이전으로 돌아오면 허리가 풀리고 편하다",

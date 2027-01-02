@@ -1280,6 +1280,176 @@
       ],
       "usage": "retrieve_by_question_not_page_category",
       "review": "official public-sector practitioner guidance; specific layout effects not proven"
+    },
+    {
+      "id": "K19",
+      "name": "spring-handoff",
+      "title": "Carry gesture velocity into a spring return",
+      "kind": "PRACTITIONER",
+      "path": "knowledge/cards/K19-spring-handoff.md",
+      "source_ids": [
+        "N42",
+        "N43"
+      ],
+      "signals": [
+        "A dragged element stalls on release or jumps when grabbed again."
+      ],
+      "queries": [
+        "스프링 감쇠비",
+        "무중력 로고",
+        "제스처 복귀",
+        "손을 뗀 뒤 관성",
+        "속도 연속성",
+        "spring damping ratio",
+        "release velocity",
+        "interrupted spring",
+        "overshoot"
+      ],
+      "usage": "retrieve_by_question_not_page_category",
+      "review": "Official implementation documentation. No empirical performance claim."
+    },
+    {
+      "id": "K20",
+      "name": "edge-resistance",
+      "title": "Separate drag resistance at a boundary from release motion",
+      "kind": "PRACTITIONER",
+      "path": "knowledge/cards/K20-edge-resistance.md",
+      "source_ids": [
+        "N44"
+      ],
+      "signals": [
+        "Additional pointer travel near the scroll edge moves the content too far."
+      ],
+      "queries": [
+        "스와이프 저항감",
+        "경계 탄성",
+        "고무줄 스크롤",
+        "드래그 저항",
+        "overscroll friction",
+        "rubber band scrolling",
+        "swipe resistance"
+      ],
+      "usage": "retrieve_by_question_not_page_category",
+      "review": "Official implementation documentation. No empirical performance claim."
+    },
+    {
+      "id": "K21",
+      "name": "transition-tracking",
+      "title": "Follow the same mark through a chart transition",
+      "kind": "RESEARCH",
+      "path": "knowledge/cards/K21-transition-tracking.md",
+      "source_ids": [
+        "N45"
+      ],
+      "signals": [
+        "Readers lose a highlighted series when data and axes change together."
+      ],
+      "queries": [
+        "그래프 전환",
+        "차트 애니메이션",
+        "대상 추적",
+        "산점도 변화",
+        "staged animation",
+        "chart transition",
+        "object tracking",
+        "animated scatter plot"
+      ],
+      "usage": "retrieve_by_question_not_page_category",
+      "claims": [
+        "VC19"
+      ],
+      "review": "Source-scoped claims only. Design operations require separate testing."
+    },
+    {
+      "id": "K22",
+      "name": "subject-framing",
+      "title": "Compare subject scale, placement and negative space",
+      "kind": "RESEARCH",
+      "path": "knowledge/cards/K22-subject-framing.md",
+      "source_ids": [
+        "N46",
+        "N47"
+      ],
+      "signals": [
+        "The right subject is present but the reference gives it different visual weight."
+      ],
+      "queries": [
+        "레퍼런스 구도",
+        "여백과 비례",
+        "시각적 무게",
+        "화면 비중",
+        "프레이밍",
+        "art direction",
+        "visual weight",
+        "reference composition",
+        "negative space",
+        "subject scale"
+      ],
+      "usage": "retrieve_by_question_not_page_category",
+      "claims": [
+        "VC20",
+        "VC21"
+      ],
+      "review": "Source-scoped claims only. Design operations require separate testing."
+    },
+    {
+      "id": "K23",
+      "name": "reference-fixation",
+      "title": "Separate the reference intent from the first solution",
+      "kind": "RESEARCH",
+      "path": "knowledge/cards/K23-reference-fixation.md",
+      "source_ids": [
+        "N48"
+      ],
+      "signals": [
+        "Every alternative repeats an incidental feature of the first sketch."
+      ],
+      "queries": [
+        "첫 시안 고착",
+        "참고 이미지 해석",
+        "레퍼런스 의도",
+        "시안 답습",
+        "reference fixation",
+        "self generated example",
+        "design alternatives"
+      ],
+      "usage": "retrieve_by_question_not_page_category",
+      "claims": [
+        "VC22"
+      ],
+      "review": "Source-scoped claims only. Design operations require separate testing."
+    },
+    {
+      "id": "K24",
+      "name": "feedback-clarification",
+      "title": "Clarify an ambiguous design request before expanding search",
+      "kind": "RESEARCH",
+      "path": "knowledge/cards/K24-feedback-clarification.md",
+      "source_ids": [
+        "N49",
+        "N50"
+      ],
+      "signals": [
+        "A reader describes an effect in different words from the design vocabulary."
+      ],
+      "queries": [
+        "모호한 피드백",
+        "검색어 바꾸기",
+        "감각적 표현",
+        "한국어 자연어 검색",
+        "용어 불일치",
+        "확인 질문",
+        "vocabulary mismatch",
+        "clarification question",
+        "ambiguous feedback",
+        "query reformulation"
+      ],
+      "usage": "retrieve_by_question_not_page_category",
+      "claims": [
+        "VC23",
+        "VC24"
+      ],
+      "review": "Source-scoped claims only. Design operations require separate testing."
     }
   ],
   "version": "3.7-verified-depth"

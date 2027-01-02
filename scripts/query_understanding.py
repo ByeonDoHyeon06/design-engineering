@@ -68,7 +68,8 @@ def _feedback_cues(q, concept):
         if not hits:
             return []
         found.extend(hits)
-    return found
+    # A word shared by the subject and the qualifier cannot supply both.
+    return list(dict.fromkeys(found)) if len(set(found)) > 1 else []
 
 
 def analyze(question, concepts_path=CONCEPTS):
@@ -85,6 +86,8 @@ def analyze(question, concepts_path=CONCEPTS):
             matches.append({'id':concept['id'],'matched':found,'expand':concept['expand'],
                             'cards':concept['cards'],'strength':min(3,len(found)),
                             'has_domain_anchor':any(c not in CONTEXT_DEPENDENT_CUES for c in found)})
+            if 'requires' in concept:
+                matches[-1]['context_matched'] = True
             if 'interpretation' in concept:
                 key = 'interpretation' if re.search('[가-힣]', q) else 'interpretation_en'
                 matches[-1]['interpretation'] = concept.get(key, concept['interpretation'])
@@ -93,5 +96,8 @@ def analyze(question, concepts_path=CONCEPTS):
     for concept in matches[:6]:
         for term in concept['expand']:
             if term not in expanded: expanded.append(term)
+    missing_context = not matches and any(_cue_matches(q, term)
+                                          for term in data.get('require_context_for', []))
     return {'original':question,'parts':parts(question),'concepts':matches,
+            'missing_context':missing_context,
             'expansions':expanded[:35], 'mode':'offline_rule_based_concept_expansion'}

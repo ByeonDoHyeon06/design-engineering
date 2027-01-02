@@ -18,6 +18,15 @@ de search "레퍼런스처럼 화면이 섹션 아래를 크게 채웠으면" --
 
 검색은 원문을 보존합니다. 대상과 맥락이 함께 잡히면 `interpretations`에 단서, 확인 질문, 검색어 제안을 담습니다. “좀 더 부드럽게”처럼 대상이 불분명하면 먼저 어느 화면에서 무엇을 했는지 확인하세요. 제안한 검색어로 자동 재검색하지 않습니다.
 
+## 관련 지식 카드
+
+| 확인하고 싶은 내용 | 자료에서 확인한 범위 |
+| --- | --- |
+| [손을 뗀 직후 속도와 감쇠](../knowledge/cards/K19-spring-handoff.md) · [스크롤 경계의 저항](../knowledge/cards/K20-edge-resistance.md) | Apple 시연과 Flutter 구현 문서입니다. 구현 지침은 일반 검색에서 확인하세요. |
+| [차트 전환 중 대상 추적](../knowledge/cards/K21-transition-tracking.md) | 차트 전환 방식에 따라 단계를 나눴을 때 추적 오류가 줄거나 늘었습니다. |
+| [주인공의 크기와 여백](../knowledge/cards/K22-subject-framing.md) · [첫 시안에 대한 고착](../knowledge/cards/K23-reference-fixation.md) | 사물 사진의 선호도 실험과 학생들의 아이디어 발상 과제입니다. UI에서 어떤 구도가 효과적인지는 별도로 확인하세요. |
+| [모호한 피드백 해석](../knowledge/cards/K24-feedback-clarification.md) | 용어 선택 연구와 질의응답 데이터셋입니다. 한국어 예문은 스킬에서 제안하는 사용 방법입니다. |
+
 ## Read the result
 
 The local rules recognize a limited set of Korean and English expressions. Check `matched_cues` against the user's intended task. If a reading fits, optionally run its `suggested_query` as a separate search. A suggested reading can be wrong. Only the original search results can support the attached [practice suggestions](provenance-and-actions.md). Source scope and verified claims remain separate.
