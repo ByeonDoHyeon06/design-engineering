@@ -154,6 +154,25 @@ de review --list
 
 </details>
 
+## 문서 한 장 추가하기
+
+[예시 파일](../knowledge/cards/batch-retry.md)을 복사해 `knowledge/cards/`에 새 이름으로 저장하세요. 제목, 검색어 예시, 내용만 작성하면 다음 검색부터 반영됩니다. 한글 파일명도 사용할 수 있어요. `de check`로 형식을 확인하세요.
+
+```markdown
+# 검색 결과가 갱신되는 동안 목록 유지하기
+
+## 검색어
+- 필터를 바꿀 때마다 목록 전체가 깜빡여요
+
+## 내용
+새 결과를 받기 전까지 이전 목록을 유지하고 갱신 중임을 표시한다.
+갱신이 실패해도 이전 목록을 계속 사용할 수 있는지 확인한다.
+```
+
+직접 쓴 지침은 검증된 연구와 구분해 표시합니다. 논문 원문과 비공개 자료는 넣지 마세요. [자료 검증 절차](knowledge-management.md#2-register-source-evidence)를 따라 주세요.
+
+[로컬 임베딩 설정](knowledge-management.md#optional-semantic-search) 후 `DE_EMBEDDING_MODEL`에 모델 폴더를 지정하면 `de search`에서 의미 검색도 함께 사용합니다. `--lexical-only`로 기존 검색과 비교할 수 있습니다.
+
 ## 문서
 
 | 하고 싶은 일 | 가이드 |

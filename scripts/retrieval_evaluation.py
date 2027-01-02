@@ -12,11 +12,11 @@ from knowledge_index import search
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def evaluate(dataset,top=3,root=ROOT):
+def evaluate(dataset,top=3,root=ROOT,embedding_model=None):
     rows=[]
     for item in dataset["cases"]:
         expected=set(item["relevant"])
-        found=search(item["question"],top=top,root=root)
+        found=search(item["question"],top=top,root=root,embedding_model=embedding_model)
         returned=[x["id"] for x in found]
         ranks=[i+1 for i,id_ in enumerate(returned) if id_ in expected]
         rows.append({"question":item["question"],"expected":sorted(expected),
@@ -40,9 +40,10 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dataset",default=str(ROOT/"tests/benchmarks/retrieval-relevance.json"))
     ap.add_argument("--top",type=int,default=3);ap.add_argument("--out")
+    ap.add_argument("--embedding-model",help="Local model directory for a hybrid evaluation")
     args=ap.parse_args()
     data=json.loads(Path(args.dataset).read_text(encoding="utf-8"))
-    report=evaluate(data,args.top)
+    report=evaluate(data,args.top,embedding_model=args.embedding_model)
     if args.out:Path(args.out).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="results"},ensure_ascii=False,indent=2))
     for r in report["results"]:

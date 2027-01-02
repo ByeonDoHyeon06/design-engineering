@@ -1,7 +1,7 @@
 """Design Engineering — unified CLI, local-first Knowledge and a complete skill bundle."""
 from pathlib import Path
 
-__version__ = "5.0.0"
+__version__ = "5.1.0"
 
 
 def resource_root():

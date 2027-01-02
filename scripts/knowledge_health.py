@@ -9,6 +9,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+from knowledge_documents import records
 from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,11 +33,11 @@ def _canonical_url(url):
 
 def inspect(root=ROOT):
     root=Path(root).resolve()
-    catalog=_json(root,"knowledge/catalog.json")["records"]
+    errors=[]; warnings=[]
+    catalog=records(root, errors)
     sources=_json(root,"knowledge/sources.json")["records"]
     claims=_json(root,"knowledge/claims.json")["claims"]
     concepts=_json(root,"knowledge/concepts.json")["concepts"]
-    errors=[]; warnings=[]
     def duplicates(rows,name):
         count=Counter(row.get("id") for row in rows)
         for id_,n in sorted(count.items(), key=lambda kv:str(kv[0])):

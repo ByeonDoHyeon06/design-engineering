@@ -2,6 +2,48 @@
 
 This document describes the **current** Knowledge lifecycle. Use it before adding sources, editing claims, deprecating cards or changing concept links. The original data is in `knowledge/{catalog,concepts,sources,claims,governance}.json`; do not edit generated graph snapshots or SQLite caches.
 
+## Add one document
+
+For original guidance, copy [the batch retry example](../knowledge/cards/batch-retry.md) to a new UTF-8 file directly under `knowledge/cards/`. Use a unique file name made of letters, numbers, hyphens or underscores. The file name determines the ID, so keep it stable once other records refer to it. The same format works for design methods, checklists, examples and implementation notes.
+
+```markdown
+# Keeping the last successful result
+
+## Queries
+- How do I keep the previous results visible while a filter loads?
+- 필터를 바꿀 때마다 목록 전체가 깜빡여요
+
+## Guidance
+Keep the last successful list visible during refresh. Label the pending state.
+Test a failed refresh and verify that the previous list is still usable.
+```
+
+`## 검색어` and `## 내용` are the Korean equivalents. Supply at least one example question and a body. Put any optional sections after the body. Write specific symptoms in the user's language. You can also add a Queries section to a catalog card without editing JSON.
+
+Run `de check` for file-level diagnostics and `de search "필터를 바꿀 때마다 목록 전체가 깜빡여요" --explain` to try the example. The next search picks up additions, edits and deletions automatically. A malformed extra document stays out of search until fixed. Check a document's graph node with `de inspect method:DOC-batch-retry`. The file must be tracked by Git to ship it in a build. Other installations pick up changes when updated.
+
+These documents appear with `kind=GUIDANCE`, `evidence_status=authored_guidance` and no verified claims. Only publish your own material here. Keep raw sources, quotations, private notes and customer data out of this directory. For externally attributed research follow the review steps below. Keep personal preferences in the local workflow.
+
+## Optional semantic search
+
+The default search needs no model. To enable a local model for `de search`, choose one of the following.
+
+- Use a local Sentence Transformers directory with the optional `sentence-transformers` library installed. Use a trusted model with default encoding suitable for sentence similarity.
+- For the lightweight ONNX backend, install the optional dependencies with `python -m pip install -e '.[semantic]'` in the checkout. Create a separate directory outside Git with [multilingual E5 small's tokenizer.json](https://huggingface.co/intfloat/multilingual-e5-small/tree/main) and a compatible [ONNX export](https://huggingface.co/intfloat/multilingual-e5-small/tree/main/onnx) named `model.onnx`. A top-level `model.onnx` selects this backend, which expects token embeddings, uses attention-mask mean pooling and applies [E5's query and passage prefixes](https://huggingface.co/intfloat/multilingual-e5-small). Choose an export for your CPU.
+
+```bash
+export DE_EMBEDDING_MODEL="/absolute/path/to/local-model"
+de search "메모 쓰다가 다른 탭 보고 왔더니 싹 지워졌어요" --explain --json
+de search "메모 쓰다가 다른 탭 보고 왔더니 싹 지워졌어요" --lexical-only
+python scripts/retrieval_evaluation.py --dataset tests/benchmarks/retrieval-semantic.json --embedding-model "$DE_EMBEDDING_MODEL"
+```
+
+Use `--embedding-model DIR` for one query. Search never downloads weights. The first query encodes titles, example questions and body passages. The local `knowledge.vectors.sqlite` cache beside the index stores document vectors keyed by model and passage fingerprint. It does not persist queries. Keep this cache private. Delete the cache to force a refresh. Missing model files or libraries cause an explicit error. Use `--lexical-only` to keep searching.
+
+Set `DE_TEST_EMBEDDING_MODEL` to the local model directory to exercise the Korean semantic regression cases during unit tests. Tests otherwise use the offline baseline.
+
+Compare `why_matched.semantic_similarity` and `semantic_boost` in JSON. Scores depend on the model and collection. Strong lexical matches retain priority. When no concept matches, distinctive semantic results can fill gaps for contextual requests. Verified-only searches never admit documents on similarity alone. The regression examples are development checks, not a user study.
+
 ## 1. Find the existing record first
 
 ```bash

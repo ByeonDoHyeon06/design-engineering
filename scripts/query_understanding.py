@@ -4,7 +4,7 @@
 Concepts are retrieval hints, not design prescriptions. It does not claim neural
 semantic understanding. External providers are never called by this module.
 """
-import json, re
+import json, re, unicodedata
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,7 +12,7 @@ CONCEPTS=ROOT/'knowledge/concepts.json'
 
 
 def norm(s):
-    return ' '.join(re.findall(r'[\w가-힣]+',str(s).casefold()))
+    return ' '.join(re.findall(r'[\w가-힣]+',unicodedata.normalize("NFC", str(s)).casefold()))
 
 
 def parts(question):
@@ -52,10 +52,10 @@ def _cue_matches(q, cue):
         return any(t==stem+ending for t in q.split() for ending in endings)
     return False
 
-def _feedback_cues(q, concept):
+def _feedback_cues(q, groups):
     """Require a UI subject and every contextual cue group. '*' marks Korean stems."""
     found = []
-    for group in [concept['cues'], *concept['requires']]:
+    for group in groups:
         hits = []
         for cue in group:
             if cue.endswith('*'):
@@ -78,7 +78,9 @@ def analyze(question, concepts_path=CONCEPTS):
     matches=[]
     for concept in data['concepts']:
         if 'requires' in concept:
-            found = _feedback_cues(q, concept)
+            found = _feedback_cues(q, [concept['cues'], *concept['requires']])
+            if not found and concept.get('implicit_context'):
+                found = _feedback_cues(q, concept['implicit_context'])
         else:
             cues=[norm(c) for c in concept['cues']]
             found=[c for c in cues if _cue_matches(q,c)]

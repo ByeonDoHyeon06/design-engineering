@@ -44,7 +44,7 @@ def _search(args):
     scoped = args.scope
     scientific = [] if scoped not in ("all", "core") else search(
         args.query, top=args.top, verified_only=args.verified_only,
-        relative_cutoff=args.relative_cutoff,
+        relative_cutoff=args.relative_cutoff, embedding_model=args.embedding_model,
         include_inactive=args.include_inactive)
     scopes = ("session", "project", "user") if scoped == "all" else (
         () if scoped == "core" else (scoped,))
@@ -69,7 +69,7 @@ def _search(args):
         for hint in interpretations.values():
             print("Possible interpretation / 설계 질문:", hint["clarify"])
             print("Suggested search / 검색어 제안:", hint["suggested_query"])
-        print("RESEARCH (core, source-scoped):")
+        print("CORE (research and authored guidance):")
         _format_research(scientific)
         if not scientific:
             print("  No relevant research found.")
@@ -255,6 +255,8 @@ def _check(args):
         print("Installation:", "OK" if inst["complete"] else "INCOMPLETE")
         print("Knowledge:", len(h["errors"]), "errors,",len(h["warnings"]),"warnings")
         print("Graph:",len(graph["errors"]),"errors,",len(graph["warnings"]),"warnings")
+        for problem in dict.fromkeys(issues):
+            print("  " + problem)
         if args.smoke:
             print("Smoke:", "PASS" if result["smoke"].get("complete") else "FAIL")
         if args.review_due:
@@ -410,6 +412,11 @@ def parser():
     s.add_argument("--verified-only",action="store_true",help="Show only explicitly verified core claims.")
     s.add_argument("--explain",action="store_true",help="Explain registered coverage, match signals and knowledge gaps.")
     s.add_argument("--actions",action="store_true",help="Append context-matched practice hypotheses with countercases and checks.")
+    model = s.add_mutually_exclusive_group()
+    model.add_argument("--embedding-model", default=os.environ.get("DE_EMBEDDING_MODEL"),
+                       help="Local E5 ONNX or Sentence Transformers directory (default DE_EMBEDDING_MODEL).")
+    model.add_argument("--lexical-only", dest="embedding_model", action="store_const", const=None,
+                       help="Skip local embeddings even if a model is configured.")
     s.add_argument("--relative-cutoff",type=float,default=0.2)
     s.add_argument("--include-inactive",action="store_true")
     s.add_argument("--json",action="store_true")

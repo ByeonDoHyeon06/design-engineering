@@ -23,6 +23,8 @@ class FeedbackTests(unittest.TestCase):
     def test_feedback_to_review_questions(self):
         for question, expected, action in [
             ("검토에서 기록 확인하고 이전으로 돌아오면 풀리고 불편하다", "P11", "AG08"),
+            ("검수하다 이력 보고 오니까 아까 보던 건이랑 쓰던 게 다 사라져요", "P11", "AG08"),
+            ("손 놓으면 툭 끊겨. 잠깐 미끄러지다 제자리로 왔으면 해", "K19", "AG09"),
             ("목록을 나갔다 오면 쓰던 메모가 날아가요", "P11", "AG08"),
             ("다른 기록 보고 돌아오면 다 풀려요", "P11", "AG08"),
             ("상세 화면에서 뒤로 가기 시 필터와 스크롤 위치, 입력 중인 메모 보존", "P11", "AG08"),
