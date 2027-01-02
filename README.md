@@ -154,6 +154,10 @@ Review the draft first. If you approve it, replace `DRAFT_PATH` with the listed 
 
 </details>
 
+## Add a document
+
+Copy [this example](knowledge/cards/batch-retry.md) to a new file in `knowledge/cards/`. Edit the title, example queries and guidance. Run `de check`. The next search picks it up automatically. Original guidance remains separate from reviewed evidence. See [the format](docs/knowledge-management.md#add-one-document) and [optional local semantic search](docs/knowledge-management.md#optional-semantic-search).
+
 ## Documentation
 
 | I want to… | Guides |

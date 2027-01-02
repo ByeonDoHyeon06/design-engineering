@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "note": "Development queries for hybrid search. Compare with and without a local model.",
+  "cases": [
+    {"question": "검수하다 이력 보고 오니까 아까 보던 건이랑 쓰던 게 다 사라져요", "relevant": ["P11", "P13"]},
+    {"question": "검수 중에 이력을 확인하고 왔더니 적어둔 내용이 없어졌어", "relevant": ["P11", "P13"]},
+    {"question": "메모 쓰다가 다른 탭 보고 왔더니 싹 지워졌어요", "relevant": ["P11", "P13"]},
+    {"question": "작성 중이던 글이 뒤로갔다오면 날아가요", "relevant": ["P11", "P13"]},
+    {"question": "손 놓으면 툭 끊겨. 잠깐 미끄러지다 제자리로 왔으면 해", "relevant": ["K19"]},
+    {"question": "손을 떼자마자 뚝 멈추지 말고 살짝 더 미끄러졌으면", "relevant": ["K19"]},
+    {"question": "손가락을 떼면 잠깐 더 움직이다 원래 자리로 돌아오면 좋겠어", "relevant": ["K19"]},
+    {"question": "드래그하다 놓으니까 툭 끊겨", "relevant": ["K19"]},
+    {"question": "손 놓으면 유리컵이 바닥에 떨어져요", "relevant": []},
+    {"question": "손을 놓으면 고무줄이 제자리로 돌아가요", "relevant": []},
+    {"question": "이력서 보고 오니까 지갑이 사라졌다", "relevant": []},
+    {"question": "검수하다 창고를 보고 왔는데 자재가 사라졌어요", "relevant": []},
+    {"question": "손을 떼면 어떻게 될까", "relevant": []},
+    {"question": "툭 끊겨요", "relevant": []}
+  ]
+}

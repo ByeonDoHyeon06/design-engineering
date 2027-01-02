@@ -25,3 +25,8 @@ Compare release position, additional travel, peak time and the first held frame 
 
 ## Provenance
 N42 and N43 describe two frameworks. The example, tuning sequence and transfer to browser gestures are engineering hypotheses.
+
+## 검색어
+- 드래그를 끝내는 순간 움직임이 갑자기 끊겨요
+- 손가락을 놓은 뒤에도 관성으로 조금 움직이다 원래 위치로 돌아오게
+- 도중에 다시 잡아도 부드럽게 이어지는 동작

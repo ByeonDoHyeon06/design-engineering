@@ -20,3 +20,8 @@ Heuristic and standards-based guidance must be separated from empirical outcome 
 
 ## Verify the output
 Exercise state transitions in a running browser, including undo and keyboard paths where applicable.
+
+## 검색어
+- 다른 화면을 열었다 돌아오면 작성하던 내용과 선택 항목이 초기화돼요
+- 이전에 열어 본 기록에서 돌아왔을 때 입력하던 메모와 필터 유지
+- 검토 내역을 확인하러 갔다가 원래 작업을 잃었어요

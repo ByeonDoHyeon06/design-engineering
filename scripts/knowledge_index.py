@@ -10,6 +10,7 @@ import argparse, hashlib, json, math, re, sqlite3
 from collections import Counter
 from pathlib import Path
 from query_understanding import ROOT, analyze, norm
+from knowledge_documents import document_paths, records
 
 def _default_index():
     import os
@@ -40,7 +41,8 @@ def db_open(path=INDEX):
 
 
 def _load_registry(root):
-    cats=json.loads((root/'knowledge/catalog.json').read_text(encoding='utf-8'))['records']
+    # de check reports malformed documents without blocking unrelated search.
+    cats=records(root, errors=[])
     claims={c['id']:c for c in json.loads((root/'knowledge/claims.json').read_text(encoding='utf-8'))['claims']}
     sources={s['id']:s for s in json.loads((root/'knowledge/sources.json').read_text(encoding='utf-8'))['records']}
     return cats,claims,sources
@@ -71,14 +73,14 @@ def _signature(root):
     governance=root/'knowledge/governance.json'
     if governance.is_file():paths.append(governance)
     cat=json.loads(paths[0].read_text(encoding='utf-8'))['records']
-    paths.extend(root/r['path'] for r in cat)
-    h=hashlib.sha256()
+    paths.extend(sorted({root/r['path'] for r in cat} | set(document_paths(root))))
+    h=hashlib.sha256(b'documents-v1')
     # Cheap cache-invalidating fingerprint; this is not a security digest of sources.
     # Knowledge ingestion independently validates source-document SHA-256.
     for path in paths:
         h.update(str(path.relative_to(root)).encode()); h.update(b'\0')
         try:
-            st=path.stat();h.update(f'{st.st_size}:{st.st_mtime_ns}'.encode())
+            st=path.lstat();h.update(f'{st.st_mode}:{st.st_size}:{st.st_mtime_ns}:{st.st_ctime_ns}'.encode())
         except FileNotFoundError:h.update(b'[missing]')
     return h.hexdigest()
 
@@ -99,9 +101,9 @@ def rebuild(db_path=INDEX,root=ROOT):
             tokenizer='unicode61'
         for row in cards:
             path=root/row['path']
-            if not path.is_file():continue
+            if path.is_symlink() or not path.is_file():continue
             body=path.read_text(encoding='utf-8')
-            hints=' '.join(row.get('queries',[])+row.get('signals',[]))
+            hints='\n'.join(row.get('queries',[])+row.get('signals',[]))
             claim_ids,issues=_proof_for_card(row,body,claims,sources)
             db.execute('INSERT INTO cards VALUES(?,?,?,?,?,?,?,?,?)',
                 (row['id'],row['title'],row['path'],row['kind'],json.dumps(row.get('source_ids',[])),
@@ -139,17 +141,12 @@ def _similarities(query, documents):
     return result
 
 
-def _embedding_similarities(query,documents,model_path):
-    model_path=Path(model_path)
-    if not model_path.is_dir():raise ValueError('Embedding model must be an existing LOCAL directory; no model download is allowed.')
-    try:
-        from sentence_transformers import SentenceTransformer
-        import numpy as np
-    except ImportError as e:
-        raise RuntimeError('Optional local embeddings require sentence-transformers and numpy.') from e
-    model=SentenceTransformer(str(model_path),local_files_only=True)
-    vectors=model.encode([query]+documents,normalize_embeddings=True)
-    return (np.asarray(vectors[1:])@np.asarray(vectors[0])).tolist()
+def _semantic_weights(scores):
+    """Reward distinctive matches, not a model's absolute cosine baseline."""
+    import statistics
+    center = statistics.median(scores)
+    spread = max(statistics.pstdev(scores), 0.01)
+    return [min(1.0, max(0.0, (value - center) / spread - 1.0) / 2) for value in scores]
 
 
 def _fts(db,terms,top=100):
@@ -176,7 +173,7 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
         meta=dict(db.execute('SELECT key,value FROM meta').fetchall())
         if meta.get('signature')!=_signature(root):
             db.close();rebuild(db_path,root);db=db_open(db_path)
-        entries=db.execute('SELECT id,title,path,kind,source_ids,claim_ids,body,hints,verification_issues FROM cards').fetchall()
+        entries=db.execute('SELECT id,title,path,kind,source_ids,claim_ids,body,hints,verification_issues FROM cards ORDER BY rowid').fetchall()
         if not entries:return []
         analysis=analyze(q,root/'knowledge/concepts.json')
         if analysis['missing_context']:
@@ -190,9 +187,28 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
         # Require independent direct query support for generic concept cues.
         qgrams=_grams(q)
         qgram_total=sum(qgrams.values()) or 1
-        embed=list(semantic_scores) if semantic_scores is not None else (
-              _embedding_similarities(q,docs,embedding_model) if embedding_model else None)
-        if embed is not None and len(embed)!=len(entries):raise ValueError('Embedding score length mismatch.')
+        embed = list(semantic_scores) if semantic_scores is not None else None
+        if embed is None and embedding_model:
+            from knowledge_embeddings import similarities
+            embed = similarities(q, entries, embedding_model, db_path)
+        if embed is not None and len(embed) != len(entries):
+            raise ValueError("Embedding score length mismatch.")
+        weights = _semantic_weights(embed) if embed is not None else [0.0] * len(entries)
+        # Near ties on weak queries are common for multilingual encoders.
+        # Only a clear winner can introduce a new result without lexical support.
+        winner = None
+        if embed is not None and len(entries) > 1 and not verified_only and not analysis['concepts']:
+            from heapq import nlargest
+            first, second = nlargest(2, range(len(entries)), key=embed.__getitem__)
+            if weights[first] >= .5 and embed[first] >= .5 and embed[first] - embed[second] >= .01:
+                winner = first
+        # Short, ambiguous requests and unrelated physical movement often have
+        # high cosine scores. Require task context before semantic-only recall.
+        semantic_context = bool(re.search(
+            r"(?<!\w)(?:화면|드래그|스크롤|제스처|버튼|클릭|메모|필터|이력(?!서)|탭을|레이아웃|모달|입력|"
+            r"손가락을? 떼|ui\b|ux\b|interface\b|gesture\b|screen\b|form\b|button\b|dialog\b)", norm(q)))
+        normalized = norm(q)
+        direct_tokens = [x for x in normalized.split() if len(x) >= 2]
         sources={s['id']:s for s in json.loads((root/'knowledge/sources.json').read_text(encoding='utf-8'))['records']}
         claims={c['id']:c for c in json.loads((root/'knowledge/claims.json').read_text(encoding='utf-8'))['claims']}
         gov_file=root/'knowledge/governance.json'
@@ -212,8 +228,9 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
             conceptual=sum((2.2*c['strength'])/(2+pos) for c,pos in concept_matches)
             fts_score=1.3/(2+fts[id_]) if id_ in fts else 0
             char_score=char[i]*1.6
-            embedding_score=max(0,float(embed[i]))*1.6 if embed is not None else 0
-            direct_tokens=[x for x in re.findall(r'[\w가-힣]+',norm(q)) if len(x)>=2]
+            exact = kind == 'GUIDANCE' and normalized in {norm(t) for t in [title, *hints.splitlines()]}
+            semantic_hit = (i == winner and len(direct_tokens) >= 2 and
+                            (semantic_context or (kind == 'GUIDANCE' and len(direct_tokens) >= 3)))
             meta_norm=norm(title+' '+hints)
             direct_score=min(1.5,sum(0.15 for tok in direct_tokens if tok in meta_norm))
             strong_meta_hits=sum(1 for tok in set(direct_tokens)
@@ -225,13 +242,16 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
             # A highly specific token occurring literally in a card body is a
             # valid retrieval signal, even if it is not indexed as a concept.
             literal_body_hit=any(len(tok)>=5 and tok in norm(body) for tok in direct_tokens)
-            score=conceptual+fts_score+char_score+direct_score+embedding_score
-            if not concept_matches and id_ not in fts and char[i]<0.12 and (embed is None or embed[i]<0.44):continue
+            lexical = conceptual + fts_score + char_score + direct_score + (4 if exact else 0)
+            # Keep incidental body matches weak. Prefer direct recall when available.
+            embedding_score = weights[i] * (0.8 if semantic_hit and not concept_matches
+                                             else min(0.5, 0.15 * lexical))
+            score = lexical + embedding_score
+            if not concept_matches and id_ not in fts and char[i]<0.12 and not (semantic_hit or exact):continue
             if score<0.14:continue
             # No evidence of a design task? Abstain instead of filling top-N
             # with cards connected only through generic words and expansions.
-            if not domain_anchor and not literal_body_hit and strong_meta_hits<2 and raw_overlap<0.16 and (
-                    embed is None or embed[i]<0.5):continue
+            if not domain_anchor and not literal_body_hit and strong_meta_hits<2 and raw_overlap<0.16 and not (semantic_hit or exact):continue
             details=[]
             for cid in claim_ids:
                 cl=claims.get(cid)
@@ -246,7 +266,8 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
                 for item in details)
             if verified_only and inactive_provenance and not include_inactive:
                 continue
-            status=('source_claims_checked_inactive_provenance' if inactive_provenance
+            status=('authored_guidance' if kind == 'GUIDANCE' else
+                    'source_claims_checked_inactive_provenance' if inactive_provenance
                     else 'source_claims_checked' if details and not issues
                     else 'no_explicit_reviewed_claim_link')
             res.append({'id':id_,'title':title,'path':path,'kind':kind,'source_ids':json.loads(src_json),
@@ -263,7 +284,9 @@ def search(q,top=5,db_path=INDEX,root=ROOT,verified_only=False,embedding_model=N
                                        'domain_anchor':domain_anchor,
                                        'raw_metadata_overlap':round(raw_overlap,3),
                                        'fts':id_ in fts,'character_similarity':round(char[i],3),
-                                       'local_embeddings':embed is not None}})
+                                       'local_embeddings':embed is not None,
+                                       'semantic_similarity':round(float(embed[i]),4) if embed is not None else None,
+                                       'semantic_boost':round(embedding_score,4)}})
             interpretations = [
                 {'concept':c['id'], 'matched_cues':c['matched'], **c['interpretation']}
                 for c,_ in concept_matches if 'interpretation' in c]
@@ -284,7 +307,7 @@ def rank(query, catalog=None, verified_only=False):
     """Catalog-enriched local results (used by optional external metadata selector)."""
     results = search(query, top=38, verified_only=verified_only)
     if catalog is None:
-        catalog = json.loads(CAT.read_text(encoding='utf-8'))
+        catalog = {'records': records(ROOT)}
     by_id = {r['id']: r for r in catalog['records']}
     return [dict(by_id[r['id']], **{k: v for k, v in r.items()
                                     if k not in by_id[r['id']]})

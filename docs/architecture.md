@@ -6,6 +6,7 @@ Design Engineering is an **offline-first skill package**, not a website generato
 
 | Data | Canonical file | Responsibility |
 | --- | --- | --- |
+| Single-file guidance | `knowledge/cards/*.md` outside the reviewed catalog | Filename ID, title, example queries and guidance |
 | Design operation cards | `knowledge/cards/*.md` | Task cues, decision moves, limitations |
 | Card discovery metadata | `knowledge/catalog.json` | Stable card IDs, relevant queries, source references |
 | Bilingual concepts | `knowledge/concepts.json` | Query expansions and concept-to-card links |
@@ -46,7 +47,7 @@ Question
   → ranked method cards and explicit evidence metadata
 ```
 
-`knowledge_index.py` owns the SQLite index; catalog, claims, source records and governance contribute to its signature for rebuilds. The query-relative cutoff limits weak tails; `--relative-cutoff 0` is the broad-recall diagnostic mode. `--verified-only` requires an explicit claim ID linked to a reverified source, never a file-name prefix. The index does **not** prove whether a generated UI follows that claim.
+`knowledge_index.py` owns the SQLite index; document paths and file metadata, catalog, claims, source records and governance contribute to its signature for rebuilds. The query-relative cutoff limits weak tails; `--relative-cutoff 0` is the broad-recall diagnostic mode. `--verified-only` requires an explicit claim ID linked to a reverified source, never a file-name prefix. The index does **not** prove whether a generated UI follows that claim.
 
 ## Validation architecture
 

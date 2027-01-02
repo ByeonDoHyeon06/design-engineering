@@ -6,6 +6,7 @@ from pathlib import Path
 REQUIRED_FILES = (
     "SKILL.md", "pyproject.toml", "scripts/de.py", "design_engineering/cli.py", "design_engineering/local_knowledge.py", "scripts/knowledge_index.py", "knowledge/catalog.json",
     "knowledge/sources.json", "knowledge/concepts.json", "knowledge/claims.json", "knowledge/governance.json",
+    "scripts/knowledge_documents.py", "scripts/knowledge_embeddings.py",
     "knowledge/methods/action-guidance.json", "knowledge/methods/designer-methods.json",
     "assets/templates/design-tasks.json", "references/feedback.md", "scripts/static_page_audit.py",
 )

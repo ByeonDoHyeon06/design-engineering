@@ -20,7 +20,7 @@ class KnowledgeGraphTests(unittest.TestCase):
     def test_authoritative_graph_is_valid_and_nonduplicated(self):
         graph=knowledge_graph.build(ROOT)
         self.assertEqual(graph["errors"],[],graph["errors"])
-        self.assertEqual(graph["counts"]["method"],47)
+        self.assertEqual(graph["counts"]["method"], len(list((ROOT/"knowledge/cards").glob("*.md"))))
         self.assertEqual(graph["counts"]["source"],61)
         self.assertEqual(graph["counts"]["claim"],24)
         self.assertEqual(graph["counts"]["concept"],30)

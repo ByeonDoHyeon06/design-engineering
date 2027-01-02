@@ -10,6 +10,7 @@ from collections import Counter, defaultdict, deque
 from datetime import date
 import json
 from pathlib import Path
+from knowledge_documents import records
 
 ROOT = Path(__file__).resolve().parents[1]
 GOVERNANCE = "knowledge/governance.json"
@@ -40,7 +41,8 @@ def _date(value):
 def build(root=ROOT, governance=None):
     """Return deterministic typed graph + diagnostics, with zero writes."""
     root = Path(root).resolve()
-    cards = read_json(root, "knowledge/catalog.json")["records"]
+    errors, warnings = [], []
+    cards = records(root, errors)
     sources = read_json(root, "knowledge/sources.json")["records"]
     claims = read_json(root, "knowledge/claims.json")["claims"]
     concepts = read_json(root, "knowledge/concepts.json")["concepts"]
@@ -48,7 +50,6 @@ def build(root=ROOT, governance=None):
     if governance is None:
         file = root / GOVERNANCE
         governance = read_json(root, GOVERNANCE) if file.exists() else empty_governance()
-    errors, warnings = [], []
     if governance.get("schema_version") != 4:
         errors.append("governance schema_version must be 4")
     nodes = {}

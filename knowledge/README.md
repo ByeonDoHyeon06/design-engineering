@@ -2,6 +2,8 @@
 
 A curated library of **design-reasoning cards and source-scoped evidence**, not a UI-template collection.
 
+Add original guidance by copying [one Markdown example](cards/batch-retry.md) into `cards/` with a new name. See [the format](../docs/knowledge-management.md#add-one-document).
+
 | File | Purpose |
 | --- | --- |
 | `cards/` | Task-selective method and research cards |

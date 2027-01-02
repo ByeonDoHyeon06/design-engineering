@@ -4,11 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "design-engineering-skill"
-version = "5.0.0"
+version = "5.1.0"
 description = "Research-informed design engineering CLI and scoped Knowledge"
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = []
+
+[project.optional-dependencies]
+semantic = ["numpy>=1.26", "onnxruntime>=1.18", "tokenizers>=0.20"]
 
 [project.scripts]
 de = "design_engineering.cli:main"
