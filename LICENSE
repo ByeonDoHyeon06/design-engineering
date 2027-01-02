@@ -1,0 +1,28 @@
+Design Engineering
+Copyright (c) 2026-2027 Design Engineering contributors
+https://github.com/ByunDoHyun06/design-engineering
+
+Different licenses apply to different parts of this project. Each grant
+covers only rights held by the contributors. Specific file notices apply
+where present.
+
+Software — MIT (LICENSES/MIT.txt)
+  Source code, tests, build and CI tooling, executable examples including
+  templates/motion.example.html, configuration, manifests and code snippets
+  in project documents. Keep the copyright and permission notices.
+
+Original content — CC BY 4.0 (LICENSES/CC-BY-4.0.txt)
+  Project-authored prose including SKILL.md, README files, CONTRIBUTING.md,
+  docs/ and i18n/, original cards and annotations in knowledge/ and methods/,
+  original text in benchmarks/ and templates/, and the original instructional
+  diagrams in assets/readme/. Attribute Design Engineering contributors,
+  retain notices, link to the source and license, and indicate changes.
+  https://creativecommons.org/licenses/by/4.0/
+
+Excluded material
+  Papers, standards, vendor documentation and other third-party works
+  remain subject to their own terms. Citations and links do not grant
+  permission to redistribute those works. No rights in trademarks, logos
+  or integration icons are granted here. See assets/integrations/SOURCES.md.
+  These notices place no restrictions on public-domain facts or uses
+  otherwise permitted by law.

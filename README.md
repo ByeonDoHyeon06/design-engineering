@@ -163,6 +163,10 @@ Review the draft first. If you approve it, replace `DRAFT_PATH` with the listed 
 | Manage knowledge | [CLI and preferences](docs/personal-knowledge.md) · [Research library](docs/knowledge-management.md) |
 | Contribute | [Architecture](docs/architecture.md) · [Contribution guide](CONTRIBUTING.md) |
 
+## Licensing
+
+[MIT](LICENSES/MIT.txt) covers code and executable examples. [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers original documentation, Knowledge annotations and instructional diagrams. See [license scope](LICENSE) and [logo and icon credits](assets/integrations/SOURCES.md). Cited works retain their own terms.
+
 <p align="center">
   <img src="assets/design-engineering-mark.webp" width="46" height="46" alt="" /><br>
   <a href="#overview">Back to overview ↑</a>

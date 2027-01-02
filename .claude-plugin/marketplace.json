@@ -2,7 +2,7 @@
   "name": "design-engineering-marketplace",
   "description": "Research-informed design engineering skills for Claude Code.",
   "owner": {
-    "name": "ByeonDoHyeon06"
+    "name": "ByunDoHyun06"
   },
   "plugins": [
     {
@@ -10,11 +10,11 @@
       "source": "./",
       "description": "Full Design Engineering repository: single root skill with bundled research, tools, and validation.",
       "author": {
-        "name": "ByeonDoHyeon06"
+        "name": "ByunDoHyun06"
       },
       "category": "design",
-      "homepage": "https://github.com/ByeonDoHyeon06/design-engineering",
-      "repository": "https://github.com/ByeonDoHyeon06/design-engineering",
+      "homepage": "https://github.com/ByunDoHyun06/design-engineering",
+      "repository": "https://github.com/ByunDoHyun06/design-engineering",
       "keywords": [
         "design",
         "ui",

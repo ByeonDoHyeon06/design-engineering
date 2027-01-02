@@ -53,3 +53,15 @@ To demonstrate changes in design quality, use [Design evaluation](docs/design-ev
 ## Distribution and release verification
 
 The repository and the wheel must expose the **same canonical Knowledge and script resources**. Packaging is build-only through `setup.py`; do not maintain duplicated Knowledge copies in Git. CI must install the built wheel in a separate virtual environment and **run `de check --smoke` outside the source tree**, including Korean search, to catch missing resources and read-only cache errors. Do not claim a release is portable based solely on editable install tests.
+
+## Licensing and publication checks
+
+Submit only material you have the right to share under the [applicable license](LICENSE).
+Credit contributors, keep existing notices and identify changes to adapted material.
+For original Knowledge text, an example credit is “Adapted from [Design Engineering](https://github.com/ByunDoHyun06/design-engineering) by Design Engineering contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include translation and shorter examples.”
+
+Keep original papers, downloaded HTML, screenshots, transcripts and review records outside the public tree. Write summaries independently. Include the author, title, DOI or publisher link, inspected location and limitations. Check the public wording and permissions separately from the evidence review. See [the review workflow](docs/knowledge-management.md).
+
+Run `python scripts/check_publication.py --staged` before committing. To run this check automatically in a checkout with no existing hooks, use `git config --local core.hooksPath .githooks`. If you already have a pre-commit hook, call the check from that hook instead. The included hook uses `python3`.
+
+CI checks tracked files after a push. The check detects common source files, private review data and excerpt markers. It cannot establish authorship, license compatibility or whether prose is an adequate paraphrase. Inspect the staged diff before publishing. A failed CI job cannot undo a public push.

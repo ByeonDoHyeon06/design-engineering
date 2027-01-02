@@ -2,6 +2,7 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts"))
 from validate_install import inspect
 
@@ -19,6 +20,11 @@ class PluginPackagingTests(unittest.TestCase):
     def test_plugin_manifest_uses_root_skill(self):
         manifest=json.loads((ROOT/".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         marketplace=json.loads((ROOT/".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+        from design_engineering.provenance import DEFAULT_REPOSITORY
+        expected = "https://github.com/" + DEFAULT_REPOSITORY
+        self.assertEqual(manifest["repository"], expected)
+        self.assertEqual(marketplace["plugins"][0]["repository"], expected)
+        self.assertEqual(marketplace["plugins"][0]["homepage"], expected)
         self.assertEqual(manifest["skills"],["."])
         self.assertEqual(marketplace["plugins"][0]["source"],"./")
         self.assertEqual(manifest["name"],marketplace["plugins"][0]["name"])

@@ -34,7 +34,7 @@ class ProvenanceTests(unittest.TestCase):
             (self.skill / name).mkdir(parents=True, exist_ok=True)
         self._git("init", "-q")
         self._git("remote", "add", "origin",
-                  "https://github.com/ByeonDoHyeon06/design-engineering.git")
+                  "https://github.com/ByunDoHyun06/design-engineering.git")
         self._git("add", ".")
         self._git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
                   "commit", "-q", "-m", "fixture")

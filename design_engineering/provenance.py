@@ -15,7 +15,7 @@ import subprocess
 
 from . import __version__
 
-DEFAULT_REPOSITORY = "ByeonDoHyeon06/design-engineering"
+DEFAULT_REPOSITORY = "ByunDoHyun06/design-engineering"
 USAGE = ("not_executed", "documentation_only", "skill_invoked")
 MAX_LOG = 25 * 1024 * 1024
 
