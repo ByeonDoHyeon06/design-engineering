@@ -1,69 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560" role="img" aria-labelledby="title desc"><title id="title">Design Engineering — evidence into intent</title><desc id="desc">Abstract visual explanation of three design stages: inspected evidence, structured composition, and an interface reviewed through annotations.</desc><defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#768399" stroke-width=".5" opacity=".21"/></pattern><pattern id="micro" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#657184" opacity=".25"/></pattern></defs>
-<rect width="1440" height="560" fill="#111720"/><rect x="22" y="20" width="1396" height="520" fill="url(#grid)" stroke="#414A5B" stroke-width="1"/>
-<path d="M48 42h68M48 42v68M1392 518h-68M1392 518v-68" fill="none" stroke="#8693A9" stroke-width="1" opacity=".65"/>
-<text x="80" y="48" fill="#8994A7" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="3">FROM QUESTION TO COMPOSITION</text>
-<text x="1362" y="48" text-anchor="end" fill="#8994A7" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="3">DESIGN SYSTEM STUDY / 001</text>
-<!-- Left: reviewable research records -->
-<rect x="82" y="78" width="346" height="392" fill="#F1EFE9"/><rect x="82" y="78" width="346" height="45" fill="#DFE1DB"/>
-<text x="103" y="106" fill="#242D3A" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="2.2" font-weight="700">01  /  EVIDENCE</text>
-<circle cx="399" cy="101" r="5" fill="#627BFE"/>
-<rect x="106" y="148" width="127" height="9" fill="#242C3B"/>
-<rect x="106" y="169" width="210" height="5" fill="#9C9F9F"/>
-<rect x="106" y="182" width="259" height="5" fill="#ADB0AE"/>
-<rect x="106" y="195" width="241" height="5" fill="#ADB0AE"/>
-<rect x="106" y="215" width="298" height="1" fill="#BEC0BE"/>
-<rect x="106" y="230" width="144" height="88" fill="#D7DBDF"/><rect x="250" y="230" width="151" height="88" fill="#E0E2DB"/>
-<path d="M120 293l27-23 20 11 30-32 36-9" stroke="#506CF2" stroke-width="2.5" fill="none"/><circle cx="233" cy="240" r="4" fill="#506CF2"/>
-<rect x="269" y="253" width="112" height="6" fill="#ADB7B4"/><rect x="269" y="268" width="97" height="6" fill="#ADB7B4"/><rect x="269" y="283" width="105" height="6" fill="#ADB7B4"/>
-<text x="106" y="346" fill="#5A6271" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.7" font-weight="700">SCOPE</text>
-<rect x="106" y="360" width="118" height="6" fill="#A7AFB3" rx="1"/><rect x="106" y="373" width="71.98" height="6" fill="#A7AFB3" rx="1"/>
-<text x="267" y="346" fill="#5A6271" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.7" font-weight="700">CONTEXT</text>
-<rect x="267" y="360" width="112" height="6" fill="#A7AFB3" rx="1"/><rect x="267" y="373" width="68.32" height="6" fill="#A7AFB3" rx="1"/>
-<rect x="106" y="414" width="295" height="34" fill="#242D3C"/>
-<text x="122" y="435" fill="#F3F4F0" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.5" font-weight="700">CLAIM  /  LIMITATION  /  SOURCE</text>
-<!-- connectors -->
-<path d="M428 272h70" stroke="#95A9FF" stroke-width="2" stroke-dasharray="6 6"/><circle cx="462" cy="272" r="5" fill="#95A9FF"/>
-<circle cx="428" cy="272" r="5" fill="#95A9FF"/><circle cx="498" cy="272" r="5" fill="#95A9FF"/>
-<!-- Middle: construction and intent -->
-<rect x="498" y="103" width="350" height="345" fill="#182333" stroke="#7D8AA2" stroke-width="1"/>
-<text x="520" y="129" fill="#CFD8EB" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="2" font-weight="700">02  /  COMPOSITION</text>
-<path d="M520 152H825M520 414H825M549 151V414M624 151V414M700 151V414M775 151V414" stroke="#66778E" opacity=".55" stroke-width=".8" stroke-dasharray="4 6"/>
-<rect x="549" y="180" width="226" height="56" fill="#F2F1E9"/>
-<rect x="566" y="196" width="134" height="8" fill="#1B2A3B"/><rect x="566" y="213" width="96" height="5" fill="#949BA3"/>
-<rect x="549" y="253" width="101" height="111" fill="#8096FF"/>
-<rect x="665" y="253" width="110" height="43" fill="#E8E7E1"/>
-<rect x="665" y="306" width="110" height="58" fill="#B7C2DB"/>
-<rect x="549" y="380" width="226" height="12" fill="#DEE3ED" opacity=".32"/>
-<path d="M537 174v210M533 174h8M533 384h8M787 251h10M792 246v10" stroke="#F1AD83" stroke-width="2"/>
-<circle cx="549" cy="253" r="5" fill="#F6B48B" stroke="#152232" stroke-width="2"/>
-<circle cx="775" cy="364" r="5" fill="#F6B48B" stroke="#152232" stroke-width="2"/>
-<path d="M848 272h87" stroke="#95A9FF" stroke-width="2" stroke-dasharray="6 6"/><circle cx="891" cy="272" r="5" fill="#95A9FF"/>
-<!-- Right: interface and validation -->
-<rect x="935" y="78" width="424" height="392" fill="#F3F1E9"/>
-<rect x="935" y="78" width="424" height="48" fill="#DCDDE0"/>
-<text x="959" y="107" fill="#273042" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="2" font-weight="700">03  /  EVALUATED INTERFACE</text>
-<rect x="1327" y="95" width="12" height="12" fill="#6680FC"/>
-<rect x="957" y="148" width="380" height="29" fill="#F3F1E9" stroke="#A5ACAF" stroke-width="1"/>
-<rect x="967" y="158" width="65" height="6" fill="#253247"/>
-<rect x="1220" y="159" width="27" height="5" fill="#A5ABAC"/><rect x="1258" y="159" width="27" height="5" fill="#A5ABAC"/><rect x="1296" y="159" width="27" height="5" fill="#A5ABAC"/>
-<rect x="957" y="195" width="238" height="223" fill="#EAEBEA"/>
-<text x="977" y="226" fill="#586272" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.5" font-weight="700">INTERFACE STUDY</text>
-<rect x="977" y="245" width="175" height="12" fill="#273346"/>
-<rect x="977" y="268" width="122" height="11" fill="#273346"/>
-<rect x="977" y="296" width="185" height="5" fill="#B2B7BA"/><rect x="977" y="309" width="173" height="5" fill="#B2B7BA"/><rect x="977" y="322" width="180" height="5" fill="#B2B7BA"/>
-<rect x="977" y="354" width="107" height="36" fill="#526FF1"/>
-<rect x="1211" y="195" width="126" height="105" fill="#C9D0DC"/>
-<path d="M1226 276l25-27 23 11 21-38 25-3" stroke="#516EF1" stroke-width="2.5" fill="none"/>
-<rect x="1211" y="315" width="126" height="103" fill="#E3E3DB"/>
-<rect x="1224" y="332" width="99" height="7" fill="#A6B0B7"/><rect x="1224" y="347" width="81" height="7" fill="#A6B0B7"/>
-<rect x="1224" y="378" width="48" height="20" fill="#B5C1E0"/>
-<!-- review annotation -->
-<rect x="951" y="189" width="248" height="234" fill="none" stroke="#728BFF" stroke-width="2"/>
-<path d="M1199 221h50v-26" stroke="#728BFF" stroke-width="2" fill="none"/>
-<circle cx="1249" cy="193" r="13" fill="#728BFF"/><path d="M1244 193l4 4 7-8" fill="none" stroke="#121721" stroke-width="2.5" stroke-linecap="square"/>
-<!-- footer -->
-<text x="86" y="506" fill="#A2ADBF" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="2.1" font-weight="700">OBSERVE THE SOURCE</text>
-<text x="505" y="506" fill="#A2ADBF" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="2.1" font-weight="700">DESIGN THE RELATIONSHIPS</text>
-<text x="946" y="506" fill="#A2ADBF" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="2.1" font-weight="700">CHECK THE RESULT</text>
-<rect x="82" y="519" width="1275" height="1" fill="#647184" opacity=".6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 416" role="img" aria-labelledby="title desc">
+<title id="title">Design Engineering</title>
+<desc id="desc">A rotating series of square frames surrounds an orange dot, echoing the project mark.</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a3c1ff" opacity="0.21"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="416" fill="#243ff3" />
+<rect x="0" y="0" width="1200" height="416" fill="url(#grid)" />
+<path d="M17 24h14 M24 17v14" fill="none" stroke="#a3c1ff" stroke-width="1.3" />
+<path d="M17 392h14 M24 385v14" fill="none" stroke="#a3c1ff" stroke-width="1.3" />
+<path d="M1169 24h14 M1176 17v14" fill="none" stroke="#a3c1ff" stroke-width="1.3" />
+<path d="M1169 392h14 M1176 385v14" fill="none" stroke="#a3c1ff" stroke-width="1.3" />
+<g transform="translate(65 89)">
+<rect x="0" y="-16" width="16" height="16" fill="#ff823d" />
+<text x="31" y="-2" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="21" fill="#f7f5ef" letter-spacing="2">AGENT SKILL</text>
+<text x="-5" y="126" font-family="Arial,Helvetica,sans-serif" font-size="126" fill="#f7f5ef" font-weight="700" letter-spacing="-8">Design</text>
+<text x="8" y="231" font-family="Georgia,'Times New Roman',serif" font-size="108" fill="#f7f5ef" font-style="italic" letter-spacing="-5" textLength="619" lengthAdjust="spacingAndGlyphs">Engineering</text>
+</g>
+<g transform="translate(950 208) scale(.94)">
+<g stroke="#f7f5ef" stroke-width="1.7" fill="none">
+<rect transform="rotate(-12.00)" x="-161" y="-161" width="322.00" height="322.00" rx="10" />
+<rect transform="rotate(-10.25)" x="-159.405" y="-159.405" width="318.81" height="318.81" rx="10" />
+<rect transform="rotate(-8.49)" x="-157.81" y="-157.81" width="315.62" height="315.62" rx="10" />
+<rect transform="rotate(-6.74)" x="-156.215" y="-156.215" width="312.43" height="312.43" rx="10" />
+<rect transform="rotate(-4.98)" x="-154.625" y="-154.625" width="309.25" height="309.25" rx="10" />
+<rect transform="rotate(-3.23)" x="-153.03" y="-153.03" width="306.06" height="306.06" rx="10" />
+<rect transform="rotate(-1.47)" x="-151.435" y="-151.435" width="302.87" height="302.87" rx="10" />
+<rect transform="rotate(0.28)" x="-149.84" y="-149.84" width="299.68" height="299.68" rx="10" />
+<rect transform="rotate(2.04)" x="-148.245" y="-148.245" width="296.49" height="296.49" rx="10" />
+<rect transform="rotate(3.79)" x="-146.65" y="-146.65" width="293.30" height="293.30" rx="10" />
+<rect transform="rotate(5.55)" x="-145.055" y="-145.055" width="290.11" height="290.11" rx="10" />
+<rect transform="rotate(7.30)" x="-143.46" y="-143.46" width="286.92" height="286.92" rx="10" />
+<rect transform="rotate(9.06)" x="-141.87" y="-141.87" width="283.74" height="283.74" rx="10" />
+<rect transform="rotate(10.81)" x="-140.275" y="-140.275" width="280.55" height="280.55" rx="10" />
+<rect transform="rotate(12.57)" x="-138.68" y="-138.68" width="277.36" height="277.36" rx="10" />
+<rect transform="rotate(14.32)" x="-137.085" y="-137.085" width="274.17" height="274.17" rx="10" />
+<rect transform="rotate(16.08)" x="-135.49" y="-135.49" width="270.98" height="270.98" rx="10" />
+<rect transform="rotate(17.83)" x="-133.895" y="-133.895" width="267.79" height="267.79" rx="10" />
+<rect transform="rotate(19.58)" x="-132.3" y="-132.3" width="264.60" height="264.60" rx="10" />
+<rect transform="rotate(21.34)" x="-130.71" y="-130.71" width="261.42" height="261.42" rx="10" />
+<rect transform="rotate(23.09)" x="-129.115" y="-129.115" width="258.23" height="258.23" rx="10" />
+<rect transform="rotate(24.85)" x="-127.52" y="-127.52" width="255.04" height="255.04" rx="10" />
+<rect transform="rotate(26.60)" x="-125.925" y="-125.925" width="251.85" height="251.85" rx="10" />
+<rect transform="rotate(28.36)" x="-124.33" y="-124.33" width="248.66" height="248.66" rx="10" />
+<rect transform="rotate(30.11)" x="-122.735" y="-122.735" width="245.47" height="245.47" rx="10" />
+<rect transform="rotate(31.87)" x="-121.14" y="-121.14" width="242.28" height="242.28" rx="10" />
+<rect transform="rotate(33.62)" x="-119.545" y="-119.545" width="239.09" height="239.09" rx="10" />
+<rect transform="rotate(35.38)" x="-117.955" y="-117.955" width="235.91" height="235.91" rx="10" />
+<rect transform="rotate(37.13)" x="-116.36" y="-116.36" width="232.72" height="232.72" rx="10" />
+<rect transform="rotate(38.89)" x="-114.765" y="-114.765" width="229.53" height="229.53" rx="10" />
+<rect transform="rotate(40.64)" x="-113.17" y="-113.17" width="226.34" height="226.34" rx="10" />
+<rect transform="rotate(42.40)" x="-111.575" y="-111.575" width="223.15" height="223.15" rx="10" />
+<rect transform="rotate(44.15)" x="-109.98" y="-109.98" width="219.96" height="219.96" rx="10" />
+<rect transform="rotate(45.91)" x="-108.385" y="-108.385" width="216.77" height="216.77" rx="10" />
+<rect transform="rotate(47.66)" x="-106.79" y="-106.79" width="213.58" height="213.58" rx="10" />
+<rect transform="rotate(49.42)" x="-105.2" y="-105.2" width="210.40" height="210.40" rx="10" />
+<rect transform="rotate(51.17)" x="-103.605" y="-103.605" width="207.21" height="207.21" rx="10" />
+<rect transform="rotate(52.92)" x="-102.01" y="-102.01" width="204.02" height="204.02" rx="10" />
+<rect transform="rotate(54.68)" x="-100.415" y="-100.415" width="200.83" height="200.83" rx="10" />
+<rect transform="rotate(56.43)" x="-98.82" y="-98.82" width="197.64" height="197.64" rx="10" />
+<rect transform="rotate(58.19)" x="-97.225" y="-97.225" width="194.45" height="194.45" rx="10" />
+<rect transform="rotate(59.94)" x="-95.63" y="-95.63" width="191.26" height="191.26" rx="10" />
+<rect transform="rotate(61.70)" x="-94.04" y="-94.04" width="188.08" height="188.08" rx="10" />
+<rect transform="rotate(63.45)" x="-92.445" y="-92.445" width="184.89" height="184.89" rx="10" />
+<rect transform="rotate(65.21)" x="-90.85" y="-90.85" width="181.70" height="181.70" rx="10" />
+<rect transform="rotate(66.96)" x="-89.255" y="-89.255" width="178.51" height="178.51" rx="10" />
+<rect transform="rotate(68.72)" x="-87.66" y="-87.66" width="175.32" height="175.32" rx="10" />
+<rect transform="rotate(70.47)" x="-86.065" y="-86.065" width="172.13" height="172.13" rx="10" />
+<rect transform="rotate(72.23)" x="-84.47" y="-84.47" width="168.94" height="168.94" rx="10" />
+<rect transform="rotate(73.98)" x="-82.875" y="-82.875" width="165.75" height="165.75" rx="10" />
+<rect transform="rotate(75.74)" x="-81.285" y="-81.285" width="162.57" height="162.57" rx="10" />
+<rect transform="rotate(77.49)" x="-79.69" y="-79.69" width="159.38" height="159.38" rx="10" />
+<rect transform="rotate(79.25)" x="-78.095" y="-78.095" width="156.19" height="156.19" rx="10" />
+<rect transform="rotate(81.00)" x="-76.5" y="-76.5" width="153.00" height="153.00" rx="10" />
+</g>
+<circle cx="0" cy="0" r="45" fill="#ff823d"/>
+</g>
 </svg>

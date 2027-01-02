@@ -1,33 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="795" viewBox="0 0 560 795" role="img" aria-labelledby="t d">
-<title id="t">Design Engineering workflow — mobile</title>
-<desc id="d">Six vertical phases: Understand, Research, Explore, Build, Validate, Refine. A feedback arrow returns to the first step.</desc>
-<rect width="560" height="795" fill="#F2F0EA"/><rect x="22" y="22" width="516" height="748" fill="none" stroke="#CED1CD"/>
-<text x="48" y="59" fill="#334154" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" letter-spacing="1.3">DESIGN AS AN ITERATIVE PROCESS</text>
-<rect x="59" y="87" width="442" height="82" fill="#FFFDF8" stroke="#BEC5C5"/>
-<rect x="59" y="87" width="6" height="82" fill="#788FFC"/>
-<text x="83" y="119" fill="#657A9D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700">01</text>
-<text x="135" y="118" fill="#26364C" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" letter-spacing=".8">UNDERSTAND</text>
-<text x="135" y="143" fill="#69798B" font-family="Arial,Helvetica,sans-serif" font-size="16">Define the question</text><path d="M280 169v23m-7-8 7 8 7-8" fill="none" stroke="#899AAC" stroke-width="2"/><rect x="59" y="192" width="442" height="82" fill="#FFFDF8" stroke="#BEC5C5"/>
-<rect x="59" y="192" width="6" height="82" fill="#788FFC"/>
-<text x="83" y="224" fill="#657A9D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700">02</text>
-<text x="135" y="223" fill="#26364C" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" letter-spacing=".8">RESEARCH</text>
-<text x="135" y="248" fill="#69798B" font-family="Arial,Helvetica,sans-serif" font-size="16">Check useful evidence</text><path d="M280 274v23m-7-8 7 8 7-8" fill="none" stroke="#899AAC" stroke-width="2"/><rect x="59" y="297" width="442" height="82" fill="#FFFDF8" stroke="#BEC5C5"/>
-<rect x="59" y="297" width="6" height="82" fill="#788FFC"/>
-<text x="83" y="329" fill="#657A9D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700">03</text>
-<text x="135" y="328" fill="#26364C" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" letter-spacing=".8">EXPLORE</text>
-<text x="135" y="353" fill="#69798B" font-family="Arial,Helvetica,sans-serif" font-size="16">Compare directions</text><path d="M280 379v23m-7-8 7 8 7-8" fill="none" stroke="#899AAC" stroke-width="2"/><rect x="59" y="402" width="442" height="82" fill="#FFFDF8" stroke="#BEC5C5"/>
-<rect x="59" y="402" width="6" height="82" fill="#788FFC"/>
-<text x="83" y="434" fill="#657A9D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700">04</text>
-<text x="135" y="433" fill="#26364C" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" letter-spacing=".8">BUILD</text>
-<text x="135" y="458" fill="#69798B" font-family="Arial,Helvetica,sans-serif" font-size="16">Make it tangible</text><path d="M280 484v23m-7-8 7 8 7-8" fill="none" stroke="#899AAC" stroke-width="2"/><rect x="59" y="507" width="442" height="82" fill="#1D2C42" stroke="#1D2C42"/>
-<rect x="59" y="507" width="6" height="82" fill="#E8A77F"/>
-<text x="83" y="539" fill="#A6B7FF" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700">05</text>
-<text x="135" y="538" fill="#F5F5EF" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" letter-spacing=".8">VALIDATE</text>
-<text x="135" y="563" fill="#C6D3E3" font-family="Arial,Helvetica,sans-serif" font-size="16">Inspect the real output</text><path d="M280 589v23m-7-8 7 8 7-8" fill="none" stroke="#899AAC" stroke-width="2"/><rect x="59" y="612" width="442" height="82" fill="#FFFDF8" stroke="#BEC5C5"/>
-<rect x="59" y="612" width="6" height="82" fill="#788FFC"/>
-<text x="83" y="644" fill="#657A9D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700">06</text>
-<text x="135" y="643" fill="#26364C" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" letter-spacing=".8">REFINE</text>
-<text x="135" y="668" fill="#69798B" font-family="Arial,Helvetica,sans-serif" font-size="16">Revise and repeat</text><path d="M508 691h20V122h-19" fill="none" stroke="#899BC5" stroke-width="2" stroke-dasharray="5 6"/>
-<path d="M515 115l-7 7 7 7" fill="none" stroke="#899BC5" stroke-width="2"/>
-<text x="59" y="748" fill="#63738A" font-family="Arial,Helvetica,sans-serif" font-size="14">REFINE → RE-EVALUATE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 512" role="img" aria-labelledby="title desc">
+<title id="title">The design loop</title>
+<desc id="desc">The six stages of a design task, from framing the question to inspecting the revision.</desc>
+<rect x="0" y="0" width="480" height="512" fill="#f7f5ef" />
+<g transform="translate(120 48)">
+<path d="M-19 -6v-13h13 M6 -19h13v13 M19 6v13H6M-6 19h-13V6" fill="none" stroke="#243ff3" stroke-width="3" /><circle cx="0" cy="0" r="6" fill="#ff823d"/>
+<text x="0" y="59" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#101932" text-anchor="middle" font-weight="bold">Frame</text>
+<text x="0" y="89" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#445068" text-anchor="middle">Define the task</text>
+</g>
+<g transform="translate(360 48)">
+<circle cx="-5" cy="-5" r="14" fill="none" stroke="#243ff3" stroke-width="3"/><path d="M5 5L20 20" fill="none" stroke="#243ff3" stroke-width="4" /><circle cx="-5" cy="-5" r="5" fill="#ff823d"/>
+<text x="0" y="59" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#101932" text-anchor="middle" font-weight="bold">Research</text>
+<text x="0" y="89" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#445068" text-anchor="middle">Check sources</text>
+</g>
+<g transform="translate(120 218)">
+<path d="M-19 0H-9L2 -14H19M-9 0L2 14H19" fill="none" stroke="#243ff3" stroke-width="3" /><circle cx="16" cy="-14" r="5" fill="#ff823d"/><circle cx="16" cy="14" r="5" fill="#243ff3"/>
+<text x="0" y="59" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#101932" text-anchor="middle" font-weight="bold">Explore</text>
+<text x="0" y="89" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#445068" text-anchor="middle">Compare ideas</text>
+</g>
+<g transform="translate(360 218)">
+<rect x="-18" y="-18" width="36" height="36" fill="none" stroke="#243ff3" stroke-width="3"/><path d="M-18 -5H18 M0 -5V18" fill="none" stroke="#243ff3" stroke-width="3" /><rect x="6" y="0" width="7" height="13" fill="#ff823d" />
+<text x="0" y="59" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#101932" text-anchor="middle" font-weight="bold">Build</text>
+<text x="0" y="89" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#445068" text-anchor="middle">Use real copy</text>
+</g>
+<g transform="translate(120 388)">
+<path d="M-24 0Q0 -32 24 0Q0 32 -24 0Z" fill="none" stroke="#243ff3" stroke-width="3" /><circle cx="0" cy="0" r="7" fill="#ff823d"/>
+<text x="0" y="59" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#101932" text-anchor="middle" font-weight="bold">Inspect</text>
+<text x="0" y="89" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#445068" text-anchor="middle">Check the UI</text>
+</g>
+<g transform="translate(360 388)">
+<path d="M17 -8A18 18 0 1 1 3 -18M5 -25L-2 -18L5 -11" fill="none" stroke="#243ff3" stroke-width="3" /><circle cx="0" cy="0" r="6" fill="#ff823d"/>
+<text x="0" y="59" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#101932" text-anchor="middle" font-weight="bold">Revise</text>
+<text x="0" y="89" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#445068" text-anchor="middle">Test again</text>
+</g>
+<path d="M240 25v462 M24 170H456 M24 340H456" fill="none" stroke="#c9ccd2" stroke-width="1.4" />
 </svg>
